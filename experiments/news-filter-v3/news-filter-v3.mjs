@@ -203,7 +203,7 @@ function decideHomepage({ relevance, priority, eventStage, sufficiency, technica
   return { visible: false, path: "none", status: "rejected", gate: 'management_priority', reasons: ["no_supported_management_value_path"] };
 }
 
-export function evaluateArticleV3(article, profileData) {
+export function evaluateArticleV3(article, profileData, { supplementalEvents = [] } = {}) {
   const relatedLines = (article.bodyEvidence || []).filter(isRelatedLinkLine);
   const remainingBody = (article.bodyEvidence || []).filter(line => !isRelatedLinkLine(line));
   const relatedOnly = relatedLines.length >= 5 && relatedLines.length >= (article.bodyEvidence || []).length * 0.6
@@ -271,6 +271,7 @@ export function evaluateArticleV3(article, profileData) {
   }
 
   const tagging = tagArticle(article, { scope: ACTIVE_BUSINESS_SCOPE });
+  if (supplementalEvents.length) tagging.candidateEvents = [...tagging.candidateEvents, ...supplementalEvents];
   const leadershipEvidence = (article.bodyEvidence || []).slice(0, 3).join(' ');
   const strategicCompany = article.title.match(STRATEGIC_COMPANY)?.[0] || '';
   // Assess distinct developments independently; a storage headline can contain a
@@ -280,7 +281,7 @@ export function evaluateArticleV3(article, profileData) {
     const engineeringEvidence = !event ? [
       ...(article.bodyEvidence || []), article.summary || ''
     ].find(paragraph => assessTechnicalDepth(paragraph).isDeep && !GENERIC_SUMMARY.test(paragraph)) || '' : '';
-    const eventParagraph = event ? eventEvidenceWindow(article, event)
+    const eventParagraph = event ? (event.supplemental ? event.evidence : eventEvidenceWindow(article, event))
       : engineeringEvidence || article.summary || article.originalSummary || '';
     const eventContext = normalizeText([event === tagging.mainEvent ? article.title : '', eventParagraph || event?.evidence || ''].filter(Boolean).join('\n'));
     const profileMatches = matchBusinessProfile({ title: event?.object || article.title, summary: '',

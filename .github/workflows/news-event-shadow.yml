@@ -10,6 +10,11 @@ on:
         options:
           - fixed
           - queue
+      industry_observation:
+        description: Evaluate the separate industry observation switch
+        required: true
+        default: false
+        type: boolean
       source_run:
         description: Successful Update reviewed news run ID
         required: true
@@ -52,12 +57,14 @@ jobs:
       - name: Run comparison without publishing
         env:
           NEWS_SHADOW_MODE: ${{ inputs.replay_mode }}
+          OBSERVATION_INPUT: ${{ inputs.industry_observation }}
           SNAPSHOT_COMMIT: ${{ inputs.snapshot_commit }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           git show "$SNAPSHOT_COMMIT:real-data.js" > shadow-input/real-data.js
+          if [[ "$OBSERVATION_INPUT" == true ]]; then export NEWS_SHADOW_OBSERVATION=1; fi
           NEWS_SHADOW_REVIEW_REPORT=shadow-input/gemini-homepage-review/run-result.json \
             node experiments/news-event-shadow/run.mjs shadow-input/real-data.js \
               shadow-input/news-filter-v3/deferred-queue.json shadow-output/comparison.json \
