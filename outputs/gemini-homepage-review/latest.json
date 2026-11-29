@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-29T10:27:53.178Z",
+  "updatedAt": "2026-11-29T19:16:32.838Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -95,6 +95,52 @@
       },
       "reviewVerdict": "SHOW",
       "mainEventId": "p1s1"
+    },
+    {
+      "candidateId": "v3_08c614ea748f4ca7ffe7",
+      "articleId": "real_tomshardware_2026_11_29_ai_data_centers_are_moving_into_downtown_skyscrapers",
+      "contentHash": "e66300c9c9ee6db0fab794d04d9b7dd2a37ffd8ccf968b1abb2f05d6beb7275a",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_08c614ea748f4ca7ffe7",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "General discussion about AI data centers moving into skyscrapers and power supply challenges without a concrete product, company operating result, or supply event.",
+        "articleEvidence": "AI data centers are moving into downtown skyscrapers"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_0995cfcaaba6f9fa5fee",
+      "articleId": "real_data_center_dynamics_2026_11_28_construction_begins_on_ai_data_center_for_leipzig_universit",
+      "contentHash": "b2537da02d2bcb2f8e710e29af0cfb69ab152bce5d5300c1e1329ff896599edf",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_0995cfcaaba6f9fa5fee",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Routine regional academic data center construction announcement with low relevance to immediate supply chain or component business impact.",
+        "articleEvidence": "Construction begins on AI data center for Leipzig University, Germany"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_0a8b7967766675ca76c9",
@@ -272,6 +318,29 @@
         "mainEventId": "none",
         "reason": "The article discusses an organizational reshuffle and AI software strategy for telecom services, lacking concrete data-center, automotive, or material supply chain impact.",
         "articleEvidence": "LG Uplus seeks to monetize AI with 2027 organizational reshuffle"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_203702e67a0d8f75e2e6",
+      "articleId": "real_ithome_2026_11_29_sk_k_ai_100_100_ai",
+      "contentHash": "83ec8fe12244a5ef79de867f153fe02b3288b55b4f05b6cc1fd76102a429036f",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_203702e67a0d8f75e2e6",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article is about expanding an AI business alliance and ecosystem rather than reporting a concrete engineering validation, operational result, or product deployment.",
+        "articleEvidence": "SK 拟将韩国 K-AI 联盟扩至 100 家企业，打造 100 万亿韩元规模 AI 生态"
       },
       "technicalValidation": {
         "valid": true,
@@ -925,29 +994,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_6c8f307621dc12bc3601",
-      "articleId": "real_data_center_dynamics_2026_11_27_spacex_installs_250m_worth_of_tesla_megapack_batteries_at_s",
-      "contentHash": "cda9e160df15c1c17ba8b1f4f43631f699629604c00dc68de98d7255d3e27e9d",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T19:29:45.510Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_6c8f307621dc12bc3601",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Routine corporate facility build-out and energy storage deployment without direct relevance to core data-center hardware manufacturing or supply chain decisions.",
-        "articleEvidence": "SpaceX installs $250m worth of Tesla Megapack batteries at Starbase data center site in Texas"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_7268fcb5cfb2d9606863",
       "articleId": "real_storagereview_2026_11_16_hpe_lux_ai_cluster_debuts_at_no_14_on_the_top500_with_220_79_petaf",
       "contentHash": "11a455b13c8bcaee60e3feeba29ce3dfe275e2ab045df7fb3c343399e9cf429d",
@@ -1339,6 +1385,29 @@
       "mainEventId": "p1s1"
     },
     {
+      "candidateId": "v3_b57823ac19db80e3e559",
+      "articleId": "real_ithome_2026_11_29_800_fvm85",
+      "contentHash": "6d01acbe1b8c9477b47f4a4dfc7630801e009c3be6da13061d8cf59e773ac920",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_b57823ac19db80e3e559",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article reports on a supplier's camera module mass production, which lacks sufficient material impact or direct relevance to core data-center, telecom, or major enterprise supply chain metrics.",
+        "articleEvidence": "福瑞泰克宣布 800 万像素单目前视摄像头模组 FVM85 实现规模化量产交付"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_b6768045e15628f143fd",
       "articleId": "real_eetimes_2026_11_26_eu_rules_bring_new_safety_requirements_for_farm_robots",
       "contentHash": "411284bc5c60bb5aa1f3228a904938af83bee7ddaf591756333a5e61ee741688",
@@ -1661,29 +1730,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_e68e2d621174a38ddb3d",
-      "articleId": "real_samtec_news_2026_11_03_samtec_dual_functionality_accelerate_mp_connectors_save_pcb_space",
-      "contentHash": "84e65e2d65681e91d180a6129e656a5ee6a47df26f1a1f6a821b3a256cc650e4",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 2,
-      "reviewedAt": "2026-11-29T10:27:53.178Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_e68e2d621174a38ddb3d",
-        "verdict": "HIDE",
-        "mainEventId": "p1s3",
-        "reason": "This is a routine product release of a connector component without sufficient material impact or concrete deployment evidence.",
-        "articleEvidence": "Samtec, Inc., the service leader in the connector industry, announces the release of its 10 mm stack height, AcceleRate &reg; mP"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "p1s3"
-    },
-    {
       "candidateId": "v3_e9b01bc82d0f46022aea",
       "articleId": "real_lenovo_press_2026_11_24_lenovo_reveals_data_behind_marc_m_rquez_s_history_making_motogp_cha",
       "contentHash": "6a37bed36656c2ea0f201c08744f3a7e0805bf2360de3dddc6b612fc16646c01",
@@ -1822,29 +1868,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_f41b57588fedaa482659",
-      "articleId": "real_ithome_2026_11_29_spacex",
-      "contentHash": "0d14996d29716e5f74753041cd82d41f9e3826909d2b0a4e0738571db2d68d56",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T10:27:53.178Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_f41b57588fedaa482659",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article focuses on social media claims and commentary regarding computing power rentals, lacking concrete operational or manufacturing relevance for data centers.",
-        "articleEvidence": "马斯克再谈 SpaceX 算力对外租赁，嘲讽对手是“伪超大规模厂商”"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_f5a172b4700e004e4c54",
       "articleId": "real_open_compute_project_2026_11_05_the_infrastructure_challenges_of_ai_data_centers_and_how_ai",
       "contentHash": "c3d0d22386186258196fdae0341fbb913e6ccb9231e484fa1304905c0dce4a71",
@@ -1928,6 +1951,29 @@
         "mainEventId": "none",
         "reason": "The article lacks sufficient attributable summary evidence and discusses general automotive market commentary rather than concrete operational results, manufacturing, or substantive engineering conclusions.",
         "articleEvidence": "汽车贬值速度太离谱"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_ff1be8182849806d11de",
+      "articleId": "real_data_center_dynamics_2026_11_28_sponsored_from_pilot_to_production_three_enterprise_ai_infr",
+      "contentHash": "5e3e25ff6aeb6d524ddd1c88329692b5d2c33ea2358a28d166d8ef61c20d90f0",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_ff1be8182849806d11de",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Sponsored discussion and general advice on enterprise AI infrastructure strategy without concrete product announcements or material operating results.",
+        "articleEvidence": "Sponsored: From pilot to production: Three enterprise AI infrastructure decisions that matter"
       },
       "technicalValidation": {
         "valid": true,
