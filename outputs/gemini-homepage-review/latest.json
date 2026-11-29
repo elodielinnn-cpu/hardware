@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-28T20:09:02.364Z",
+  "updatedAt": "2026-11-29T01:20:04.661Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -134,6 +134,29 @@
         "mainEventId": "none",
         "reason": "The announcement covers general enterprise AI solutions and services partnership marketing rather than concrete supply chain or hardware manufacturing milestones.",
         "articleEvidence": "New Lenovo Hybrid AI Factory solutions with Microsoft enable enterprises to design, deploy, and sustain sovereign AI environments"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_0cb35804238c3631b42d",
+      "articleId": "real_ithome_2026_11_29_2030",
+      "contentHash": "aacc64e00dcbb22ccaf33399719e85fdc9ab494b32a312fed2ed0d6a7a07f3e3",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_0cb35804238c3631b42d",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Regulatory policy delay for plug-in hybrid emission rules does not represent a concrete manufacturing, supply risk, or direct product development event for covered domains.",
+        "articleEvidence": "欧盟将插混汽车排放评定规则调整推迟至 2030 年"
       },
       "technicalValidation": {
         "valid": true,
@@ -603,6 +626,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_4086d0bdac77ad5d078d",
+      "articleId": "real_ithome_2026_11_28_ai",
+      "contentHash": "8efccd76bfce2073c60d50ca4cb1e78c2f3495c8b96fb4b92bfa5ea0de86b32f",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_4086d0bdac77ad5d078d",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses the US Army leasing land for AI data centers, which is a real estate and infrastructure initiative rather than a concrete manufacturing, supply, or engineering event for data-center hardware.",
+        "articleEvidence": "美国陆军瞄准了一项有望带来可观收益的业务： AI 数据中心"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_473fd9924538dd2a1fdc",
       "articleId": "real_vertiv_news_2026_11_12_vertiv_introduces_medium_voltage_power_system_to_help_ai_data_center",
       "contentHash": "1d45ae6a43e54fb15418e709aa186f0498da6f11b981cf6d35d1f86d51a64145",
@@ -1063,6 +1109,20 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_793f7d541bbaa5dc582b",
+      "articleId": "real_ithome_2026_11_28_ai_42",
+      "contentHash": "2b0e7303761054b8b865381eab303482f31cf963340aa73d4a15263086cc2def",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "retryable",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "error": {
+        "type": "http",
+        "status": 503,
+        "message": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      }
+    },
+    {
       "candidateId": "v3_7e24909e5b5f0374238e",
       "articleId": "real_hpe_newsroom_2026_11_16_hpe_stacks_10_of_the_top_15_most_powerful_supercomputers_in_the_wor",
       "contentHash": "972407a5e2c99d7d2a0d1f276b67a0205d03d25286d72d91aa228b7e3de0ee38",
@@ -1360,6 +1420,29 @@
       },
       "reviewVerdict": "SHOW",
       "mainEventId": "p4s1"
+    },
+    {
+      "candidateId": "v3_ad190188a963fcc73b9b",
+      "articleId": "real_data_center_dynamics_2026_11_28_sponsored_when_batteries_fail_can_data_centers_contain_the_",
+      "contentHash": "a15914d51295e8310aa3920d0ad02307ee0f27d9cb8b4b3a1c02c8425cd70dab",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_ad190188a963fcc73b9b",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Sponsored article covering battery fire safety tests and marketing information rather than a concrete material operating result or supply event.",
+        "articleEvidence": "Sponsored: When batteries fail, can data centers contain the fire?"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_b24e8cb97164a4051fcc",
@@ -1682,6 +1765,20 @@
       },
       "reviewVerdict": "HIDE",
       "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_e68e2d621174a38ddb3d",
+      "articleId": "real_samtec_news_2026_11_03_samtec_dual_functionality_accelerate_mp_connectors_save_pcb_space",
+      "contentHash": "84e65e2d65681e91d180a6129e656a5ee6a47df26f1a1f6a821b3a256cc650e4",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "retryable",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "error": {
+        "type": "http",
+        "status": 503,
+        "message": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      }
     },
     {
       "candidateId": "v3_e9b01bc82d0f46022aea",
