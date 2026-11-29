@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-29T01:20:04.661Z",
+  "updatedAt": "2026-11-29T10:27:53.178Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -134,29 +134,6 @@
         "mainEventId": "none",
         "reason": "The announcement covers general enterprise AI solutions and services partnership marketing rather than concrete supply chain or hardware manufacturing milestones.",
         "articleEvidence": "New Lenovo Hybrid AI Factory solutions with Microsoft enable enterprises to design, deploy, and sustain sovereign AI environments"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_0cb35804238c3631b42d",
-      "articleId": "real_ithome_2026_11_29_2030",
-      "contentHash": "aacc64e00dcbb22ccaf33399719e85fdc9ab494b32a312fed2ed0d6a7a07f3e3",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T01:20:04.661Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_0cb35804238c3631b42d",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Regulatory policy delay for plug-in hybrid emission rules does not represent a concrete manufacturing, supply risk, or direct product development event for covered domains.",
-        "articleEvidence": "欧盟将插混汽车排放评定规则调整推迟至 2030 年"
       },
       "technicalValidation": {
         "valid": true,
@@ -442,29 +419,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_2ed8b09a1b12a5915c9d",
-      "articleId": "real_data_center_dynamics_2026_11_27_vodafone_to_triple_safaricom_s_data_center_footprint_to_35m",
-      "contentHash": "a19c3b6c539384007d8adb461cb6c4b2ddc96d733ae81a82ba35d643a3e84ea1",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T19:29:45.510Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_2ed8b09a1b12a5915c9d",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article discusses general regional data center footprint plans and partnerships that lack direct material impact on hardware supply chains or engineering specifications.",
-        "articleEvidence": "Vodafone to triple Safaricom’s data center footprint to 35MW"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_3239109b7f356425b848",
       "articleId": "real_eetimes_2026_11_27_penguin_revives_retired_ddr4_for_ai_servers",
       "contentHash": "51af165cc7919830f41667205273cd42633da4031ea91073a9e8d41241d804a4",
@@ -617,29 +571,6 @@
         "mainEventId": "none",
         "reason": "The article is a routine blog roundup mentioning co-packaged optics and other topics without concrete news or product announcements.",
         "articleEvidence": "Blog Review: Nov. 25"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_4086d0bdac77ad5d078d",
-      "articleId": "real_ithome_2026_11_28_ai",
-      "contentHash": "8efccd76bfce2073c60d50ca4cb1e78c2f3495c8b96fb4b92bfa5ea0de86b32f",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T01:20:04.661Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_4086d0bdac77ad5d078d",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article discusses the US Army leasing land for AI data centers, which is a real estate and infrastructure initiative rather than a concrete manufacturing, supply, or engineering event for data-center hardware.",
-        "articleEvidence": "美国陆军瞄准了一项有望带来可观收益的业务： AI 数据中心"
       },
       "technicalValidation": {
         "valid": true,
@@ -1040,29 +971,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_73d3ac5e5565f38e5bee",
-      "articleId": "real_gasgoo_2026_11_27",
-      "contentHash": "a28f56eae1b40616975f5acebd3d9697f466f45f16515d34225cac73ac9a5f63",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T09:42:23.954Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_73d3ac5e5565f38e5bee",
-        "verdict": "SHOW",
-        "mainEventId": "p5s1",
-        "reason": "The article details a material shift in capital expenditure by a battery supplier toward AI data center power infrastructure, which is relevant to data center supply chains.",
-        "articleEvidence": "资金从传统电芯扩产转向算力配套电源赛道。"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "SHOW",
-      "mainEventId": "p5s1"
-    },
-    {
       "candidateId": "v3_74d2e31f1c4995ff9773",
       "articleId": "real_wiring_harness_news_2026_11_23_whma_february_3_5_2027_tempe_az",
       "contentHash": "108f83427066a881d1ca68a0e300d9b616e4a520a86bee954a72691a99c0ae66",
@@ -1107,20 +1015,6 @@
       },
       "reviewVerdict": "HIDE",
       "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_793f7d541bbaa5dc582b",
-      "articleId": "real_ithome_2026_11_28_ai_42",
-      "contentHash": "2b0e7303761054b8b865381eab303482f31cf963340aa73d4a15263086cc2def",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "retryable",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T01:20:04.661Z",
-      "error": {
-        "type": "http",
-        "status": 503,
-        "message": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      }
     },
     {
       "candidateId": "v3_7e24909e5b5f0374238e",
@@ -1376,29 +1270,6 @@
       "mainEventId": "p3s4"
     },
     {
-      "candidateId": "v3_a3401a7e495673de8276",
-      "articleId": "real_ithome_2026_11_28",
-      "contentHash": "928081feeb9f2788acacc42d5f534e11edd633288ef12f8aea8ffce62dbda5f2",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 2,
-      "reviewedAt": "2026-11-28T20:09:02.364Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_a3401a7e495673de8276",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article reports on an early-stage space data center experimental platform launch, which is a routine conference announcement and early experimental validation rather than a substantive commercial deployment or material operating result.",
-        "articleEvidence": "我国太空数据中心在轨技术试验平台上线"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_acc3b119f31052b4224d",
       "articleId": "real_vertiv_news_2026_11_17_vertiv_advances_800_vdc_power_architectures_to_support_growing_ai_da",
       "contentHash": "6d6cf74f854607ff1a2b6701832f70c31c016c186a05c49f40adc6c6b1d5985c",
@@ -1606,6 +1477,29 @@
       "mainEventId": "p48s2"
     },
     {
+      "candidateId": "v3_c8845487da79b2e87376",
+      "articleId": "real_data_center_dynamics_2026_11_28_spain_s_nxn_acquires_hosting_and_services_firm_occentus_net",
+      "contentHash": "9b502166fe17cd078e5702e39a672890f464858e50dad6f430773f181958e1dd",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_c8845487da79b2e87376",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The acquisition of a regional hosting and services firm is routine corporate activity without direct data-center hardware manufacturing or material component relevance.",
+        "articleEvidence": "Spain's NxN acquires hosting and services firm Occentus Networks"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_d0eed250430567bf4b21",
       "articleId": "real_data_center_dynamics_2026_11_27_sony_spin_off_altair_targets_edge_ai_connectivity_with_100m",
       "contentHash": "5db202f5e92fab767d6c06996dd4c18d252d4628f0fd2d8dc14d6b1656d47c23",
@@ -1771,14 +1665,23 @@
       "articleId": "real_samtec_news_2026_11_03_samtec_dual_functionality_accelerate_mp_connectors_save_pcb_space",
       "contentHash": "84e65e2d65681e91d180a6129e656a5ee6a47df26f1a1f6a821b3a256cc650e4",
       "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "retryable",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T01:20:04.661Z",
-      "error": {
-        "type": "http",
-        "status": 503,
-        "message": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      }
+      "status": "completed",
+      "attempts": 2,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_e68e2d621174a38ddb3d",
+        "verdict": "HIDE",
+        "mainEventId": "p1s3",
+        "reason": "This is a routine product release of a connector component without sufficient material impact or concrete deployment evidence.",
+        "articleEvidence": "Samtec, Inc., the service leader in the connector industry, announces the release of its 10 mm stack height, AcceleRate &reg; mP"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "p1s3"
     },
     {
       "candidateId": "v3_e9b01bc82d0f46022aea",
@@ -1873,6 +1776,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_f1ec78aeea592b55c412",
+      "articleId": "real_data_center_dynamics_2026_11_27_built_different_inside_trg_s_homegrown_data_center_business",
+      "contentHash": "5730f7237ab1ab15eae04d64722a3aa3355ce17a4d9e546b86a2c5e0ce49923f",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f1ec78aeea592b55c412",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article is a general profile and feature on a specific data center provider (TRG) and its facility expansion, lacking material supply-chain relevance or substantive engineering breakthroughs.",
+        "articleEvidence": "Built different: Inside TRG’s homegrown data center business"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_f3745b2e56144a92d92f",
       "articleId": "real_wiring_harness_news_2026_11_23_the_total_cost_of_ultrasonic_welding",
       "contentHash": "f1beb30688771e7ea4e42ce8b7130bb81a81fd57b97b8eabf15a0d595a315950",
@@ -1887,6 +1813,29 @@
         "mainEventId": "none",
         "reason": "The article is a marketing overview and cost analysis for ultrasonic metal welding in wire harnesses, lacking any concrete business event or material company results.",
         "articleEvidence": "The Total Cost of Ultrasonic Welding"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_f41b57588fedaa482659",
+      "articleId": "real_ithome_2026_11_29_spacex",
+      "contentHash": "0d14996d29716e5f74753041cd82d41f9e3826909d2b0a4e0738571db2d68d56",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f41b57588fedaa482659",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article focuses on social media claims and commentary regarding computing power rentals, lacking concrete operational or manufacturing relevance for data centers.",
+        "articleEvidence": "马斯克再谈 SpaceX 算力对外租赁，嘲讽对手是“伪超大规模厂商”"
       },
       "technicalValidation": {
         "valid": true,
@@ -1956,6 +1905,29 @@
         "mainEventId": "none",
         "reason": "Long-range product roadmap announcements without immediate operational impact are classified as routine marketing and announcements.",
         "articleEvidence": "NVIDIA has announced a new GPU for scientific computing at SC26."
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_fc704d29c62c41859a82",
+      "articleId": "real_gasgoo_2026_11_29",
+      "contentHash": "fc1ae960bba654ccb8e0ae3b13b718fa4a091a71aa5a4a69488fdef946421a53",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_fc704d29c62c41859a82",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article lacks sufficient attributable summary evidence and discusses general automotive market commentary rather than concrete operational results, manufacturing, or substantive engineering conclusions.",
+        "articleEvidence": "汽车贬值速度太离谱"
       },
       "technicalValidation": {
         "valid": true,
