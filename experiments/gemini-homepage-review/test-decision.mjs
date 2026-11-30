@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { applyGeminiDecisions, shortenVerifiedEvidence, validAppliedPromotion, validateDecision } from './decision.mjs';
+import { retainReviewedArticles } from './retention.mjs';
 import { buildGeminiCandidates, GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
 
 const now = new Date('2026-11-23T10:00:00Z');
@@ -79,4 +80,23 @@ const changed = applyGeminiDecisions([{ ...missed, summary: 'New text about a di
 assert.equal(changed.articles[0].showByDefault, false);
 const old = applyGeminiDecisions([missed], store, new Date(now.getTime() + 31 * 86400000));
 assert.equal(old.articles[0].showByDefault, false);
-console.log('Cloud decision and program-gate regression passed');
+const secondEvent = {...event, id:'p2s1', evidence:'The new rack power system is now shipping.'};
+const original = make('prior','accepted','accepted',{v3Audit:{...accepted.v3Audit,
+  ruleVersion:'fixture-rule',profileHash:'fixture-profile',candidateId:'prior',candidateDecisions:[event,secondEvent]}});
+const priorRecord = record(original,{...show,candidateId:'prior',mainEventId:'p2s1'});
+const published = applyGeminiDecisions([original],{...store,reviews:[priorRecord]},now).articles[0];
+assert.equal(published.unifiedTagging.mainEvent.id,'p2s1');
+const snapshots = [{snapshot:{metadata:{filterMode:'v3',homepageReviewMode:'required',articleCount:1},articles:[published]},
+  reviews:{...store,reviews:[priorRecord]}}];
+const retention = {fresh:[],observed:[],snapshots,store:{...store,reviews:[]},now,
+  ruleVersion:'fixture-rule',profileHash:'fixture-profile'};
+const carried = retainReviewedArticles(retention);
+assert.equal(carried.retained[0].v3Audit.programMainEventId,'p1s1');
+assert.equal(applyGeminiDecisions(carried.articles,{...store,reviews:carried.recoveredRecords},now).articles[0].showByDefault,true);
+assert.equal(retainReviewedArticles({...retention,observed:[{...original, id:'different',
+  sourceUrl:original.sourceUrl+'?utm_source=feed',v3Audit:null}]}).retained.length,0);
+assert.equal(retainReviewedArticles({...retention,now:new Date(+now+31*86400000)}).retained.length,0);
+assert.equal(retainReviewedArticles({...retention,profileHash:'changed'}).retained.length,0);
+assert.equal(retainReviewedArticles({...retention,store:{...store,reviews:[{...priorRecord,
+  modelOutput:{...priorRecord.modelOutput,verdict:'HIDE'}}]}}).retained.length,0);
+console.log('Cloud decision, program-gate and reviewed-article retention checks passed');

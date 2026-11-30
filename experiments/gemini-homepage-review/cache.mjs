@@ -55,6 +55,7 @@ export function buildGeminiCandidates(articles, now = new Date()) {
       && audit.candidateDecisions?.some(event => event.id && event.evidence && event.eventType);
   }).map((article) => {
     const audit = article.v3Audit;
+    const programMainEventId = audit.programMainEventId ?? article.unifiedTagging?.mainEvent?.id;
     const candidate = {
       candidateId: article.v3Audit?.candidateId || article.candidateId || article.id || "",
       articleId: article.id || "",
@@ -68,8 +69,8 @@ export function buildGeminiCandidates(articles, now = new Date()) {
       filterRuleVersion: audit.ruleVersion || '',
       profileHash: audit.profileHash || '',
       candidateEvents: (audit.candidateDecisions || []).filter(event => event.id && event.evidence)
-        .sort((left, right) => Number(right.id === article.unifiedTagging?.mainEvent?.id)
-          - Number(left.id === article.unifiedTagging?.mainEvent?.id))
+        .sort((left, right) => Number(right.id === programMainEventId)
+          - Number(left.id === programMainEventId))
         .slice(0, 5).map(event => ({ id: event.id, eventType: event.eventType,
           actor: String(event.actor || '').slice(0, 90), stage: event.stage,
           object: String(event.object || '').slice(0, 140), objectLevel: event.objectLevel,

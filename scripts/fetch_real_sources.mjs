@@ -8,6 +8,9 @@ import { loadBusinessProfile } from "../experiments/news-filter-v3/business-prof
 import { loadDeferredQueue, mergeDeferredQueue, recordDeferredOutcomes, reusableArticleSnapshot, saveDeferredQueue } from "../experiments/news-filter-v3/deferred-queue.mjs";
 import { planFairProcessing, prepareCandidates } from "../experiments/news-filter-v3/funnel-planner.mjs";
 import { canonicalNewsTitle, createCandidateId, evaluateArticleV3, hideDuplicateHomepageEvents } from "../experiments/news-filter-v3/news-filter-v3.mjs";
+import { retainReviewedArticles } from "../experiments/gemini-homepage-review/retention.mjs";
+import { mergeGeminiReviewStore } from "../experiments/gemini-homepage-review/cache.mjs";
+import { SCREENING_RULE_VERSION } from "../config/news-screening-rules-v2.mjs";
 import { isConsumerStory } from "../experiments/news-screening/scope.mjs";
 import { extractBody } from "../experiments/news-screening/extract.mjs";
 
@@ -4532,6 +4535,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
         sourceBodyStatus: result.sourceBodyStatus,
         bodyExtractionWarning: result.bodyExtractionWarning,
         detailError: _v3DetailError || "",
+        programMainEventId: result.unifiedTagging?.mainEvent?.id || '',
         candidateDecisions: result.auditTrail.find((step) => step.step === "event_candidates")?.candidates || []
       };
       const { facts: _facts, candidateEvents: _candidateEvents, ...unifiedTagging } = result.unifiedTagging;
@@ -4787,7 +4791,33 @@ async function main() {
   const diagnosticDedupedArticles = dedupedArticles;
   const safetyResult = activePipeline.safetyResult;
   const selectionResult = activePipeline.selectionResult;
-  const articles = activePipeline.articles;
+  let articles = activePipeline.articles;
+  if (newsFilterMode === "v3" && process.env.NEWS_KEEP_REVIEWED === "1") {
+    const readSnapshot = async file => new vm.Script(await fs.readFile(file,"utf8")
+      + "\n({metadata:radarGenerationMetadata,articles:radarGeneratedArticles})").runInNewContext(Object.create(null));
+    const storePath = process.env.GEMINI_REVIEW_STORE_PATH || "outputs/gemini-homepage-review/latest.json";
+    const store = JSON.parse(await fs.readFile(storePath,"utf8"));
+    const snapshots = [{ snapshot:await readSnapshot(outputPath), reviews:store }];
+    if (process.env.NEWS_REVIEW_RECOVERY_DIR) {
+      const recovery = process.env.NEWS_REVIEW_RECOVERY_DIR;
+      snapshots.push({ snapshot:await readSnapshot(path.join(recovery,"real-data.js")),
+        reviews:JSON.parse(await fs.readFile(path.join(recovery,"latest.json"),"utf8")) });
+    }
+    const observed = batches.flatMap(batch => batch.status === "fulfilled" ? batch.value : []);
+    const { profileHash } = await loadBusinessProfile(new URL("../config/luxshare-business-profile.json",import.meta.url));
+    const now = new Date();
+    const retained = retainReviewedArticles({fresh:articles,observed,snapshots,store,profileHash,
+      ruleVersion:SCREENING_RULE_VERSION,now});
+    articles = retained.articles;
+    v3CollectionDiagnostics.retainedPreviouslyReviewed = retained.retained.map(article=>({
+      candidateId:article.v3Audit.candidateId, sourceId:article.sourceId
+    }));
+    if (retained.recoveredRecords.length) {
+      const ids = [...store.reviews.map(record=>record.candidateId), ...retained.recoveredRecords.map(record=>record.candidateId)];
+      const merged = mergeGeminiReviewStore(store,retained.recoveredRecords,ids,now);
+      await fs.writeFile(storePath,JSON.stringify(merged,null,2)+"\n");
+    }
+  }
   const articleWarnings = [
     ...safetyResult.diagnostics.articleWarnings,
     ...selectionResult.diagnostics.articleWarnings

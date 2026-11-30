@@ -2,6 +2,11 @@ name: Update reviewed news
 
 on:
   workflow_dispatch:
+    inputs:
+      restore_reviewed_commit:
+        description: Optional full SHA of a published snapshot to recover missing approved articles
+        required: false
+        type: string
   schedule:
     # Run hourly on an off-peak minute. GitHub scheduled jobs can start a few minutes late.
     - cron: "17 * * * *"
@@ -20,6 +25,7 @@ jobs:
     timeout-minutes: 30
     env:
       NEWS_FILTER_MODE: v3
+      NEWS_KEEP_REVIEWED: "1"
       NEWS_V3_QUEUE_PATH: outputs/news-filter-v3/deferred-queue.json
       GEMINI_REVIEW_OUTPUT_DIR: outputs/gemini-homepage-review
       GEMINI_REVIEW_CANDIDATES_PATH: outputs/gemini-homepage-review/candidates.json
@@ -48,9 +54,19 @@ jobs:
             news-v3-deferred-${{ runner.os }}-
 
       - name: Collect and screen unpublished candidates
+        env:
+          RECOVERY_COMMIT: ${{ inputs.restore_reviewed_commit }}
         run: |
           set -euo pipefail
           node scripts/sync_site_assets.mjs --check
+          if [[ -n "$RECOVERY_COMMIT" ]]; then
+            [[ "$RECOVERY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+            git fetch --no-tags --depth=1 origin "$RECOVERY_COMMIT"
+            export NEWS_REVIEW_RECOVERY_DIR="$RUNNER_TEMP/reviewed-news-recovery"
+            mkdir -p "$NEWS_REVIEW_RECOVERY_DIR"
+            git show "${RECOVERY_COMMIT}:real-data.js" > "$NEWS_REVIEW_RECOVERY_DIR/real-data.js"
+            git show "${RECOVERY_COMMIT}:outputs/gemini-homepage-review/latest.json" > "$NEWS_REVIEW_RECOVERY_DIR/latest.json"
+          fi
           node scripts/fetch_real_sources.mjs
           cp real-data.js taxonomy.js site/
           node experiments/gemini-homepage-review/test-integration.mjs
