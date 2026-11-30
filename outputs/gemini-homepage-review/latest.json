@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-30T06:17:20.152Z",
+  "updatedAt": "2026-11-30T08:27:52.786Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -1959,5 +1959,4350 @@
       "reviewVerdict": "HIDE",
       "mainEventId": "none"
     }
-  ]
+  ],
+  "fullReviewVersion": "full-article-review-v1",
+  "fullIntake": {
+    "v3_5b2e1071f9270731810d": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/ian-buck-sc26",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_22105e34df78748c6229": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/dgx-spark-hpc-developer-kit-sc26",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b8e7be2cb0affda5b21b": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/ai-infrastructure-supply-chain",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_06210b385a57083247a3": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/lambda-photonics",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_4b840f2a05a20d7d42b3": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/slurm-quantum-computing-supercomputing",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b3a644d77d16d74a30de": {
+      "state": "archive",
+      "url": "blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_65590bf08700d1baa00c": {
+      "url": "sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_googl_8_k_2026_11_24_0001193125_26_475973",
+        "title": "Google filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "Google"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
+        "publishedAt": "2026-11-24",
+        "summary": "Google 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Google filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Google"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_65590bf08700d1baa00c",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_8eb6b3b96d50433de6c1": {
+      "url": "sec.gov/Archives/edgar/data/1571996/000157199626000050/dell-20261124.htm",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_dell_8_k_2026_11_24_0001571996_26_000050",
+        "title": "Dell filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "Dell"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/dell-20261124.htm",
+        "publishedAt": "2026-11-24",
+        "summary": "Dell 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Dell filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Dell"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_8eb6b3b96d50433de6c1",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_611d8709eea467783ec9": {
+      "url": "sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_nvda_8_k_2026_11_23_0001045810_26_000090",
+        "title": "NVIDIA filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "NVIDIA"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+        "publishedAt": "2026-11-23",
+        "summary": "NVIDIA 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "NVIDIA filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "NVIDIA"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_611d8709eea467783ec9",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_b0ac8639e4e0c9fe7df5": {
+      "url": "sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_meta_8_k_2026_11_23_0001628280_26_075541",
+        "title": "Meta filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "Meta"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
+        "publishedAt": "2026-11-23",
+        "summary": "Meta 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Meta filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Meta"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_b0ac8639e4e0c9fe7df5",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_ff4b94fcee2a0a2fbf83": {
+      "url": "sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_hpe_8_k_2026_11_23_0001645590_26_000097",
+        "title": "HPE filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "HPE"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm",
+        "publishedAt": "2026-11-23",
+        "summary": "HPE 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "这类信息关系到 AI 服务器从单卡采购转向整机柜交付，立讯应关注电源、散热、线束、连接器和组装复杂度变化。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "HPE filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "HPE"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_ff4b94fcee2a0a2fbf83",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_b79e7c286bba2930158c": {
+      "url": "sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_amd_8_k_2026_11_20_0000002488_26_000218",
+        "title": "AMD filed 8-K",
+        "signalCategory": "财报",
+        "industry": "核心零部件",
+        "topic": "8-K",
+        "companies": [
+          "AMD"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm",
+        "publishedAt": "2026-11-20",
+        "summary": "AMD 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "AMD filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "AMD"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_b79e7c286bba2930158c",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_1c2790f468ea0d4fbec2": {
+      "url": "sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+      "publishedAt": "2026-11-06",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_smci_10_q_2026_11_06_0001375365_26_000027",
+        "title": "Supermicro filed 10-Q",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "10-Q",
+        "companies": [
+          "Supermicro"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+        "publishedAt": "2026-11-06",
+        "summary": "Supermicro 10-Q filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "10-K/10-Q 要重点抽取资本开支、库存、客户集中度、毛利和风险因素，不能只停留在 filing 本身。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Supermicro filed 10-Q",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Supermicro"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_1c2790f468ea0d4fbec2",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_358341bdd38ed32f95f7": {
+      "url": "sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+      "publishedAt": "2026-11-05",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_msft_8_k_2026_11_05_0001193125_26_448357",
+        "title": "Microsoft filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "Microsoft"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+        "publishedAt": "2026-11-05",
+        "summary": "Microsoft 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Microsoft filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Microsoft"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_358341bdd38ed32f95f7",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_4422e6385cdc151b4327": {
+      "url": "sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
+      "publishedAt": "2026-11-05",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_mu_8_k_2026_11_05_0001104659_26_123389",
+        "title": "Micron filed 8-K",
+        "signalCategory": "财报",
+        "industry": "核心零部件",
+        "topic": "8-K",
+        "companies": [
+          "Micron"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
+        "publishedAt": "2026-11-05",
+        "summary": "Micron 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Micron filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Micron"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_4422e6385cdc151b4327",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_7a42846bacea9a177123": {
+      "url": "sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_sec_smci_8_k_2026_11_03_0001375365_26_000026",
+        "title": "Supermicro filed 8-K",
+        "signalCategory": "财报",
+        "industry": "数据中心硬件",
+        "topic": "8-K",
+        "companies": [
+          "Supermicro"
+        ],
+        "importance": "未知",
+        "sourceId": "sec_edgar",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm",
+        "publishedAt": "2026-11-03",
+        "summary": "Supermicro 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
+        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "evidenceAvailability": "summary_only",
+        "originalLanguage": "en",
+        "sourceWeight": 5,
+        "sourceCategory": "regulatory",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Supermicro filed 8-K",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Filings",
+          "Supermicro"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_7a42846bacea9a177123",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_74d2e31f1c4995ff9773": {
+      "state": "archive",
+      "url": "wiringharnessnews.com/whma-february-3-5-2027-tempe-az",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_66c6d3ad44ebbcf0d897": {
+      "state": "archive",
+      "url": "wiringharnessnews.com/ewpte-may-4-6-2027-milwaukee-wi",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_820486ca48867dc63fd7": {
+      "state": "archive",
+      "url": "wiringharnessnews.com/wire-processing-becomes-the-easy-part-at-airmar",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f3745b2e56144a92d92f": {
+      "state": "archive",
+      "url": "wiringharnessnews.com/the-total-cost-of-ultrasonic-welding",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_57ab93baad3374ffb5bf": {
+      "state": "archive",
+      "url": "wiringharnessnews.com/dmc-launches-military-qualified-dlt-1100l-extended-lacelok-tool-for-wire-harness-bundling-in-confined-aerospace-applications",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a527c323c4a1b027ce06": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/jan-vardaman-on-the-state-of-the-industry-its-all-about-packaging-now-live-foundation-webinar",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_839021bd39adbfd9da6e": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/when-is-an-ai-gpu-really-done-verifying-completion-across-chiplets-resets",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2abaedf311226867ac10": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/yincae-introduces-uf-120ha-10-next-generation-low-cte-underfill-for-high-reliability-semiconductor-packaging",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e8bc916154e9a2a37f50": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/indium-corporation-webinar-to-explore-low-silver-solder-alloys-and-reliability-tradeoffs",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0f7170d0233886a999e3": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/qnity-to-acquire-meridians-electronics-business-expands-advanced-packaging-and-thermal-management-capabilities",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_1f513c90cd92184cdfac": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/amt-america-supports-resonacs-us-joint-consortium-to-advance-semiconductor-packaging-innovation",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_55ecf6d33b99c97b0a85": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/kulicke-soffa-accelerates-industry-shift-to-panel-level-capability-for-ai-applications",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f412181dcb911115b1e5": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/acm-research-expands-u-s-operations-with-oregon-rd-and-manufacturing-facility-as-part-of-100-million-investment",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_02112d9dc948ecfbf954": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/siemens-to-acquire-breker-verification-systems-to-expand-system-on-chip-verification-portfolio",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d7838f19e4badc1e9409": {
+      "state": "archive",
+      "url": "3dincites.com/2026/11/when-memory-is-scarce-every-good-die-counts-test-repair-and-reliability-across-sram-dram-hbm-and-emerging-memories",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_20f838d905fda1ec8f86": {
+      "state": "archive",
+      "url": "lightreading.com/5g/south-korea-wraps-up-nationwide-5g-sa-deployment-eyes-tiered-service-plans",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_62acae5b13c5f819a21d": {
+      "state": "archive",
+      "url": "lightreading.com/wireless/eurobites-elisa-drei-claim-roaming-breakthrough-with-5g-sa",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_62beb59da70de0ac0b34": {
+      "state": "archive",
+      "url": "lightreading.com/security/eurobites-bt-taps-anthropic-and-friends-to-offer-cyber-training-to-smes",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ae6d6bb2efc0daebdbd7": {
+      "state": "archive",
+      "url": "lightreading.com/5g/ee-and-ericsson-enhance-london-5g-by-putting-ai-in-the-ran",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c1f44584334cf3822dd8": {
+      "state": "archive",
+      "url": "lightreading.com/regulatory-politics/donald-trump-s-misconduct-hurts-any-us-case-against-huawei",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3ef36857e29a9ac15569": {
+      "state": "archive",
+      "url": "lightreading.com/satellite/spacex-ok-d-to-deploy-up-to-1m-ai-satellites-complete-constellation-by-2040",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_abc89b96fee927d5fbfd": {
+      "state": "archive",
+      "url": "lightreading.com/regulatory-politics/eurobites-openreach-sounds-isdn-warning-as-migration-deadline-nears",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_fbd462a5ae74414f1027": {
+      "state": "archive",
+      "url": "lightreading.com/5g/orange-taking-nokia-plus-nvidia-very-seriously-for-ran-tender",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d1d529ac41c17d669420": {
+      "state": "archive",
+      "url": "lightreading.com/broadband/ntia-spacex-agreement-undermines-goal-of-bead-fba",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a08d668b8d53a58f19c2": {
+      "state": "archive",
+      "url": "lightreading.com/broadband/at-t-calls-hfc-old-fashioned-as-legal-slugfest-with-spectrum-continues",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_001929fece428e0e79a8": {
+      "state": "archive",
+      "url": "lightreading.com/operations/eurobites-bics-airtel-africa-upgrade-roaming-partnership",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c30c1b3ebee6c310e46b": {
+      "state": "archive",
+      "url": "lightreading.com/broadband/nyc-seeks-public-input-on-new-broadband-plan",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3e6d46b7b6f8dca5c3de": {
+      "state": "archive",
+      "url": "lightreading.com/security/ericsson-provides-5g-for-spanish-military-exercise",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0f42ea45329b3d1e7689": {
+      "state": "archive",
+      "url": "lightreading.com/ai-machine-learning/nvidia-s-ceo-jensen-huang-is-back-after-a-presidential-assist-telcos-take-note",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b99e6d507408b8f1106d": {
+      "state": "archive",
+      "url": "lightreading.com/5g/the-huang-affair-at-nvidia-risks-blowback-for-nokia",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0e90f7050ddd143743c1": {
+      "state": "archive",
+      "url": "lightreading.com/finance/starhub-and-m1-to-merge-reshaping-singapore-s-telecom-landscape",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3a3573060af84834266f": {
+      "state": "archive",
+      "url": "lightreading.com/ai-machine-learning/t-mobile-pushes-ahead-with-ai-ran-toward-6g",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_4a5836336484d9862957": {
+      "state": "archive",
+      "url": "lightreading.com/video-broadcast/fcc-proposes-to-relax-radio-and-tv-ownership-rules",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_1475451fd7a98e94de5f": {
+      "state": "archive",
+      "url": "lightreading.com/business-transformation/lg-uplus-seeks-to-monetize-ai-with-2027-organizational-reshuffle",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_1e2f9a01d02b3b8cd76c": {
+      "state": "archive",
+      "url": "lightreading.com/satellite/most-new-starlink-subs-can-score-better-deals-under-dynamic-pricing-model-navi",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_37ae115ca7a2f0b3cc97": {
+      "state": "archive",
+      "url": "lightreading.com/5g/nokia-tie-up-with-nvidia-on-ai-ran-gets-warning-from-orange-cto",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_96a7f7468e27e3ceda35": {
+      "state": "archive",
+      "url": "lightreading.com/regulatory-politics/fcc-tightens-grip-on-chinese-telcos-blocks-direct-access-to-us-phone-numbers",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b6856abfb560daab486b": {
+      "state": "archive",
+      "url": "lightreading.com/sustainability/eurobites-vmo2-soups-up-its-social-broadband-packages",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2ddb87a5b9428017eecc": {
+      "state": "archive",
+      "url": "lightreading.com/cable-technology/maria-popo-stepping-down-as-scte-ceo",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bf6c5e45c364d982e65f": {
+      "state": "archive",
+      "url": "lightreading.com/satellite/satellite-broadband-to-capture-most-market-share-from-fwa-report",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2239803e79b404145618": {
+      "state": "archive",
+      "url": "lightreading.com/satellite/eurobites-orange-spain-to-track-cattle-with-skylo-s-satellites",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_1e12e0a03ad44c91c530": {
+      "state": "archive",
+      "url": "lightreading.com/5g/t-mobile-grabs-for-bluewater-s-600mhz-licenses-keeping-them-out-of-spacex-s-reach",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7a9dfa6d1c5d76f64e45": {
+      "state": "archive",
+      "url": "lightreading.com/iot/verizon-iot-connects-bosch-motorsport-race-cars-at-200-mph",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_78c31db4fb838c0a1a93": {
+      "state": "archive",
+      "url": "lightreading.com/broadband/ustelecom-to-new-congress-let-us-build",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bdecd656c96b83380ef9": {
+      "state": "archive",
+      "url": "lightreading.com/wireless/eurobites-ericsson-joins-dots-at-spanish-hq-to-showcase-indoor-coverage",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e9e4c38c5b0318043f9f": {
+      "state": "archive",
+      "url": "lightreading.com/5g/amd-telco-chief-touts-cpus-for-ai-ran",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d5f2d7bf47a20036037c": {
+      "state": "archive",
+      "url": "lightreading.com/ai-machine-learning/vodafonethree-to-test-nokia-s-ai-ran-with-nvidia-gpus",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_cd874cf3f3781add3547": {
+      "state": "archive",
+      "url": "lightreading.com/broadband/workers-at-at-t-fiber-jv-threaten-to-strike",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e3ae7d2217219b0ed3e4": {
+      "state": "archive",
+      "url": "lightreading.com/finance/cable-one-skips-10m-interest-payment-as-mega-broadband-deal-drags-on",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e9b01bc82d0f46022aea": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/data-marc-marquez-history-motogp-championship-ducati",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_859941f5ffe6c173162e": {
+      "state": "archive",
+      "url": "news.lenovo.com/signs-antalya-ai-pledge-cop31",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e1524ead6052e59646f6": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/lenovo-leader-2026-idc-marketscape-dws",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_9db742cf3c15a776188c": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/lenovo-earns-frost-sullivans-2026-asia-pacific-agentic-ai-solutions-competitive-strategy-leadership-recognition",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_6c2772317a48eab781ac": {
+      "state": "archive",
+      "url": "news.lenovo.com/right-ai-infrastructure-time-with-lenovo-ai-express",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_89ce85c5c182cc332824": {
+      "state": "archive",
+      "url": "news.lenovo.com/q2-2026-27-key-achievements-and-milestones-infographic",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0f42c458d766fc4f4d36": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/q2-fy-2026-27",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0af333fb86c7c0acaa7e": {
+      "state": "archive",
+      "url": "news.lenovo.com/bring-sovereign-secure-ai-to-where-your-business-runs",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0570cfd343236c1c5d18": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/lenovo-joins-ki-park-to-accelerate-ai-adoption-in-industry",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_61273c914832c72e8dc7": {
+      "state": "archive",
+      "url": "news.lenovo.com/harnessing-ai-and-hpc-to-push-the-frontiers-of-human-knowledge",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2f6fa8897a61d197a344": {
+      "state": "archive",
+      "url": "news.lenovo.com/next-chapter-lenovo-360-smarter-experience-ai-era",
+      "publishedAt": "2026-11-11",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_fcbe2194fc2235dfbfc8": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/a-problem-shared-is-a-problem-halved-what-call-eva-reveals",
+      "publishedAt": "2026-11-10",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_93a6faebf3ad0e2006ab": {
+      "state": "archive",
+      "url": "news.lenovo.com/pressroom/press-releases/work-reborn-ai-ready-workplace",
+      "publishedAt": "2026-11-10",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e9d875ed7cc9ea06637b": {
+      "state": "archive",
+      "url": "news.lenovo.com/accelerating-scientific-discovery-worldwide-hpc-ai-infrastructure",
+      "publishedAt": "2026-11-09",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_91de9563fc3207a741f7": {
+      "state": "archive",
+      "url": "news.lenovo.com/drone-data-fireline-legion-technology-supports-wildfire-mapping",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e2932326d86d47dd3f23": {
+      "state": "archive",
+      "url": "news.lenovo.com/from-ai-adoption-to-ai-growth-indasys-builds-new-business-opportunities-with-lenovo-truscale-infrastructure-as-a-service",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c48c6e1494c3fe1c8318": {
+      "state": "archive",
+      "url": "wiwynn.com/news/wiwynn-wins-taiwans-national-sustainable-development-award-and-is-named-one-of-taiwans-top-10-sustainable-manufacturing-companies",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0674c12abf19e3ad5e8b": {
+      "state": "archive",
+      "url": "wiwynn.com/news/wiwynn-partners-with-rewood-to-promote-campus-tree-care-resource-circularity-and-talent-development",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b014935b6d1fcf34dc2a": {
+      "state": "archive",
+      "url": "wiwynn.com/news/wiwynn-reports-third-quarter-2026-financial-results",
+      "publishedAt": "2026-11-09",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_40d5a10b422a5838588d": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/press-release/2026/11/hpe-names-jennifer-nason-to-board-of-directors.html",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7e24909e5b5f0374238e": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/blog-post/2026/11/hpe-stacks-10-of-the-top-15-most-powerful-supercomputers-in-the-world.html",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_db5ca516b85ddc946011": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/press-release/2026/11/hpe-built-lux-ai-cluster-debuts-at-no-14-on-the-top500.html",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_db412dd48eace532961d": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/blog-post/2026/11/how-can-enterprises-control-ai-token-costs-at-scale.html",
+      "publishedAt": "2026-11-12",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d44dd549d298aaadb20c": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/press-release/2026/11/royal-australasian-college-of-surgeons-targets-au21-million-in-savings-with-hpe-private-cloud.html",
+      "publishedAt": "2026-11-10",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a0b8927cd24f72b040da": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/blog-post/2026/11/its-official-mercedes-amg-petronas-formula-one-team-and-driver-kimi-antonelli-win-both-the-constructors-and-drivers-championships-with-support-from-hpe.html",
+      "publishedAt": "2026-11-08",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_dfe15a38c4bb52d1f2ef": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/blog-post/2026/11/before-you-modernize-measure-how-hpe-cloudphysics-helps-assess-and-optimize-your-infrastructure.html",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_eec93ec8eb5da14b5364": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/press-release/2026/11/hpe-to-present-live-audio-webcast-of-fiscal-2026-fourth-quarter-earnings-conference-call.html",
+      "publishedAt": "2026-11-02",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7f1a57535961b8f5242d": {
+      "state": "archive",
+      "url": "hpe.com/us/en/newsroom/blog-post/2026/11/in-the-agentic-enterprise-resilience-means-control.html",
+      "publishedAt": "2026-11-02",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_84aff6a3b0b5fee5f9d1": {
+      "state": "archive",
+      "url": "investors.delltechnologies.com/news-events/press-releases/detail/1662/university-of-alabama-builds-statewide-high-performance-computing-center-with-dell-technologies",
+      "publishedAt": "2026-11-11",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_cd55726dc5fc0475210e": {
+      "state": "archive",
+      "url": "opencompute.org/news/how-to-get-involved-with-the-open-compute-project-2",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3289de8ab176980cb54b": {
+      "state": "archive",
+      "url": "opencompute.org/news/voting-is-open-ocp-project-lead-elections",
+      "publishedAt": "2026-11-21",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f5a172b4700e004e4c54": {
+      "state": "archive",
+      "url": "opencompute.org/news/the-infrastructure-challenges-of-ai-data-centers-and-how-ai-could-help-manage-them",
+      "publishedAt": "2026-11-05",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_36069cfb92fc135c86f0": {
+      "state": "archive",
+      "url": "investor.marvell.com/news-events/press-releases/detail/1044/marvell-and-penguin-solutions-collaborate-to-address-data-center-ai-memory-and-accelerate-inference-at-scale",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_925df6daa78d9d8d1f60": {
+      "state": "archive",
+      "url": "investor.marvell.com/news-events/press-releases/detail/1043/marvell-scales-connectivity-to-address-ai-infrastructures-next-bottleneck-at-supercomputing-2026",
+      "publishedAt": "2026-11-13",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_516e8e85c26f0512d14f": {
+      "state": "archive",
+      "url": "investor.marvell.com/news-events/press-releases/detail/1042/marvell-appoints-three-new-independent-directors-to-its-board",
+      "publishedAt": "2026-11-12",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_fb9ce7940cfe1ff3b193": {
+      "state": "archive",
+      "url": "investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results",
+      "publishedAt": "2026-11-06",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_6b4ae1aefe395dfdb21a": {
+      "state": "archive",
+      "url": "investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-in-ai-connectivity",
+      "publishedAt": "2026-11-02",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3522d5aa96c8b2dd40d7": {
+      "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_vertiv_news_2026_11_16_vertiv_atlas_proves_ai_infrastructure_ahead_of_silicon",
+        "title": "Vertiv ATLAS proves AI infrastructure ahead of silicon",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Vertiv"
+        ],
+        "importance": "未知",
+        "sourceId": "vertiv_news",
+        "sourceUrl": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon/",
+        "publishedAt": "2026-11-16",
+        "summary": "The source did not provide enough attributable summary evidence; open the original article before drawing conclusions.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "official",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Vertiv ATLAS proves AI infrastructure ahead of silicon",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Power",
+          "Vertiv"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "placeholder_summary_requires_source_body; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_3522d5aa96c8b2dd40d7",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "placeholder_summary_requires_source_body",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "placeholder_summary_requires_source_body",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "403 Forbidden: https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon/",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "placeholder_summary_requires_source_body"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_eb0b3ba9e451996ea39d": {
+      "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-high-density-remote-power-panel-for-next-generation-ai-data-centers",
+      "publishedAt": "2026-11-13",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "focus_conditions_not_met",
+      "article": {
+        "id": "real_vertiv_news_2026_11_13_vertiv_introduces_high_density_remote_power_panel_for_next_generatio",
+        "title": "Vertiv introduces high-density remote power panel for next-generation AI data centers",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Vertiv"
+        ],
+        "importance": "中",
+        "sourceId": "vertiv_news",
+        "sourceUrl": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-high-density-remote-power-panel-for-next-generation-ai-data-centers/",
+        "publishedAt": "2026-11-13",
+        "summary": "13, 2026) — Vertiv Holdings Co. (NYSE: VRT), a global leader in critical digital infrastructure, today introduced the Vertiv™ PowerStation 3100 RPP , a high-density remote power panel designed to help data center operators streamline power distribution for AI and high-performance computing (HPC) racks with power densities exceeding 100 kW. These architectures introduce new protection and power-isolation requirements. Delivered as a complete, UL-891 listed assembly, the solution is designed to support both fully AC power distribution and DC power rack architectures, enabling operators to standardize on a single platform across deployment types. The solution can be deployed as a standalone system or integrated with Vertiv™ SmartRun, Vertiv's integrated infrastructure solution that combines power and thermal management into a pre-configured system, or with Vertiv™ OneCore, a scalable, factory-built data center solution that brings together Vertiv power, thermal, and IT infrastructure.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "新产品"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "official",
+        "briefingValue": [],
+        "relevance": "高",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Vertiv introduces high-density remote power panel for next-generation AI data centers",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": true,
+        "searchTags": [
+          "AI",
+          "Data Center",
+          "Power",
+          "Vertiv"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p5s1",
+            "actor": "Vertiv",
+            "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
+            "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+            "eventType": "product",
+            "stage": "unknown",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+            "paragraphId": 5,
+            "objectLevel": "unknown",
+            "eventTime": null,
+            "publishedAt": "2026-11-13",
+            "titleFit": 4,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p5s1",
+              "actor": "Vertiv",
+              "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
+              "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+              "eventType": "product",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+              "paragraphId": 5,
+              "objectLevel": "unknown",
+              "eventTime": null,
+              "publishedAt": "2026-11-13",
+              "titleFit": 4,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p8s1",
+              "actor": "Vertiv PowerStation",
+              "object": "The 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
+              "action": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
+              "paragraphId": 8,
+              "objectLevel": "unknown",
+              "eventTime": null,
+              "publishedAt": "2026-11-13",
+              "titleFit": 2,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "新产品"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": {
+            "id": "p5s1",
+            "actor": "Vertiv",
+            "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
+            "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+            "eventType": "product",
+            "stage": "unknown",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+            "paragraphId": 5,
+            "objectLevel": "unknown",
+            "eventTime": null,
+            "publishedAt": "2026-11-13",
+            "titleFit": 4,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "product_technology_change",
+          "detectedIncrementEvidence": "confirmed_direct_business_subject; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; specific_relevant_change",
+          "eventType": "product",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": ""
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_eb0b3ba9e451996ea39d",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "product_technology_change",
+          "decisionStatus": "accepted",
+          "decisionGate": "accepted",
+          "reasonCodes": [
+            "confirmed_direct_business_subject",
+            "substantive_industry_event",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "specific_relevant_change"
+          ],
+          "mainObject": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+          "articleSubjects": [
+            {
+              "productId": "gpu_chip",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            },
+            {
+              "productId": "ai_rack_scale_integration",
+              "relationshipLevel": "direct",
+              "productRole": "article_subject",
+              "evidenceStatus": "partially_verified",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p5s1",
+          "candidateDecisions": [
+            {
+              "id": "p5s1",
+              "eventType": "product",
+              "stage": "unknown",
+              "actor": "Vertiv",
+              "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
+              "homepage": true,
+              "relevance": "high",
+              "importance": "medium",
+              "decisionGate": "accepted",
+              "reasons": [
+                "specific_relevant_change"
+              ]
+            },
+            {
+              "id": "p8s1",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "Vertiv PowerStation",
+              "object": "The 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p4s2",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "未明确",
+              "object": "Delivering 415 V or 480 V power to the rack through four-wire designs can increase available fault current, raising short circuit withstand requirements at the rack level.",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Delivering 415 V or 480 V power to the rack through four-wire designs can increase available fault current, raising short circuit withstand requirements at the rack level.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_473fd9924538dd2a1fdc": {
+      "state": "archive",
+      "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-medium-voltage-power-system-to-help--ai-data-centers-connect-to-the-grid-faster-and-free-indoor-space-for-compute",
+      "publishedAt": "2026-11-12",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3239109b7f356425b848": {
+      "state": "archive",
+      "url": "eetimes.com/penguin-revives-retired-ddr4-for-ai-servers",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_baf51974cd4e3b47d107": {
+      "state": "archive",
+      "url": "eetimes.com/beyond-lithography-the-battle-for-semiconductor-manufacturing-yield",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_5928acd970064f11631a": {
+      "state": "archive",
+      "url": "eetimes.com/huawei-next-big-ai-move-hbm-workaround",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_213e36592436bf45caab": {
+      "state": "archive",
+      "url": "eetimes.com/siemens-adds-soc-verification-and-software-debug-with-two-planned-deals",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d8a5f25b8e85e5062480": {
+      "state": "archive",
+      "url": "eetimes.com/bridging-the-research-to-manufacturing-gap-in-canadas-semiconductor-industry",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b6768045e15628f143fd": {
+      "state": "archive",
+      "url": "eetimes.com/eu-rules-bring-new-safety-requirements-for-farm-robots",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f4d878b9e385cf50d1eb": {
+      "state": "archive",
+      "url": "eetimes.com/unikey-electronics-named-recom-global-authorized-distributor-at-electronica-2026",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0a8b7967766675ca76c9": {
+      "state": "archive",
+      "url": "eetimes.com/infineon-coolset-sip-enables-efficient-first-time-right-auxiliary-power-designs",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3f42c91aaa5f97bdc597": {
+      "state": "archive",
+      "url": "semiengineering.com/blog-review-nov-25-3",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a8e5def6f04e26aa03ad": {
+      "url": "semiengineering.com/chip-industry-technical-paper-roundup-nov-25-2",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_semiconductor_engineering_2026_11_25_chip_industry_technical_paper_roundup_nov_25",
+        "title": "Chip Industry Technical Paper Roundup: Nov. 25",
+        "signalCategory": "供应链",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "Semiconductor Engineering"
+        ],
+        "importance": "未知",
+        "sourceId": "semiconductor_engineering",
+        "sourceUrl": "https://semiengineering.com/chip-industry-technical-paper-roundup-nov-25-2/",
+        "publishedAt": "2026-11-25",
+        "summary": "Hybrid-bonded 3D NAND analog IMC; defect-aware chiplet matching for HI yield; HBF latency reduction for GPU systems; backside clock meshes for BSPDN; LLM-agent verification for post-quantum HW; self-supervised CMP virtual metrology; e-beam stitching losses in SOI waveguides.",
+        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal"
+        ],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Chip Industry Technical Paper Roundup: Nov. 25",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "GPU",
+          "Packaging",
+          "Storage",
+          "Semiconductor Engineering"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_a8e5def6f04e26aa03ad",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [
+            {
+              "productId": "gpu_chip",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            },
+            {
+              "productId": "nand_flash",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_2bb3f962a7e0f8f56d6d": {
+      "state": "archive",
+      "url": "semiengineering.com/why-ai-struggles-to-reuse-chip-designs",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e15fa596df6338043779": {
+      "state": "archive",
+      "url": "semiengineering.com/ai-vs-high-level-synthesis",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_8e4fd3123572a45267f8": {
+      "state": "archive",
+      "url": "semiengineering.com/ai-can-read-the-code-but-can-it-understand-the-chip",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e51be1474d26ec197e6e": {
+      "state": "archive",
+      "url": "semiengineering.com/hope-is-not-a-strategy-what-first-silicon-success-really-takes",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a363ea78326dda02504c": {
+      "state": "archive",
+      "url": "semiengineering.com/why-photonic-design-is-becoming-a-system-level-challenge",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_24a4cb48850726f30ed5": {
+      "state": "archive",
+      "url": "semiengineering.com/designing-a-microarchitecture-from-formal-proof-to-full-system",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0f836da85f7c3ca948b7": {
+      "state": "archive",
+      "url": "semiengineering.com/how-can-ai-build-faster-and-better-silicon-for-physical-ai",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d1b37190658b9c02ae09": {
+      "state": "archive",
+      "url": "semiengineering.com/a-link-is-not-architecture-why-multi-die-systems-need-more-than-die-to-die-connectivity",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_230632654606516225c8": {
+      "state": "archive",
+      "url": "trendforce.com/presscenter/news/20261127-13327.html",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ad7838135c3e448b80ad": {
+      "state": "archive",
+      "url": "trendforce.com/presscenter/news/20261125-13321.html",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_514ec78879eca0101add": {
+      "state": "archive",
+      "url": "trendforce.com/presscenter/news/20261124-13318.html",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_730850e1530535ded9ff": {
+      "state": "archive",
+      "url": "trendforce.com/presscenter/news/20261119-13314.html",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_209ec7f1e8df68ad0e30": {
+      "state": "archive",
+      "url": "tomshardware.com/tech-industry/artificial-intelligence/north-korea-shows-off-new-fountain-of-wisdom-ai-chatbot-homegrown-llm-bans-socio-political-queries-and-warns-users-they-are-fully-responsible-for-consequences",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bf14922e2915753d5901": {
+      "state": "archive",
+      "url": "tomshardware.com/service-providers/network-providers/iran-reportedly-used-starlink-to-attack-u-s-forces-with-drones-in-the-middle-east-analysts-say-washington-hesitant-on-geo-blocking-country-due-to-dissident-use",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_08c614ea748f4ca7ffe7": {
+      "state": "archive",
+      "url": "tomshardware.com/tech-industry/data-centers/ai-data-centers-are-moving-into-downtown-skyscrapers-developers-propose-11-to-13-story-urban-towers-despite-heavy-floor-retrofits-and-electrical-grid-strain",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_be10b45bd67190b2cd1d": {
+      "state": "archive",
+      "url": "tomshardware.com/video-games/retro-gaming/bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcontroller-uses-pwm-tricks-and-sram-caching-for-a-24x-speed-boost-outputs-rick-astley-animations-to-a-crt-tv",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_5189eebfa4e8983dfa83": {
+      "state": "archive",
+      "url": "tomshardware.com/peripherals/wearable-tech/this-tooth-mounted-device-recognizes-silent-speech-and-could-be-a-discreet-way-to-use-voice-commands-or-talk-to-ai-early-invisispeech-tests-finds-the-device-correctly-recognizes-speech-over-90-percent-of-the-time",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_def5850a41da063f93e9": {
+      "state": "archive",
+      "url": "tomshardware.com/pc-components/ssds/lexars-fast-4tb-gen-5-ssd-is-now-35-percent-off-this-cyber-monday-usd350-discount-makes-this-high-performance-drive-just-16-cents-per-gb",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f0a20df1a3466aadb236": {
+      "state": "archive",
+      "url": "tomshardware.com/pc-components/this-2tb-msi-spatium-m560-is-only-7-cents-per-gb-in-cyber-monday-deal-the-budget-friendly-pcie-5-0-nvme-ssd-deal-youve-been-waiting-for",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a4096d104b3fba40551c": {
+      "state": "archive",
+      "url": "tomshardware.com/tech-industry/artificial-intelligence/banned-nvidia-blackwell-ai-racks-surface-in-china-data-center-tied-to-usd14m-loan-and-alleged-spy-alice-huang",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d1105bca518e7d635b4d": {
+      "state": "archive",
+      "url": "tomshardware.com/tech-industry/space/fcc-approves-elon-musks-1-million-satellite-starmind-orbital-data-center-plan-first-747-sized-compute-unit-due-by-2033-despite-kessler-syndrome-fears",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_fa3e50b9467b777c6a9d": {
+      "state": "archive",
+      "url": "tomshardware.com/video-games/pc-gaming/this-itch-io-game-has-you-stealing-ram-as-ram-altman-dodge-cars-outrun-unionized-gnomes-and-sneak-ram-grabs-into-a-terms-of-service-agreement",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_58daac3715de64b3166c": {
+      "state": "archive",
+      "url": "tomshardware.com/pc-components/boost-your-storage-while-this-6tb-wd-my-passport-external-hard-drive-is-usd90-off-just-4-cents-per-gb-2-25-inch-drive-now-usd239",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3f9f33ced4473558c494": {
+      "state": "archive",
+      "url": "techpowerup.com/355294/tsmc-sees-most-chipmakers-bypassing-a16-on-the-way-to-a14",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_75da3948b0ca2faff125": {
+      "state": "archive",
+      "url": "techpowerup.com/355292/intels-arc-b580-listed-for-usd-599-99-on-newegg-amid-end-of-life-rumors",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a456d6276573931f3549": {
+      "state": "archive",
+      "url": "techpowerup.com/355289/dram-prices-may-level-off-in-late-2027-before-dropping-in-2028",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2fb7c09d95d279765085": {
+      "state": "archive",
+      "url": "techpowerup.com/355286/warframes-tau-expansion-is-big-enough-to-be-a-sequel-and-lands-on-december-9",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c94437198e17972261e8": {
+      "state": "archive",
+      "url": "techpowerup.com/355285/eas-iron-man-game-could-be-revealed-at-the-game-awards",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2f740e61c996674b5043": {
+      "state": "archive",
+      "url": "techpowerup.com/355280/linux-mint-27-goes-wayland-overhauls-system-apps-and-officially-fixes-hibernation",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e23158e66a67bab9087f": {
+      "state": "archive",
+      "url": "techpowerup.com/355276/intel-names-raptor-lake-s-next-alongside-bartlett-lake-s-in-new-driver-update",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_01b43be0cd886c654c65": {
+      "state": "archive",
+      "url": "techpowerup.com/355267/qnap-introduces-ts-hx65u-rackmount-zfs-nas-e1-s-ssd-hybrid-storage",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e284869f9d474f447f96": {
+      "state": "archive",
+      "url": "techpowerup.com/355261/limited-demand-visibility-and-growing-supply-chain-caution-heighten-risk-of-dram-contract-price-declines-in-2028",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_836344bed4928d36babf": {
+      "state": "archive",
+      "url": "techpowerup.com/355250/kioxia-and-nvidia-collaborate-to-expand-effective-high-bandwidth-memory-capacity-with-ssds",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_966026ca3ad154acc151": {
+      "state": "archive",
+      "url": "techpowerup.com/355234/kioxia-announces-gp2-super-high-iops-ssd-series",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3e8a22e54aa7f4c83283": {
+      "state": "archive",
+      "url": "techpowerup.com/355230/intel-razor-lake-ax-mop-chip-pictured-with-four-lp5x-memory-pads-memory-not-included",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_12cba1e221b950d5f262": {
+      "state": "archive",
+      "url": "techpowerup.com/355220/ubuntu-details-ai-desktop-integration-optional-local-first-privacy-and-security-by-design",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3d7d19a252c7b5b4c584": {
+      "state": "archive",
+      "url": "techpowerup.com/355196/nvidia-cuts-rtx-50-series-supply-as-rtx-60-series-faces-possible-delay-per-reports",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_5b3236d20579f718f5be": {
+      "state": "archive",
+      "url": "techpowerup.com/355210/sk-hynix-to-start-3d-dram-production-in-2031",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_9a5322449766475435e9": {
+      "state": "archive",
+      "url": "techpowerup.com/355199/samsung-and-sk-hynix-to-license-ymtcs-xtacking-technology",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_62496778921c0dc58b86": {
+      "state": "archive",
+      "url": "techpowerup.com/355201/qnap-launches-2u-12-inch-short-depth-8-bay-hdd-nas-ts-h1065eu-ts-h1065eu-rp",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ee4e55d503d4e62b8758": {
+      "state": "archive",
+      "url": "techpowerup.com/355195/intel-core-ultra-4000-nova-lake-s-preliminary-specs-leaked",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bfee75a424169b636823": {
+      "state": "archive",
+      "url": "techpowerup.com/355171/inno3ds-single-slot-rtx-5060-ti-pro-gets-listed-in-japan-for-about-usd-1-060",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e4ebf5a410f917410a47": {
+      "state": "archive",
+      "url": "techpowerup.com/355151/asrock-industrial-unveils-robotics-in-a-box-to-democratize-physical-ai-development",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ab580c5dd03fecef5239": {
+      "state": "archive",
+      "url": "servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_58c5fc0b573b4fcfbbea": {
+      "state": "archive",
+      "url": "servethehome.com/kioxia-gp2-series-ssd",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a0f83d90523cc3875c15": {
+      "state": "archive",
+      "url": "servethehome.com/supermicro-sys-e103-14p-h-fanless-panther-lake-review",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7a88a2ee9c890deb0205": {
+      "state": "archive",
+      "url": "storagereview.com/news/microsoft-ignite-2026-azure-agentic-operations-arm-mcp-server-sre-agent",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a0699bccb4cc350e4156": {
+      "state": "archive",
+      "url": "storagereview.com/news/kioxia-gp2-ssd-18-million-iops-xl-flash-gen-3",
+      "publishedAt": "2026-11-26",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d75f8684978132d58bd4": {
+      "state": "archive",
+      "url": "storagereview.com/review/dell-pro-precision-with-gb10-review-64gb-vs-128gb",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bc5c1c7cdb8bb15d44c8": {
+      "state": "archive",
+      "url": "storagereview.com/news/proxmox-ve-9-3-cluster-wide-san-management-lvm-snapshots",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7da73dba2e201557d54b": {
+      "state": "archive",
+      "url": "storagereview.com/podcast/podcast-158-dapustor-roger-peene-512tb-ssd-scm-pcie-gen6-sc26",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_465f2e69a7c35480b9cf": {
+      "state": "archive",
+      "url": "storagereview.com/news/aws-reinvent-2026-intel-xeon-inference-local-cloud-workspaces-sessions",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_9096ee5eb6c99ea69c47": {
+      "state": "archive",
+      "url": "storagereview.com/news/highpoint-pae-bundles-external-rtx-pro-blackwell-gpu-pcie-gen5-x16-copprlink",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_db1ae7718e7b17d38e04": {
+      "state": "archive",
+      "url": "storagereview.com/podcast/podcast-157-quantum-skip-levens-scalar-i7-raptor-lto-10-sc26",
+      "publishedAt": "2026-11-23",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_bb88bd63bcee4412284d": {
+      "state": "archive",
+      "url": "storagereview.com/news/dell-powerrack-for-networking-nscale-ir9148-sn6600-ld-liquid-cooled",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_15c12252175c441d094d": {
+      "state": "archive",
+      "url": "storagereview.com/news/graid-vroc-amd-epyc-february-2027-linux-raid-1-boot",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_5f5b4f5e9891bac24d0b": {
+      "state": "archive",
+      "url": "storagereview.com/news/highpoint-rocket-9500a-intel-e810-100gbe-25gbe-nics",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_01a6b3ccf4efc5689062": {
+      "state": "archive",
+      "url": "storagereview.com/news/amd-rocm-10-2-hipfile-pytorch-lvm-mdraid-aiter-ryzen",
+      "publishedAt": "2026-11-20",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ebfaeeaef6e4f0277eac": {
+      "state": "archive",
+      "url": "storagereview.com/news/hammerspace-data-system-open-flash-platform-ofp-dpu-flash-xsight-e1",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_8aeb04ff86f293cc2b36": {
+      "state": "archive",
+      "url": "storagereview.com/news/microchip-flashtec-nvme-4016-controller-features-16-nand-channels-and-over-14-gb-s",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_710086e90118b4fffc15": {
+      "state": "archive",
+      "url": "storagereview.com/news/dell-powermaxos-10-5-powerpath-cyber-detect-opentelemetry-nvme-tcp",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a309ec29f80f5ef081f2": {
+      "state": "archive",
+      "url": "storagereview.com/news/ddn-exascaler-7-software-defined-lustre-ai2200-qualified-servers",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_4f70212674096f797cd3": {
+      "state": "archive",
+      "url": "storagereview.com/news/minio-announces-aistor-memory-is-ga-and-datadog-byoc-lakehouse-certification",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2dbfa02437d3cbb42572": {
+      "state": "archive",
+      "url": "storagereview.com/news/ssstc-pq2-industrial-qlc-ssd-bics-flash-8-pcie-gen4-m2-2280-2230",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_8278d9315cff0f12473a": {
+      "state": "archive",
+      "url": "storagereview.com/news/qnap-es1686adc-3u-16-bay-sas-u3-nvme-dual-controller-zfs-array",
+      "publishedAt": "2026-11-18",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_88f09617177a4c736e17": {
+      "state": "archive",
+      "url": "storagereview.com/news/ibm-fermilab-nvidia-quantum-co-design-platform-slurm-qrmi-fe4s4-79x",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7268fcb5cfb2d9606863": {
+      "state": "archive",
+      "url": "storagereview.com/news/hpe-lux-ai-cluster-top500-no-14-220-79-petaflops-ornl-genesis-mission",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_8a3597696368310deb97": {
+      "state": "archive",
+      "url": "storagereview.com/news/cornelis-cn6000-800g-omni-path-supernic-switch",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_7573875f2d16adf972a3": {
+      "state": "archive",
+      "url": "storagereview.com/news/amd-unveils-versal-tr-devices-with-229000-dmips-and-backside-attack-protection",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_cbea89592c78b37bb0e4": {
+      "state": "archive",
+      "url": "storagereview.com/news/altera-agilex-9-direct-rf-fpga-quantum-controller-oqc-nvidia-nvqlink",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_311e79837ad48990ea5d": {
+      "state": "archive",
+      "url": "ithome.com/1/034/403.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f344c3e8d7d5466fb356": {
+      "state": "archive",
+      "url": "ithome.com/1/034/396.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_705ed89af94f2da1c9fd": {
+      "state": "archive",
+      "url": "ithome.com/1/034/362.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_54edbb6414369d5a0d83": {
+      "state": "archive",
+      "url": "ithome.com/1/034/322.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e5d6caa9565618d38847": {
+      "state": "archive",
+      "url": "ithome.com/1/034/305.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_308c92ee202661d3b81d": {
+      "url": "ithome.com/1/034/292.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_ithome_2026_11_30_4_259",
+        "title": "小米米家窗帘伴侣卷帘版开启众筹：单次续航 4 个月，259 元",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/292.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，小米米家窗帘伴侣卷帘版现已在有品开启众筹，首发价 259 元起（ 点击前往 ）。 机身采用双向可取结构便于充电，支持倾斜安装、珠链松紧调节及夜间关闭指示灯的勿扰模式 。 官方强调，无需布线、不改电路，通过带动卷帘拉珠实现电动升降。",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "小米米家窗帘伴侣卷帘版开启众筹：单次续航 4 个月，259 元",
+        "titleEn": "小米米家窗帘伴侣卷帘版开启众筹：单次续航 4 个月，259 元",
+        "summaryZh": "IT之家 11 月 30 日消息，小米米家窗帘伴侣卷帘版现已在有品开启众筹，首发价 259 元起（ 点击前往 ）。 机身采用双向可取结构便于充电，支持倾斜安装、珠链松紧调节及夜间关闭指示灯的勿扰模式 。 官方强调，无需布线、不改电路，通过带动卷帘拉珠实现电动升降。",
+        "summaryEn": "IT之家 11 月 30 日消息，小米米家窗帘伴侣卷帘版现已在有品开启众筹，首发价 259 元起（ 点击前往 ）。 机身采用双向可取结构便于充电，支持倾斜安装、珠链松紧调节及夜间关闭指示灯的勿扰模式 。 官方强调，无需布线、不改电路，通过带动卷帘拉珠实现电动升降。",
+        "whyZh": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Server",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_308c92ee202661d3b81d",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/292.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_89875fc589afc3f148d0": {
+      "state": "archive",
+      "url": "ithome.com/1/034/291.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_76c6e3043464ffc741e1": {
+      "state": "archive",
+      "url": "electronics-cooling.com/2026/11/araymond-introduces-next-generation-uqds-for-data-center-liquid-cooling",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_12fa310211d71aa2eabc": {
+      "state": "archive",
+      "url": "electronics-cooling.com/2026/11/accelerating-innovation-a-formula-student-racing-success-story",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_2094845e72ac6831c996": {
+      "state": "archive",
+      "url": "teconnectivity.mediaroom.com/2026-11-12-TE-Connectivity-invests-in-New-York-State-R-D-and-manufacturing-facility-to-develop-next-generation-optical-connectivity-products",
+      "publishedAt": "2026-11-12",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_27d6ba3859edd29a2339": {
+      "url": "auto.gasgoo.com/news/202611/30I70479327C1207.shtml",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_gasgoo_2026_11_30_c_talk",
+        "title": "C Talk|对话海微李林峰",
+        "signalCategory": "产品",
+        "industry": "汽车电子",
+        "topic": "",
+        "companies": [
+          "盖世汽车"
+        ],
+        "importance": "未知",
+        "sourceId": "gasgoo",
+        "sourceUrl": "https://auto.gasgoo.com/news/202611/30I70479327C1207.shtml#nav",
+        "publishedAt": "2026-11-30",
+        "summary": "来源未提供足够的可归因摘要证据，请打开原文后再作判断。",
+        "whyItMatters": "产品信号只有在带来规格升级、备货变化或供应商切换时，才应进入管理层优先阅读。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "C Talk|对话海微李林峰",
+        "titleEn": "C Talk|对话海微李林峰",
+        "summaryZh": "来源未提供足够的可归因摘要证据，请打开原文后再作判断。",
+        "summaryEn": "来源未提供足够的可归因摘要证据，请打开原文后再作判断。",
+        "whyZh": "产品信号只有在带来规格升级、备货变化或供应商切换时，才应进入管理层优先阅读。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "盖世汽车"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_27d6ba3859edd29a2339",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_524ab5170b43f28ffc0e": {
+      "state": "archive",
+      "url": "auto.gasgoo.com/news/202611/30I70479581C601.shtml",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f5776470525bc374c2b6": {
+      "state": "archive",
+      "url": "auto.gasgoo.com/news/202611/30I70479556C601.shtml",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_99d2e4ffd3e977d3608e": {
+      "state": "archive",
+      "url": "auto.gasgoo.com/news/202611/30I70479539C601.shtml",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_fc704d29c62c41859a82": {
+      "state": "archive",
+      "url": "auto.gasgoo.com/news/202611/29I70479534C109.shtml",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_e68e2d621174a38ddb3d": {
+      "state": "archive",
+      "url": "pr.ezwire.com/Samtec/2026-11%20-%20Samtec/2026-11-03_Samtec_PR_UMD6-UDF6%20AcceleRate%20mP%2010mm%20SH/2026-11-03_Samtec_PR_UMD6-UDF6%20AcceleRate%20mP%2010mm%20SH.html",
+      "publishedAt": "2026-11-03",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_52afadffb795ea21fe57": {
+      "state": "archive",
+      "url": "se.com/ww/en/about-us/newsroom/news/press-releases/Manufacturers-can-scale-Industrial-Intelligence-faster-with-Schneider-Electric-Open-SoftwareDefined-Automation-on-AWS-6b06d16ae303219ee205f1c3",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_0b1133d94518a25ae9e3": {
+      "url": "datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_29_cloudpe_launches_cloud_region_in_noida_india",
+        "title": "CloudPe launches cloud region in Noida, India",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "DatacenterDynamics"
+        ],
+        "importance": "未知",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
+        "publishedAt": "2026-11-29",
+        "summary": "The source did not provide enough attributable summary evidence; open the original article before drawing conclusions.",
+        "whyItMatters": "对立讯来说，这是客户供应链区域化和竞品产能迁移信号，影响印度/越南产能布局、客户审计、订单分配和备选供应商策略。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "CloudPe launches cloud region in Noida, India",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Data Center",
+          "Cloud",
+          "DatacenterDynamics"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "placeholder_summary_requires_source_body; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_0b1133d94518a25ae9e3",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "placeholder_summary_requires_source_body",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "placeholder_summary_requires_source_body",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "placeholder_summary_requires_source_body"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_e6ee656c105ce5770582": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/telco-play-launches-standalone-5g-network-in-poland",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_154fa88ef1f2378a35db": {
+      "url": "datacenterdynamics.com/en/news/ai-data-center-developer-lian-plans-500m-ipo-in-london-uk",
+      "publishedAt": "2026-11-29",
+      "firstSeen": "2026-11-30T06:17:20.152Z",
+      "state": "archive",
+      "reason": "model_archive"
+    },
+    "v3_0995cfcaaba6f9fa5fee": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/construction-begins-on-ai-data-center-for-leipzig-university-germany",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ff1be8182849806d11de": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/opinions/from-pilot-to-production-three-enterprise-ai-infrastructure-decisions-that-matter",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_6568eda2f96d9a8671cd": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/sebastian-gemkow",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a9900b333ab762ecd81e": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/opinions/the-hidden-reliability-layer-in-data-centers-why-physical-connections-matter-more-than-ever",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c8845487da79b2e87376": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/spains-nxn-acquires-hosting-and-services-firm-occentus-networks",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_ad190188a963fcc73b9b": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/marketwatch/when-batteries-fail-can-data-centers-contain-the-fire",
+      "publishedAt": "2026-11-28",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f1ec78aeea592b55c412": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/analysis/trg-data-center-houston-atlanta",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d2f56f5ca99cc2b4c012": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/datlantis-pitches-underwater-data-centers-powered-by-offshore-wind",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_efd089952b697853e0c8": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/abundant-mines-plans-landfill-powered-bitcoin-mine-near-mexico-city",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_da3daaae8bfda54dd42f": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/bait-will-build-100-radio-bases-to-expand-the-altan-network",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_054bdc84534298a6b739": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/opinions/the-silicone-advantage-why-next-gen-data-centers-need-a-breathable-skin",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_a06221ad5cbee8f1ec76": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/whitepapers/hyperscale-data-center-solutions-for-confident-decommissioning",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_d0eed250430567bf4b21": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/sony-spin-off-altair-targets-edge-ai-connectivity-with-100m-raise-report",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_5e3773e0abf679fd83bb": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/nexus-dc-files-to-build-two-data-center-buildings-at-site-in-hubbard-texas",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_6a25a5614ba8eb86b993": {
+      "state": "archive",
+      "url": "datacenterdynamics.com/en/news/rackspace-winds-down-spot-cloud-service-after-security-incident",
+      "publishedAt": "2026-11-27",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_3a3f433bac29e61bbe92": {
+      "state": "approved",
+      "url": "nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_10023e4a9dab21a465f6": {
+      "state": "approved",
+      "url": "nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_9042458c9ea7c68187c9": {
+      "state": "approved",
+      "url": "news.lenovo.com/pressroom/press-releases/lenovo-accelerates-ai-and-hpc-convergence-with-next-generation-infrastructure",
+      "publishedAt": "2026-11-10",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_b24e8cb97164a4051fcc": {
+      "state": "approved",
+      "url": "hpe.com/us/en/newsroom/press-release/2026/11/hpe-addresses-industry-demand-for-scalable-hpc-solutions-with-worlds-fastest-hybrid-supercomputing-storage-and-intelligent-rack-management.html",
+      "publishedAt": "2026-11-12",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_20eed83809c7a34cc85c": {
+      "state": "approved",
+      "url": "investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_49b7c9d296db299e7446": {
+      "state": "approved",
+      "url": "investors.delltechnologies.com/news-events/press-releases/detail/1663/dell-technologies-delivers-the-trusted-data-and-ai-infrastructure-foundation-needed-to-scale-agentic-enterprise-ai",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_acc3b119f31052b4224d": {
+      "state": "approved",
+      "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-advances-800-vdc-power-architectures-to-support-growing-ai-data-center-demands",
+      "publishedAt": "2026-11-17",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_68feff26f34edbc62ffc": {
+      "state": "approved",
+      "url": "storagereview.com/news/sc26-roundup-top500-aic-msi-marvell-compal",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_f6a7ca9e6b0608f3371d": {
+      "state": "approved",
+      "url": "storagereview.com/news/nvidia-sc26-rubin-hpc-gpu-vera-cpu-hpc-rack-nemotron-for-science-quantum",
+      "publishedAt": "2026-11-16",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_07ff3e1297de4c67f302": {
+      "state": "approved",
+      "url": "electronics-cooling.com/2026/11/new-cold-plates-cool-amd-socket-sp5-ai-and-hpc-processors",
+      "publishedAt": "2026-11-19",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_c4ad87294e942e68d6e7": {
+      "state": "approved",
+      "url": "electronics-cooling.com/2026/11/thermal-management-of-high-bandwidth-memory-stacks-in-ai-accelerators-under-direct-liquid-cooling",
+      "publishedAt": "2026-11-09",
+      "firstSeen": "2026-11-30T06:17:20.152Z"
+    },
+    "v3_449b821418308b48fc2a": {
+      "url": "ithome.com/1/034/518.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_9af56157d9f538f6697a": {
+      "url": "ithome.com/1/034/465.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_df7c610186acd0880258": {
+      "url": "ithome.com/1/034/447.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_ithome_2026_11_30_40_ai",
+        "title": "年薪 40 万美元的谷歌电气工程师自述：AI 时代我们被忽视了",
+        "signalCategory": "产品",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/447.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，本文为口述文章，内容整理自加利福尼亚州 38 岁谷歌电气工程师尼基拉 · 波图库奇（Nikhila Pothukuchi）的《商业内幕》访谈，原文经过精简与润色，保证表述清晰。 时光飞逝。",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Demand signal",
+          "Supply signal",
+          "Luxshare business fit"
+        ],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "年薪 40 万美元的谷歌电气工程师自述：AI 时代我们被忽视了",
+        "titleEn": "年薪 40 万美元的谷歌电气工程师自述：AI 时代我们被忽视了",
+        "summaryZh": "IT之家 11 月 30 日消息，本文为口述文章，内容整理自加利福尼亚州 38 岁谷歌电气工程师尼基拉 · 波图库奇（Nikhila Pothukuchi）的《商业内幕》访谈，原文经过精简与润色，保证表述清晰。 时光飞逝。",
+        "summaryEn": "IT之家 11 月 30 日消息，本文为口述文章，内容整理自加利福尼亚州 38 岁谷歌电气工程师尼基拉 · 波图库奇（Nikhila Pothukuchi）的《商业内幕》访谈，原文经过精简与润色，保证表述清晰。 时光飞逝。",
+        "whyZh": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "量产",
+          "detectedIncrementEvidence": "量产",
+          "eventType": "mass_production",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "作节奏紧张，内容丰富多样 我拥有电气工程硕士学位，主要负责产品电气部件设计，产品涵盖谷歌 Pixel 手机、Xbox 主机、数据中心服务器等，不同体量的项目，对应的挑战也各不相同。我可能整个下午都待在实验室，在显微镜下测试原型电路板，晚上还要和代工厂开视频会议，排查产品缺陷。 在产品交给软件工程师之前，我们通常会用简易工具软件排查硬件故障。一款新手机从开发到量产，周期往往不到两年，对电气工程师来说，日程会非常紧张。 硬件层面的缺陷往往后果严重，而且修复难度很高。软件工程师信奉“快速试错”，但硬件从业者必须牢记“三思而后行”。 AI 时代，电气工程师的价值值得更多关注 现在，我参与设计制造的几乎所有硬件，都是为 AI 服务，不管是承载 AI 智能体的服务器，还是本地运行 AI 应用的智能手机。AI 需要极强的算力，这就带来一大难题：高速运算的硬件元件散热。我们还要控制 AI 功能的耗电，毕竟不会有消费者愿意买一款十分钟就要充一次电的手机。 有时候我会觉得， 电气工程师的贡献没有得到足够认可 。大家在设备上使用 AI 功能时，很少会去思考底层硬件的工作逻辑。一旦出问题，绝大多数用户会默认是软件",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "增量事件阶段证据不足",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_df7c610186acd0880258",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/447.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_21295eaf749cea5e2f42": {
+      "url": "ithome.com/1/034/419.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "needs_evidence",
+      "reason": "body_unavailable",
+      "article": {
+        "id": "real_ithome_2026_11_30_aorus_k1_gen2",
+        "title": "技嘉带来 AORUS K1 GEN2 机械键盘：全配列单模",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/419.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 现已在其官网上线 AORUS K1 GEN2 键盘。",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "技嘉带来 AORUS K1 GEN2 机械键盘：全配列单模",
+        "titleEn": "技嘉带来 AORUS K1 GEN2 机械键盘：全配列单模",
+        "summaryZh": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 现已在其官网上线 AORUS K1 GEN2 键盘。",
+        "summaryEn": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 现已在其官网上线 AORUS K1 GEN2 键盘。",
+        "whyZh": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_21295eaf749cea5e2f42",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/419.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_0f55f40f057b34a41dee": {
+      "url": "ithome.com/1/034/421.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "needs_evidence",
+      "reason": "missing_bound_evidence",
+      "article": {
+        "id": "real_ithome_2026_11_30_2nm_a16_ai",
+        "title": "台积电公布先进工艺路线图：2nm 家族将长期服役，A16 主打 AI 芯片",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Apple",
+          "AMD"
+        ],
+        "importance": "低",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/421.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，台积电在慕尼黑举办的开放创新平台论坛上公布了工艺路线图，这是该活动首次在慕尼黑举办。 路线图显示，2 纳米工艺系列将持续存在很长一段时间。 根据 ComputerBase 的报道，大部分客户预计会先停留在 N2P，升级到 N2U 之后，再转向 A14 工艺。 N2U 属于 2nm 工艺的最后一次优化版本，计划 2028 年推出。",
+        "whyItMatters": "苹果链信号优先看两点：端侧硬件规格是否升级，以及云端 AI 投入是否带来新的服务器和互连需求。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Demand signal",
+          "Supply signal",
+          "Cost signal",
+          "Technology shift",
+          "Customer move"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "台积电公布先进工艺路线图：2nm 家族将长期服役，A16 主打 AI 芯片",
+        "titleEn": "台积电公布先进工艺路线图：2nm 家族将长期服役，A16 主打 AI 芯片",
+        "summaryZh": "IT之家 11 月 30 日消息，台积电在慕尼黑举办的开放创新平台论坛上公布了工艺路线图，这是该活动首次在慕尼黑举办。 路线图显示，2 纳米工艺系列将持续存在很长一段时间。 根据 ComputerBase 的报道，大部分客户预计会先停留在 N2P，升级到 N2U 之后，再转向 A14 工艺。 N2U 属于 2nm 工艺的最后一次优化版本，计划 2028 年推出。",
+        "summaryEn": "IT之家 11 月 30 日消息，台积电在慕尼黑举办的开放创新平台论坛上公布了工艺路线图，这是该活动首次在慕尼黑举办。 路线图显示，2 纳米工艺系列将持续存在很长一段时间。 根据 ComputerBase 的报道，大部分客户预计会先停留在 N2P，升级到 N2U 之后，再转向 A14 工艺。 N2U 属于 2nm 工艺的最后一次优化版本，计划 2028 年推出。",
+        "whyZh": "苹果链信号优先看两点：端侧硬件规格是否升级，以及云端 AI 投入是否带来新的服务器和互连需求。",
+        "whyEn": "For the Apple chain, the key is whether new device form factors change component specifications, assembly yield, or supplier qualification.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "量产",
+          "detectedIncrementEvidence": "投产",
+          "eventType": "mass_production",
+          "eventStage": "confirmed_future",
+          "evidenceConfidence": "rumor",
+          "eventEvidenceText": "8 年推出。 台积电给出的数据是，同等功耗下，N2U 相比 N2P 性能提升约 4%；同等性能下，功耗降低约 10%，类似英特尔 18A-P 对于 18A 的优化升级。消息称 N2U 可以兼容 N2P 的设计，芯片厂商迁移方案不需要大规模重新设计。在晶圆价格预计明年最高上涨 20% 的背景下，这个特性十分重要。 IT之家注意到，A14 同样定于 2028 年投产。对比 N2P，台积电给出的指标是性能最高提升 14%，或者功耗最高下降 23%；SRAM 密度提升至每平方毫米 48Mb，提升幅度 1.28 倍。有消息称 AMD 已经考虑把 A14 用于 Zen 7 服务器芯片。 A16 的定位则比较尴尬，其本质是搭载台积电背面供电技术 Super Power Rail 的 N2P 工艺，这项技术把供电线路转移到晶圆背面，晶圆正面空间留给信号走线。台积电宣称该工艺最高可提升 10% 性能，或是降低 20% 功耗。 这项工艺需要额外的设计工作量，优势主要体现在大尺寸、高功耗芯片上，目前只有 AI 领域有需求。据报道英伟达是 A16 的首个客户，Feynman 系列 GPU 将采用该工艺。苹果通常优",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "增量事件未经正式确认",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "GPU",
+          "Power",
+          "Apple",
+          "AMD"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_0f55f40f057b34a41dee",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_7a61e17b50c993c25a2b": {
+      "url": "trendforce.com/presscenter/news/20261130-13330.html",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "needs_evidence",
+      "reason": "missing_bound_evidence",
+      "article": {
+        "id": "real_trendforce_news_2026_11_30_mlcc_contract_prices_set_to_continue_rising_in_1q27_as_consumer_",
+        "title": "MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "TrendForce News"
+        ],
+        "importance": "中",
+        "sourceId": "trendforce_news",
+        "sourceUrl": "https://www.trendforce.com/presscenter/news/20261130-13330.html",
+        "publishedAt": "2026-11-30",
+        "summary": "TrendForce’s latest MLCC industry research indicates that persistent inflation in the U.S. is pushing interest rates higher, while AI applications are absorbing production capacity for key components and driving up end-product prices. Persistent supply constraints have prompted customers to take more aggressive measures to secure component supplies. These developments underscore the growing strategic importance of MLCCs as critical components, with the supplier base covered by LTAs expanding beyond Japanese and South Korean manufacturers to include Taiwanese and Chinese suppliers. As major Japanese and South Korean manufacturers prioritize production capacity for AI-grade MLCCs, their withdrawal from consumer-grade products is outpacing the decline in demand.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 4,
+        "sourceCategory": "research",
+        "briefingValue": [
+          "Demand signal",
+          "Supply signal",
+          "Cost signal",
+          "Risk event"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "",
+          "showByDefault": true
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "TrendForce News"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_relevance"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_7a61e17b50c993c25a2b",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "substantive_industry_event",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_a4e95468533ba1247656": {
+      "url": "ithome.com/1/034/406.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "needs_evidence",
+      "reason": "missing_bound_evidence",
+      "article": {
+        "id": "real_ithome_2026_11_30_ai",
+        "title": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "低",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/406.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "经营变化"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Demand signal",
+          "Supply signal",
+          "Technology shift",
+          "Luxshare business fit"
+        ],
+        "relevance": "低",
+        "impactScore": 20,
+        "titleZh": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
+        "titleEn": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
+        "summaryZh": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
+        "summaryEn": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
+        "whyZh": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "",
+          "showByDefault": true
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Power",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p4s1",
+            "actor": "未明确",
+            "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+            "action": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+            "eventType": "operations",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+            "paragraphId": 4,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 0,
+            "sourceStatus": "attributed",
+            "role": "related_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p4s1",
+              "actor": "未明确",
+              "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+              "action": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+              "paragraphId": 4,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            },
+            {
+              "id": "p5s2",
+              "actor": "未明确",
+              "object": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
+              "action": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
+              "paragraphId": 5,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "经营变化"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_a4e95468533ba1247656",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
+          "eventStagesDetected": [
+            "not_applicable"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+          "mainObjectLevel": "business",
+          "mainEvidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p4s1",
+          "candidateDecisions": [
+            {
+              "id": "p4s1",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p5s2",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
 }
