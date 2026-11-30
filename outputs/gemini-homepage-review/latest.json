@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-29T19:16:32.838Z",
+  "updatedAt": "2026-11-30T01:28:19.356Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -419,52 +419,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_22566bcc7fd2df2755da",
-      "articleId": "real_techpowerup_2026_11_23_pr_montage_technology_showcases_its_full_interconnect_portfolio_at_t",
-      "contentHash": "c8b3f5ab3ee8af1eb932977c443ac160e9f23950150f31032bef612045c71883",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_22566bcc7fd2df2755da",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "This is a partner showcase and routine PR announcement regarding component validation at an AMD event, which lacks concrete business-level relevance.",
-        "articleEvidence": "Montage Technology Showcases Its Full Interconnect Portfolio"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_22566bcc7fd2df2755da",
-      "articleId": "real_techpowerup_2026_11_23_pr_montage_technology_showcases_its_full_interconnect_portfolio_at_t",
-      "contentHash": "2244aaa8020fc6fed196a58fb11bfb812f70f68291529ec37162c920b3648854",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 2,
-      "reviewedAt": "2026-11-24T18:55:56.062Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_22566bcc7fd2df2755da",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Press release about a partner product showcase and validation at an event, lacking material operating results or direct commercial supply impact.",
-        "articleEvidence": "Montage Technology Showcases Its Full Interconnect Portfolio"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_230632654606516225c8",
       "articleId": "real_trendforce_news_2026_11_27_limited_demand_visibility_and_growing_supply_chain_caution_heigh",
       "contentHash": "2c7b05a4a1ebbbd265eb40ceeea5f3220231d169ba0bf48366bc111da0956951",
@@ -732,52 +686,6 @@
         "mainEventId": "none",
         "reason": "The article covers software general availability and certification for AI agents, lacking concrete relevance to hardware manufacturing or supply chain risks.",
         "articleEvidence": "MinIO announced the general availability of AIStor Memory today at SC26"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_5031755b06df54d27059",
-      "articleId": "real_gasgoo_2026_11_26",
-      "contentHash": "a2e5ebf67d2b77aa04f4096b3ece3e5e0db5fbbe19260d802b9c761d94cf4a5f",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_5031755b06df54d27059",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article discusses autonomous driving pricing strategies and market competition, which lacks concrete operational or engineering relevance to supply chain manufacturing or automotive product specs.",
-        "articleEvidence": "小鹏智驾想收费，没那么容易"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_5a5a48eb68dc311aed79",
-      "articleId": "real_gasgoo_2026_11_27",
-      "contentHash": "1e1d182a1932aaf90d0f7ff13c11bb166ac6f21f61f4aeafc9dad55a0b0e8aef",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T09:42:23.954Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_5a5a48eb68dc311aed79",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The summary lacks attributable evidence and specific context regarding a major automotive manufacturing or supply event.",
-        "articleEvidence": "又一家车企官宣停产燃油车"
       },
       "technicalValidation": {
         "valid": true,
@@ -1868,6 +1776,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_f5776470525bc374c2b6",
+      "articleId": "real_gasgoo_2026_11_30_15",
+      "contentHash": "0ce8706000ed68dc2e4246c89c4fe10a8c351f38c39fee2f091988439e6192cb",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T01:28:19.356Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f5776470525bc374c2b6",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses general pricing trends for high-end autonomous driving in mass-market vehicles without detailing material operating results or concrete supply chain events.",
+        "articleEvidence": "高阶智驾的下一场仗，在15万元以内"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_f5a172b4700e004e4c54",
       "articleId": "real_open_compute_project_2026_11_05_the_infrastructure_challenges_of_ai_data_centers_and_how_ai",
       "contentHash": "c3d0d22386186258196fdae0341fbb913e6ccb9231e484fa1304905c0dce4a71",
@@ -1928,29 +1859,6 @@
         "mainEventId": "none",
         "reason": "Long-range product roadmap announcements without immediate operational impact are classified as routine marketing and announcements.",
         "articleEvidence": "NVIDIA has announced a new GPU for scientific computing at SC26."
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_fc704d29c62c41859a82",
-      "articleId": "real_gasgoo_2026_11_29",
-      "contentHash": "fc1ae960bba654ccb8e0ae3b13b718fa4a091a71aa5a4a69488fdef946421a53",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T10:27:53.178Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_fc704d29c62c41859a82",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article lacks sufficient attributable summary evidence and discusses general automotive market commentary rather than concrete operational results, manufacturing, or substantive engineering conclusions.",
-        "articleEvidence": "汽车贬值速度太离谱"
       },
       "technicalValidation": {
         "valid": true,
