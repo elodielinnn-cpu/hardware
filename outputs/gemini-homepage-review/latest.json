@@ -2,31 +2,8 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-27T02:27:44.653Z",
+  "updatedAt": "2026-11-30T01:28:19.356Z",
   "reviews": [
-    {
-      "candidateId": "v3_01a439487b4230228763",
-      "articleId": "real_data_center_dynamics_2026_11_26_8_208_gpus_deployed_by_sharon_ai_for_esds_software_solution",
-      "contentHash": "b90106f917ebfb17b0f5ea7d26f6f1b977c67e243771706fe99b4d4cf6c5facd",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_01a439487b4230228763",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Routine corporate quarterly financial results and deployment announcements without material engineering or direct supply chain impact.",
-        "articleEvidence": "Revenue for the quarter was $9.93m"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
       "articleId": "real_storagereview_2026_11_20_amd_rocm_10_2_brings_hipfile_to_pytorch_lvm_and_mdraid_volumes_and",
@@ -74,6 +51,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_054bdc84534298a6b739",
+      "articleId": "real_data_center_dynamics_2026_11_27_the_silicone_advantage_why_next_gen_data_centers_need_a_bre",
+      "contentHash": "606d840f9171eab0155ceff848042bbca903a6aab2bc2009db3d0f0ddb00b071",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-27T19:29:45.510Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_054bdc84534298a6b739",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses general building envelope materials and vapor-permeable barriers for data center facilities rather than a concrete data-center or telecom hardware product, manufacturing event, or material operating result.",
+        "articleEvidence": "The silicone advantage: why next-gen data centers need a breathable skin"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_07ff3e1297de4c67f302",
       "articleId": "real_electronics_cooling_2026_11_19_new_cold_plates_cool_amd_socket_sp5_ai_and_hpc_processors",
       "contentHash": "a7901a0e837a6f12dee549e70d25b470935bf54fec60d061620647f0ec1800d2",
@@ -97,20 +97,43 @@
       "mainEventId": "p1s1"
     },
     {
-      "candidateId": "v3_08b5d87ecfce065893e0",
-      "articleId": "real_ithome_2026_11_26_it_1127_2_spacex_nfc",
-      "contentHash": "4f9e83bfa59e68537326b5ecf9aef8f5523446ab45f2b108acf1265a4ba1a200",
+      "candidateId": "v3_08c614ea748f4ca7ffe7",
+      "articleId": "real_tomshardware_2026_11_29_ai_data_centers_are_moving_into_downtown_skyscrapers",
+      "contentHash": "e66300c9c9ee6db0fab794d04d9b7dd2a37ffd8ccf968b1abb2f05d6beb7275a",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_08b5d87ecfce065893e0",
+        "candidateId": "v3_08c614ea748f4ca7ffe7",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "This is a routine morning news roundup covering multiple unrelated topics without deep technical or supply chain relevance.",
-        "articleEvidence": "IT早报 1127"
+        "reason": "General discussion about AI data centers moving into skyscrapers and power supply challenges without a concrete product, company operating result, or supply event.",
+        "articleEvidence": "AI data centers are moving into downtown skyscrapers"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_0995cfcaaba6f9fa5fee",
+      "articleId": "real_data_center_dynamics_2026_11_28_construction_begins_on_ai_data_center_for_leipzig_universit",
+      "contentHash": "b2537da02d2bcb2f8e710e29af0cfb69ab152bce5d5300c1e1329ff896599edf",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_0995cfcaaba6f9fa5fee",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Routine regional academic data center construction announcement with low relevance to immediate supply chain or component business impact.",
+        "articleEvidence": "Construction begins on AI data center for Leipzig University, Germany"
       },
       "technicalValidation": {
         "valid": true,
@@ -164,52 +187,6 @@
       },
       "reviewVerdict": "HIDE",
       "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_0eef5dad7abf49222d48",
-      "articleId": "real_ithome_2026_11_26_l90_7_16",
-      "contentHash": "b2d25c98131371600027da68863b4d1c26c917b7d5a1c1299b3dad1fdc98d255",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_0eef5dad7abf49222d48",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Routine vehicle delivery milestone for a specific consumer model without broader data-center or tier-1 supplier impact.",
-        "articleEvidence": "蔚来乐道 L90 达成 7 万台交付"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_0eef5dad7abf49222d48",
-      "articleId": "real_ithome_2026_11_26_l90_7_16",
-      "contentHash": "2cce21a28d7cc7ce68a1b5ffaaf8345e333b0a4db995454cb707880e5200eadb",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 2,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_0eef5dad7abf49222d48",
-        "verdict": "HIDE",
-        "mainEventId": "p1s2",
-        "reason": "Routine delivery milestone update for an automotive consumer model without material supply chain or engineering relevance.",
-        "articleEvidence": "蔚来乐道 L90 于 2025 年 7 月 31 日上市，整车购买价格为 26.58 万元起，采用租电方案则是 17.98 万元起。"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "p1s2"
     },
     {
       "candidateId": "v3_0f42c458d766fc4f4d36",
@@ -304,6 +281,29 @@
       "mainEventId": "p1s1"
     },
     {
+      "candidateId": "v3_12fa310211d71aa2eabc",
+      "articleId": "real_electronics_cooling_2026_11_03_accelerating_innovation_a_formula_student_racing_success_sto",
+      "contentHash": "3858a21b1e79ea60d4fc88f738b68192b41f8942d6fb72cdd383af67d8a70e4f",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_12fa310211d71aa2eabc",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article is about a student racing team project and holds no concrete industry-wide commercial or material operating relevance.",
+        "articleEvidence": "Accelerating Innovation: A Formula Student Racing Success Story"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_1475451fd7a98e94de5f",
       "articleId": "real_light_reading_2026_11_23_lg_uplus_seeks_to_monetize_ai_with_2027_organizational_reshuffle",
       "contentHash": "12b1dee22b37a7e39999a2a4ba75e7ad2c00ee4a9225a97b5fb12d3129bfd628",
@@ -327,20 +327,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_16c184b817ef8d4c079b",
-      "articleId": "real_data_center_dynamics_2026_11_26_kt_cloud_signs_60mw_lease_at_data_center_in_ansan_south_kor",
-      "contentHash": "d58fa70d88d2dbed90acb30c5420448884ea9dfb86774db9103dfc52cb10cdd1",
+      "candidateId": "v3_203702e67a0d8f75e2e6",
+      "articleId": "real_ithome_2026_11_29_sk_k_ai_100_100_ai",
+      "contentHash": "83ec8fe12244a5ef79de867f153fe02b3288b55b4f05b6cc1fd76102a429036f",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_16c184b817ef8d4c079b",
+        "candidateId": "v3_203702e67a0d8f75e2e6",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article describes a data center lease agreement and development project, which lacks direct relevance to core component manufacturing, supply risk, or substantive engineering conclusions for our coverage.",
-        "articleEvidence": "KT Cloud signs 60MW lease at data center in Ansan, South Korea"
+        "reason": "The article is about expanding an AI business alliance and ecosystem rather than reporting a concrete engineering validation, operational result, or product deployment.",
+        "articleEvidence": "SK 拟将韩国 K-AI 联盟扩至 100 家企业，打造 100 万亿韩元规模 AI 生态"
       },
       "technicalValidation": {
         "valid": true,
@@ -350,27 +350,27 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_1c15d5010dc7a287e247",
-      "articleId": "real_tomshardware_2026_11_26_exploring_the_indium_phosphide_supply_chain_the_material_constraint",
-      "contentHash": "837b4410fbdc869f8930600781de857775880aa0a6b6b0263ec1095c7c847c02",
+      "candidateId": "v3_2094845e72ac6831c996",
+      "articleId": "real_te_connectivity_2026_11_12_te_connectivity_invests_in_new_york_state_r_d_and_manufacturing_",
+      "contentHash": "ccf353d582474e91f5fa551719c8e64cc1e80e24fdf87a86dea24d726b81aa54",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_1c15d5010dc7a287e247",
-        "verdict": "SHOW",
-        "mainEventId": "p1s4",
-        "reason": "Nvidia's multibillion-dollar investments and purchase commitments to secure optical components capacity directly impact data-center optical interconnect supply chains.",
-        "articleEvidence": "Meanwhile, to secure optical components capacity for its accelerators, Nvidia has invested $2 billion each in Lumentum and Coherent"
+        "candidateId": "v3_2094845e72ac6831c996",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Routine corporate investment announcement for an R&D and manufacturing facility, which lacks immediate product shipment, customer adoption, or operational disruption relevance.",
+        "articleEvidence": "TE Connectivity plc (NYSE: TEL), a world leader in connectors and sensors, is investing more than $60 million in an advanced research and development and manufacturing facility"
       },
       "technicalValidation": {
         "valid": true,
         "errors": []
       },
-      "reviewVerdict": "SHOW",
-      "mainEventId": "p1s4"
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_20eed83809c7a34cc85c",
@@ -396,29 +396,6 @@
       "mainEventId": "p10s1"
     },
     {
-      "candidateId": "v3_216b1ae9c04da8b09ba4",
-      "articleId": "real_servethehome_2026_11_20_jedec_previews_ddr6_memory_standard_2_35x_more_bandwidth_44_narrowe",
-      "contentHash": "727ca5806e9215f754f42becfb9e862df71c1f7b52c87661fb94c2ebd183e313",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-23T08:38:31.627Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_216b1ae9c04da8b09ba4",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article is a preliminary preview of an early memory standard without concrete manufacturing or shipping relevance yet.",
-        "articleEvidence": "JEDEC has unveiled the first specifications for DDR6 memory."
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_2239803e79b404145618",
       "articleId": "real_light_reading_2026_11_19_eurobites_orange_spain_to_track_cattle_with_skylo_s_satellites",
       "contentHash": "b17eb486633e64f1c75bafd4c826642ae098f6d973da64248622c9079b52daa8",
@@ -442,20 +419,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_22566bcc7fd2df2755da",
-      "articleId": "real_techpowerup_2026_11_23_pr_montage_technology_showcases_its_full_interconnect_portfolio_at_t",
-      "contentHash": "c8b3f5ab3ee8af1eb932977c443ac160e9f23950150f31032bef612045c71883",
+      "candidateId": "v3_230632654606516225c8",
+      "articleId": "real_trendforce_news_2026_11_27_limited_demand_visibility_and_growing_supply_chain_caution_heigh",
+      "contentHash": "2c7b05a4a1ebbbd265eb40ceeea5f3220231d169ba0bf48366bc111da0956951",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
+      "reviewedAt": "2026-11-27T09:42:23.954Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_22566bcc7fd2df2755da",
+        "candidateId": "v3_230632654606516225c8",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "This is a partner showcase and routine PR announcement regarding component validation at an AMD event, which lacks concrete business-level relevance.",
-        "articleEvidence": "Montage Technology Showcases Its Full Interconnect Portfolio"
+        "reason": "The article discusses long-term DRAM market forecasts and pricing trends rather than a concrete, attributable operational event or material product launch.",
+        "articleEvidence": "Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028"
       },
       "technicalValidation": {
         "valid": true,
@@ -465,66 +442,43 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_22566bcc7fd2df2755da",
-      "articleId": "real_techpowerup_2026_11_23_pr_montage_technology_showcases_its_full_interconnect_portfolio_at_t",
-      "contentHash": "2244aaa8020fc6fed196a58fb11bfb812f70f68291529ec37162c920b3648854",
+      "candidateId": "v3_3239109b7f356425b848",
+      "articleId": "real_eetimes_2026_11_27_penguin_revives_retired_ddr4_for_ai_servers",
+      "contentHash": "51af165cc7919830f41667205273cd42633da4031ea91073a9e8d41241d804a4",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-27T19:29:45.510Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_3239109b7f356425b848",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses the reuse of retired DDR4 memory for AI servers, which is a general memory trend rather than a concrete material operating result or direct supply risk for data-center manufacturing.",
+        "articleEvidence": "Penguin Revives Retired DDR4 for AI Servers"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_36069cfb92fc135c86f0",
+      "articleId": "real_marvell_newsroom_2026_11_16_marvell_and_penguin_solutions_collaborate_to_address_data_cente",
+      "contentHash": "4433863138e6776abf1b649bf6db521b610e8dd6bc50314caa2bed4994949086",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 2,
-      "reviewedAt": "2026-11-24T18:55:56.062Z",
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_22566bcc7fd2df2755da",
+        "candidateId": "v3_36069cfb92fc135c86f0",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "Press release about a partner product showcase and validation at an event, lacking material operating results or direct commercial supply impact.",
-        "articleEvidence": "Montage Technology Showcases Its Full Interconnect Portfolio"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_27eda04eafec4a11abba",
-      "articleId": "real_eetimes_2026_11_25_mcrps_power_supply_for_enterprise_data_centers",
-      "contentHash": "53590e7ebb94d723d7b367c54dbf9c4783d6d37c643c4f962a8f42510114fbd2",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-25T22:35:21.303Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_27eda04eafec4a11abba",
-        "verdict": "SHOW",
-        "mainEventId": "p6s1",
-        "reason": "Infineon introduced a concrete 5.6 kW MCRPS reference design targeting high power density and efficiency for enterprise data centers.",
-        "articleEvidence": "Infineon Technologies has introduced a viable implementation of a 5.6 kW MCRPS design"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "SHOW",
-      "mainEventId": "p6s1"
-    },
-    {
-      "candidateId": "v3_2c7e98b8905b85f55ff6",
-      "articleId": "real_data_center_dynamics_2026_11_26_trump_administration_pressured_intel_into_accepting_gov_t_s",
-      "contentHash": "7aa489cc79548cc5e41a2da75e7995f2e3c0555aa2cc38070d0699f965aee70f",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_2c7e98b8905b85f55ff6",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Political pressure and executive leadership calls do not involve concrete data-center, telecom, or automotive product manufacturing operations.",
-        "articleEvidence": "Trump administration pressured Intel into accepting gov’t stake in company, lawsuit documents allege"
+        "reason": "The announcement describes a partnership and a future product roadmap for CXL memory expansion and optical solutions without immediate concrete deployment or business impact for management review.",
+        "articleEvidence": "Marvell and Penguin Solutions Collaborate to Address Data Center AI Memory and Accelerate Inference at Scale"
       },
       "technicalValidation": {
         "valid": true,
@@ -555,75 +509,6 @@
       },
       "reviewVerdict": "HIDE",
       "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_38fe440d2da55d99f16d",
-      "articleId": "real_tomshardware_2026_11_26_export_banned_nvidia_blackwell_b300_servers_are_openly_for_sale_in_",
-      "contentHash": "5a281e9831d5a22344fb38980238f5b0b9db5038073a33cf8a9e5318306331ac",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_38fe440d2da55d99f16d",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article discusses grey-market availability of servers in China rather than a concrete material operating result, supply contract, or engineering deployment.",
-        "articleEvidence": "Export-banned Nvidia Blackwell B300 servers are openly for sale in China"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_38fe440d2da55d99f16d",
-      "articleId": "real_tomshardware_2026_11_26_export_banned_nvidia_blackwell_b300_servers_are_openly_for_sale_in_",
-      "contentHash": "99ef76b3746b79b5638c9a784a6332634d5cdd3728d0fffc83be7f01f70add7a",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_38fe440d2da55d99f16d",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article discusses gray market reselling and export controls for AI chips, which is an ordinary regulatory and market news item without concrete operational impact or a direct supply relevance for this tracking scope.",
-        "articleEvidence": "Export-banned Nvidia Blackwell B300 servers are openly for sale in China"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_39d3860a46503c9f057c",
-      "articleId": "real_storagereview_2026_11_16_dell_exascale_adds_32_drive_liquid_cooled_storage_for_ai_racks_and",
-      "contentHash": "28316f764e8000e515d151cabcff49a5c4bea24100742e7090a398484f25a37d",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-24T07:21:12.806Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_39d3860a46503c9f057c",
-        "verdict": "SHOW",
-        "mainEventId": "p2s1",
-        "reason": "Dell announced new direct-liquid-cooled and air-cooled hardware options for its Exascale AI rack storage platform, providing concrete product relevance to data-center infrastructure.",
-        "articleEvidence": "Dell Technologies has announced a round of Dell AI Factory updates at SC26, led by two new hardware options for Dell Exascale, its software-defined storage for AI racks: a 2-OU direct-liquid-cooled pl"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "SHOW",
-      "mainEventId": "p2s1"
     },
     {
       "candidateId": "v3_3a3573060af84834266f",
@@ -718,20 +603,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_4747677f23ab5a884dad",
-      "articleId": "real_gasgoo_2026_11_26_q3_14_3",
-      "contentHash": "85895a5fb7fd819edfb49a9a0e20953013ea6331c43f76fffdec660e6332530c",
+      "candidateId": "v3_473fd9924538dd2a1fdc",
+      "articleId": "real_vertiv_news_2026_11_12_vertiv_introduces_medium_voltage_power_system_to_help_ai_data_center",
+      "contentHash": "1d45ae6a43e54fb15418e709aa186f0498da6f11b981cf6d35d1f86d51a64145",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_4747677f23ab5a884dad",
+        "candidateId": "v3_473fd9924538dd2a1fdc",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article only reports general financial results and lacks concrete relevance to data-center, telecom, or automotive hardware manufacturing or supply chain impact.",
-        "articleEvidence": "极星Q3营收降14.3%"
+        "reason": "Routine product introduction of an infrastructure power system, lacking material operating results or critical supply-chain relevance.",
+        "articleEvidence": "Vertiv introduces medium-voltage power system to help AI data centers connect to the grid faster and free indoor space for compute."
       },
       "technicalValidation": {
         "valid": true,
@@ -764,20 +649,20 @@
       "mainEventId": "p21s1"
     },
     {
-      "candidateId": "v3_4eb48414229218a29ce3",
-      "articleId": "real_data_center_dynamics_2026_11_26_nz_energy_firm_meridian_invests_in_datagrid",
-      "contentHash": "005e7b130a88251b4e4fcc1df31086bf2f2f25ad4fe46c865690b6ba15aa5f00",
+      "candidateId": "v3_4b840f2a05a20d7d42b3",
+      "articleId": "real_nvidia_2026_11_16_nvidia_expands_slurm_to_bring_quantum_computing_into_supercomputing",
+      "contentHash": "6283b879e8c4f7c069f08c3b2a04ce1cf610c20cc314ee67ed4b279be81700c5",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_4eb48414229218a29ce3",
+        "candidateId": "v3_4b840f2a05a20d7d42b3",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "Data center equity investment and power purchase agreement options are routine corporate finance news without direct relevance to covered hardware manufacturing or supply chains.",
-        "articleEvidence": "NZ energy firm Meridian invests in Datagrid"
+        "reason": "The article discusses quantum computing software expansions and simulations which are routine research announcements without concrete supply chain or hardware manufacturing relevance.",
+        "articleEvidence": "CUDA-Q QEC allows researchers developing quantum error correction"
       },
       "technicalValidation": {
         "valid": true,
@@ -810,20 +695,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_5031755b06df54d27059",
-      "articleId": "real_gasgoo_2026_11_26",
-      "contentHash": "a2e5ebf67d2b77aa04f4096b3ece3e5e0db5fbbe19260d802b9c761d94cf4a5f",
+      "candidateId": "v3_5b2e1071f9270731810d",
+      "articleId": "real_nvidia_2026_11_17_ian_buck_kicks_off_nvidia_s_week_at_sc26_as_science_enters_the_age_of_age",
+      "contentHash": "f954f0159d2acec228dec81b484ad6c1297a536897dee9f7949f868de007d103",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
+      "reviewedAt": "2026-11-27T09:42:23.954Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_5031755b06df54d27059",
+        "candidateId": "v3_5b2e1071f9270731810d",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article discusses autonomous driving pricing strategies and market competition, which lacks concrete operational or engineering relevance to supply chain manufacturing or automotive product specs.",
-        "articleEvidence": "小鹏智驾想收费，没那么容易"
+        "reason": "The announcement covers high-level software and future GPU architecture announcements at a conference, lacking concrete shipping, validation, or operational details for immediate supply chain relevance.",
+        "articleEvidence": "In NVIDIA’s special address, Buck announced Nemotron for Science, the Rubin HPC GPU and an expanded Vera CPU platform"
       },
       "technicalValidation": {
         "valid": true,
@@ -833,43 +718,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_53f92ddda6d79438aa2b",
-      "articleId": "real_data_center_dynamics_2026_11_26_fortitude_capital_plans_202mw_ai_data_center_campus_in_sine",
-      "contentHash": "cdddbf6bc12111514c7ada7081088d4b73a3c88b8d4f978f526baa7523634147",
+      "candidateId": "v3_5e3773e0abf679fd83bb",
+      "articleId": "real_data_center_dynamics_2026_11_27_nexus_dc_files_to_build_two_data_center_buildings_at_site_i",
+      "contentHash": "927e066e496d4ae1c10f134888ade9fe0abb3a8766d1038803997182e00753df",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_53f92ddda6d79438aa2b",
+        "candidateId": "v3_5e3773e0abf679fd83bb",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article discusses a planned real estate investment for a data center campus, which lacks direct relevance to specific telecom/automotive product manufacturing, material operating results, or supply risks.",
-        "articleEvidence": "Fortitude Capital plans 202MW AI data center campus in Sines, Portugal"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_53f92ddda6d79438aa2b",
-      "articleId": "real_data_center_dynamics_2026_11_26_fortitude_capital_plans_202mw_ai_data_center_campus_in_sine",
-      "contentHash": "e2b709cb2824336f4d58c0a7f038a7db6a8691327ff2885fdc45071e4b44a20c",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-26T15:21:09.060Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_53f92ddda6d79438aa2b",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article describes a general investment expansion plan by a firm into digital infrastructure without concrete engineering, manufacturing, or supply chain relevance.",
-        "articleEvidence": "Fortitude Capital expands investment activities to include digital infrastructure"
+        "reason": "The article discusses a proposed data center investment project which lacks concrete operational impact on manufacturing, supply, or engineering.",
+        "articleEvidence": "Nexus DC files to build two data center buildings at site in Hubbard, Texas"
       },
       "technicalValidation": {
         "valid": true,
@@ -900,6 +762,52 @@
       },
       "reviewVerdict": "HIDE",
       "mainEventId": "p4s1"
+    },
+    {
+      "candidateId": "v3_61273c914832c72e8dc7",
+      "articleId": "real_lenovo_press_2026_11_16_harnessing_ai_and_hpc_to_push_the_frontiers_of_human_knowledge",
+      "contentHash": "7724b636c39877c7f72a4b01b593ff2284256494eb00b1b63e883c3d45f2c62f",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_61273c914832c72e8dc7",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article is a general marketing case study about a university expanding its supercomputing cluster with Lenovo servers, lacking material operational impact or substantive industry relevance.",
+        "articleEvidence": "Harnessing AI and HPC to Push the Frontiers of Human Knowledge"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_6568eda2f96d9a8671cd",
+      "articleId": "real_data_center_dynamics_2026_11_28_federal_state_of_vienna_austria_publishes_new_data_center_s",
+      "contentHash": "86be9c3bc75f64b5a1e61284b449dea0b42c37ab55fa835d672be6eae93b6534",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T20:09:02.364Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_6568eda2f96d9a8671cd",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses a regional government data center strategy and real estate development, which lacks direct business relevance or supply chain impact.",
+        "articleEvidence": "Federal state of Vienna, Austria, publishes new data center strategy"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_68feff26f34edbc62ffc",
@@ -948,6 +856,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_6b4ae1aefe395dfdb21a",
+      "articleId": "real_marvell_newsroom_2026_11_02_marvell_and_lumentum_to_combine_creating_a_category_leader_in_a",
+      "contentHash": "f32318fdd329458bb82f23a24c2ed117d0302b6b28152c2b92129f6c47fe9262",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_6b4ae1aefe395dfdb21a",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Corporate merger announcements are routine financial events and do not provide concrete technical validation, shipping data, or material supply disruption.",
+        "articleEvidence": "Marvell and Lumentum to Combine, Creating a Category Leader in AI Connectivity"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_6c2772317a48eab781ac",
       "articleId": "real_lenovo_press_2026_11_19_the_right_ai_infrastructure_at_the_right_time_with_lenovo_ai_expres",
       "contentHash": "b817f60f4730272c7a1677836aef6d13a60a4d046f57e7cf0a89987749d4eee4",
@@ -971,20 +902,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_6faa5f0136a3e76f826a",
-      "articleId": "real_data_center_dynamics_2026_11_26_tecto_announces_trec1_its_first_data_center_in_recife_brazi",
-      "contentHash": "2d93af2476faf60a3a5873477413d9da0164b8251ece527b8c7fffd44fcd490f",
+      "candidateId": "v3_7268fcb5cfb2d9606863",
+      "articleId": "real_storagereview_2026_11_16_hpe_lux_ai_cluster_debuts_at_no_14_on_the_top500_with_220_79_petaf",
+      "contentHash": "11a455b13c8bcaee60e3feeba29ce3dfe275e2ab045df7fb3c343399e9cf429d",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T00:37:44.674Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_6faa5f0136a3e76f826a",
+        "candidateId": "v3_7268fcb5cfb2d9606863",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The announcement covers a regional data center project launch and general investment plans, which do not represent a concrete supply chain or critical component impact meeting the threshold for management homepage display.",
-        "articleEvidence": "Tecto announces TREC1, its first data center in Recife, Brazil"
+        "reason": "The article describes a supercomputer ranking announcement and benchmark performance, which is routine marketing and public relations rather than a concrete material operating result or supply risk.",
+        "articleEvidence": "HPE today announced that Lux, the AI cluster it built with AMD for Oak Ridge National Laboratory"
       },
       "technicalValidation": {
         "valid": true,
@@ -1017,20 +948,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_75f327b7e3ee3178f390",
-      "articleId": "real_tomshardware_2026_11_26_two_californian_nvidia_ai_chip_customers_are_really_chinese_owned",
-      "contentHash": "fad01034688f4aeda7d553f65fc2e088085e59d7227f43b4f7d4267c61104162",
+      "candidateId": "v3_76c6e3043464ffc741e1",
+      "articleId": "real_electronics_cooling_2026_11_17_araymond_introduces_next_generation_uqds_for_data_center_liq",
+      "contentHash": "ed303e47c8e07f0022dc5e7f185b143fbafeebe4fb9a80183fc45d9a351e8880",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-27T09:42:23.954Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_75f327b7e3ee3178f390",
+        "candidateId": "v3_76c6e3043464ffc741e1",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article focuses on export control circumvention and smuggled chips rather than a concrete material operating result or engineering development for data centers.",
-        "articleEvidence": "Illegal Nvidia Blackwell Ultra B300 GPUs have been spotted"
+        "reason": "Routine product introduction of quick disconnects for liquid cooling, lacking concrete deployment or material financial impact.",
+        "articleEvidence": "ARaymond Introduces Next-Generation UQDs for Data Center Liquid Cooling"
       },
       "technicalValidation": {
         "valid": true,
@@ -1040,20 +971,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_7f2aa9b42effcf554ef2",
-      "articleId": "real_data_center_dynamics_2026_11_26_etix_launches_23mw_data_center_in_bangkok_thailand",
-      "contentHash": "f2e50a0c5faeeafbeb703ce872992d86586f12af3b3e8770f06660c70145fe97",
+      "candidateId": "v3_7e24909e5b5f0374238e",
+      "articleId": "real_hpe_newsroom_2026_11_16_hpe_stacks_10_of_the_top_15_most_powerful_supercomputers_in_the_wor",
+      "contentHash": "972407a5e2c99d7d2a0d1f276b67a0205d03d25286d72d91aa228b7e3de0ee38",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_7f2aa9b42effcf554ef2",
+        "candidateId": "v3_7e24909e5b5f0374238e",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article describes the launch of a new data center facility, which is a routine announcement without direct manufacturing, component, or substantive engineering relevance for our scope.",
-        "articleEvidence": "Etix launches 23MW data center in Bangkok, Thailand"
+        "reason": "The article primarily lists high-ranking supercomputers and broad achievements rather than reporting a concrete operational result, supply risk, or significant product launch directly affecting relevant component markets.",
+        "articleEvidence": "HPE stacks 10 of the top 15 most powerful supercomputers in the world"
       },
       "technicalValidation": {
         "valid": true,
@@ -1086,20 +1017,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_85459d3be2fec189ebab",
-      "articleId": "real_tomshardware_2026_11_26_us_defense_officials_considered_using_cold_war_law_to_force_nvidia_",
-      "contentHash": "a9e687b88a192155f8121e8b5691aa87d31cb113435a9f6f98d5e9972a1eb8a5",
+      "candidateId": "v3_8a3597696368310deb97",
+      "articleId": "real_storagereview_2026_11_16_cornelis_cn6000_doubles_omni_path_to_800g_with_a_pcie_6_0_supernic",
+      "contentHash": "28cb5f202591fe51941755889c336f1d989af79b0159ba1fdf6c8bb792f164e2",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_85459d3be2fec189ebab",
+        "candidateId": "v3_8a3597696368310deb97",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article discusses an absurd and speculative rumor regarding US defense officials considering the Defense Production Act to reinstate a CEO, which is not a concrete operating or engineering event.",
-        "articleEvidence": "US defense officials considered using Cold War law to force Nvidia to reinstate Jensen Huang as CEO"
+        "reason": "Routine product announcement for an HPC networking platform without immediate material operating impact or confirmed supply relevance.",
+        "articleEvidence": "Cornelis has announced the CN6000 family, an 800G networking platform"
       },
       "technicalValidation": {
         "valid": true,
@@ -1201,20 +1132,20 @@
       "mainEventId": "p8s5"
     },
     {
-      "candidateId": "v3_9c71c9fea7d6e12039f9",
-      "articleId": "real_data_center_dynamics_2026_11_26_india_s_state_owned_natural_gas_company_seeks_investment_pa",
-      "contentHash": "b84d01e8ea8ffa9e3634a6c554e3046486d7c9ab516c96ab46f9799062351bda",
+      "candidateId": "v3_96a7f7468e27e3ceda35",
+      "articleId": "real_light_reading_2026_11_20_fcc_tightens_grip_on_chinese_telcos_blocks_direct_access_to_us_pho",
+      "contentHash": "4ebd9db3d2130cac321b3a84f7cd40297cd0cb59d0ac83917f695459ee7804db",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-27T09:42:23.954Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_9c71c9fea7d6e12039f9",
+        "candidateId": "v3_96a7f7468e27e3ceda35",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article discusses a local data center partnership by a natural gas company, lacking direct business relevance to core data-center hardware manufacturing or semiconductor supply chains.",
-        "articleEvidence": "India's state-owned natural gas company seeks investment partner for data center project"
+        "reason": "Regulatory restrictions on telecom operators lack direct relevance to data center or automotive manufacturing, matching the HIDE criteria.",
+        "articleEvidence": "FCC tightens grip on Chinese telcos"
       },
       "technicalValidation": {
         "valid": true,
@@ -1224,20 +1155,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_9e757999bf09e68da576",
-      "articleId": "real_data_center_dynamics_2026_11_26_sponsored_from_pipeline_to_power_what_will_determine_which_",
-      "contentHash": "f3bee5ddd52e53787db7b71d4b30d7437ae9e484f74ee4212f1bc6782decc5e5",
+      "candidateId": "v3_a06221ad5cbee8f1ec76",
+      "articleId": "real_data_center_dynamics_2026_11_27_hyperscale_data_center_solutions_for_confident_decommission",
+      "contentHash": "95e61e8f388c596ba4537101d79d8de4e6f9e777373c61e38349a425853b4373",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_9e757999bf09e68da576",
+        "candidateId": "v3_a06221ad5cbee8f1ec76",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "Sponsored opinion and market overview piece about data center power capacity constraints without a concrete operational decision or product announcement.",
-        "articleEvidence": "Sponsored: From pipeline to power"
+        "reason": "The article discusses data center decommissioning and software erasure tools, lacking relevance to core hardware manufacturing, components, or supply chain events.",
+        "articleEvidence": "Hyperscale data center solutions for confident decommissioning"
       },
       "technicalValidation": {
         "valid": true,
@@ -1270,27 +1201,27 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_a1a481c3e66f494313b4",
-      "articleId": "real_data_center_dynamics_2026_11_26_prologis_sells_industrial_facility_to_fluidstack_for_data_c",
-      "contentHash": "1ffc0760ac3ca304a89ea0142a94c08dca348976cc3a537f7b6449a81d881694",
+      "candidateId": "v3_a309ec29f80f5ef081f2",
+      "articleId": "real_storagereview_2026_11_18_ddn_exascaler_7_adds_a_software_defined_option_starting_on_the_ai2",
+      "contentHash": "b0f79364fb24475457521219a48ae9386fb3712024d27e58de11f9531f7e82be",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-27T09:42:23.954Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_a1a481c3e66f494313b4",
+        "candidateId": "v3_a309ec29f80f5ef081f2",
         "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article is about a real estate transaction and a neocloud company's facility expansion, lacking direct relevance to data center hardware manufacturing or component supply.",
-        "articleEvidence": "Property sold for $162.9m Prologis has sold a data center-ready industrial facility"
+        "mainEventId": "p3s4",
+        "reason": "Software licensing and product expansion for a parallel file system is routine marketing and product evolution without direct materiality to targeted component manufacturing or data-center infrastructure risk.",
+        "articleEvidence": "EXAScaler is the file system inside appliances such as the AI400X3M that DDN launched at ISC 2026"
       },
       "technicalValidation": {
         "valid": true,
         "errors": []
       },
       "reviewVerdict": "HIDE",
-      "mainEventId": "none"
+      "mainEventId": "p3s4"
     },
     {
       "candidateId": "v3_acc3b119f31052b4224d",
@@ -1316,6 +1247,29 @@
       "mainEventId": "p4s1"
     },
     {
+      "candidateId": "v3_ad190188a963fcc73b9b",
+      "articleId": "real_data_center_dynamics_2026_11_28_sponsored_when_batteries_fail_can_data_centers_contain_the_",
+      "contentHash": "a15914d51295e8310aa3920d0ad02307ee0f27d9cb8b4b3a1c02c8425cd70dab",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T01:20:04.661Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_ad190188a963fcc73b9b",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Sponsored article covering battery fire safety tests and marketing information rather than a concrete material operating result or supply event.",
+        "articleEvidence": "Sponsored: When batteries fail, can data centers contain the fire?"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_b24e8cb97164a4051fcc",
       "articleId": "real_hpe_newsroom_2026_11_12_hpe_addresses_industry_demand_for_scalable_hpc_solutions_with_world",
       "contentHash": "b8f9e2a0038d6e8171c214afe193a642a95cdbf1bf13dc414d9a4efcdbf90345",
@@ -1337,6 +1291,29 @@
       },
       "reviewVerdict": "SHOW",
       "mainEventId": "p1s1"
+    },
+    {
+      "candidateId": "v3_b57823ac19db80e3e559",
+      "articleId": "real_ithome_2026_11_29_800_fvm85",
+      "contentHash": "6d01acbe1b8c9477b47f4a4dfc7630801e009c3be6da13061d8cf59e773ac920",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_b57823ac19db80e3e559",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article reports on a supplier's camera module mass production, which lacks sufficient material impact or direct relevance to core data-center, telecom, or major enterprise supply chain metrics.",
+        "articleEvidence": "福瑞泰克宣布 800 万像素单目前视摄像头模组 FVM85 实现规模化量产交付"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_b6768045e15628f143fd",
@@ -1362,20 +1339,20 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_ba058b47bd2f4f6913de",
-      "articleId": "real_tomshardware_2026_11_26_denny_s_touts_renewed_support_for_nvidia_ceo_jensen_huang_following",
-      "contentHash": "eca5639c11c3a916bedae1b93d1de7dc72b48b4bab7e7454fbb9dc05384d8624",
+      "candidateId": "v3_b8e7be2cb0affda5b21b",
+      "articleId": "real_nvidia_2026_11_16_how_the_world_s_most_advanced_ai_infrastructure_supply_chain_invents_the_",
+      "contentHash": "7976cd80dd170897293aa74f55a136654ad7622dc4efba55884455d9fac796e2",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_ba058b47bd2f4f6913de",
+        "candidateId": "v3_b8e7be2cb0affda5b21b",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article is about a restaurant chain's statement regarding Nvidia's CEO, which lacks relevance to data-center, telecom, or automotive hardware manufacturing and operations.",
-        "articleEvidence": "Following his recent resignation from the company and his return as CEO earlier this week"
+        "reason": "The article is a general executive interview discussing supply chain philosophy and visits rather than a concrete material operating result, product launch, or specific business event.",
+        "articleEvidence": "Shoquist meets with key suppliers quarterly"
       },
       "technicalValidation": {
         "valid": true,
@@ -1431,29 +1408,6 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_c0e5756ebfe24108c2b6",
-      "articleId": "real_eetimes_2026_11_25_amd_tackles_dram_shortages_with_ai_and_flash_storage",
-      "contentHash": "3b8472bbc6c2a96cffadd6072e3f026421a5e704655b660d13db15d4051211e2",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-25T22:35:21.303Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_c0e5756ebfe24108c2b6",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "Routine software announcement addressing memory usage, lacks concrete hardware manufacturing or supply relevance to warrant the management homepage.",
-        "articleEvidence": "AMD Tackles DRAM Shortages with AI and Flash Storage"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
       "candidateId": "v3_c48c6e1494c3fe1c8318",
       "articleId": "real_wiwynn_news_2026_11_26_wiwynn_wins_taiwan_s_national_sustainable_development_award_and_is_n",
       "contentHash": "9a705cf562daa89f68f589ac34c380fef3326b55482039d1b849251bc7cedc88",
@@ -1498,6 +1452,98 @@
       },
       "reviewVerdict": "SHOW",
       "mainEventId": "p48s2"
+    },
+    {
+      "candidateId": "v3_c8845487da79b2e87376",
+      "articleId": "real_data_center_dynamics_2026_11_28_spain_s_nxn_acquires_hosting_and_services_firm_occentus_net",
+      "contentHash": "9b502166fe17cd078e5702e39a672890f464858e50dad6f430773f181958e1dd",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_c8845487da79b2e87376",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The acquisition of a regional hosting and services firm is routine corporate activity without direct data-center hardware manufacturing or material component relevance.",
+        "articleEvidence": "Spain's NxN acquires hosting and services firm Occentus Networks"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_d0eed250430567bf4b21",
+      "articleId": "real_data_center_dynamics_2026_11_27_sony_spin_off_altair_targets_edge_ai_connectivity_with_100m",
+      "contentHash": "5db202f5e92fab767d6c06996dd4c18d252d4628f0fd2d8dc14d6b1656d47c23",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_d0eed250430567bf4b21",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article focuses on a funding round for consumer-oriented AI wearables and cellular IoT, which lacks relevance to high-performance data-center or automotive applications.",
+        "articleEvidence": "Altair Semiconductor, the former Sony-owned developer of wireless networking chips, has reportedly raised $100 million"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_d1105bca518e7d635b4d",
+      "articleId": "real_tomshardware_2026_11_28_fcc_approves_elon_musk_s_1_million_satellite_starmind_orbital_data_",
+      "contentHash": "bbf4e19ae71dfc3cf70b388ef6e808200f8bc0add581c8620b70062b9c35d980",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T20:09:02.364Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_d1105bca518e7d635b4d",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses early concept designs and future orbital data center plans, which lack concrete supply chain or production relevance at this stage.",
+        "articleEvidence": "FCC approves Elon Musk’s 1-million-satellite 'Starmind' orbital data center plan"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_d2f56f5ca99cc2b4c012",
+      "articleId": "real_data_center_dynamics_2026_11_27_datlantis_pitches_underwater_data_centers_powered_by_offsho",
+      "contentHash": "7fe2b38cf68104ee78f8a3c777ff79ef889f246f25f6f168ba35bd7720577102",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_d2f56f5ca99cc2b4c012",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses early-stage prototypes and tests for niche underwater and floating data centers, which remains speculative and lacks material industry impact.",
+        "articleEvidence": "Datlantis pitches underwater data centers"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
     },
     {
       "candidateId": "v3_d5f2d7bf47a20036037c",
@@ -1569,6 +1615,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_db5ca516b85ddc946011",
+      "articleId": "real_hpe_newsroom_2026_11_16_hpe_built_lux_ai_cluster_debuts_at_no_14_on_the_top500",
+      "contentHash": "3df16f6b2b39f3d71fb7d4aeaaff55e97bb0fee6f1d1d7f04bf084d40506de5c",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T02:44:32.680Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_db5ca516b85ddc946011",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article announces the debut of an AI supercomputer cluster, which is a routine product/deployment milestone and general press release without direct material impact on manufacturing or supply chain relevance.",
+        "articleEvidence": "HPE-built “Lux” AI cluster debuts at No. 14 on the TOP500"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_e9b01bc82d0f46022aea",
       "articleId": "real_lenovo_press_2026_11_24_lenovo_reveals_data_behind_marc_m_rquez_s_history_making_motogp_cha",
       "contentHash": "6a37bed36656c2ea0f201c08744f3a7e0805bf2360de3dddc6b612fc16646c01",
@@ -1583,6 +1652,29 @@
         "mainEventId": "none",
         "reason": "This is a marketing announcement about sports sponsorship and general HPC usage in MotoGP, lacking concrete data-center or automotive component relevance.",
         "articleEvidence": "Lenovo reveals data behind Marc Márquez’s history-making MotoGP championship win"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_e9d875ed7cc9ea06637b",
+      "articleId": "real_lenovo_press_2026_11_09_accelerating_scientific_discovery_worldwide_with_lenovo_hpc_and_ai_",
+      "contentHash": "71e30fa751d4e591938cb51c6110feb041f3e8f6d33c1853f56b2a0f6ff3b15b",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_e9d875ed7cc9ea06637b",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article is a vendor promotional piece highlighting various customer deployments of Lenovo HPC and liquid cooling infrastructure. It lacks concrete, substantive operational results or critical supply chain relevance.",
+        "articleEvidence": "Accelerating scientific discovery worldwide with Lenovo HPC and AI infrastructure"
       },
       "technicalValidation": {
         "valid": true,
@@ -1615,20 +1707,43 @@
       "mainEventId": "none"
     },
     {
-      "candidateId": "v3_ed6366d21caf394c1247",
-      "articleId": "real_tomshardware_2026_11_26_credit_rating_agency_puts_nvidia_on_notice_for_possible_downgrade",
-      "contentHash": "5c3b864904accbd72971b8dcca81ec309fa0cec0e069caa726f35444018a1511",
+      "candidateId": "v3_ebfaeeaef6e4f0277eac",
+      "articleId": "real_storagereview_2026_11_18_hammerspace_data_system_launches_with_ofp_a_1u_dpu_flash_tray_rate",
+      "contentHash": "a5e0a136375450b90be2626f32a30aa5abb1311b5cd53fa5145701532726d7b6",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 2,
+      "reviewedAt": "2026-11-27T19:29:45.510Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_ebfaeeaef6e4f0277eac",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article announces a new data storage hardware system and software integration, which lacks direct material impact on automotive or high-relevance data-center hardware manufacturing.",
+        "articleEvidence": "Hammerspace has turned its software-defined Data Platform into the Hammerspace Data System"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_f1ec78aeea592b55c412",
+      "articleId": "real_data_center_dynamics_2026_11_27_built_different_inside_trg_s_homegrown_data_center_business",
+      "contentHash": "5730f7237ab1ab15eae04d64722a3aa3355ce17a4d9e546b86a2c5e0ce49923f",
       "ruleVersion": "gemini-homepage-decision-v2",
       "status": "completed",
       "attempts": 1,
-      "reviewedAt": "2026-11-27T02:27:44.653Z",
+      "reviewedAt": "2026-11-29T10:27:53.178Z",
       "modelId": "gemini-3.5-flash-lite",
       "modelOutput": {
-        "candidateId": "v3_ed6366d21caf394c1247",
+        "candidateId": "v3_f1ec78aeea592b55c412",
         "verdict": "HIDE",
         "mainEventId": "none",
-        "reason": "The article discusses executive drama and rumors rather than a concrete material operating result or supply risk with direct relevance.",
-        "articleEvidence": "Credit rating agency puts Nvidia on notice for possible downgrade"
+        "reason": "The article is a general profile and feature on a specific data center provider (TRG) and its facility expansion, lacking material supply-chain relevance or substantive engineering breakthroughs.",
+        "articleEvidence": "Built different: Inside TRG’s homegrown data center business"
       },
       "technicalValidation": {
         "valid": true,
@@ -1652,6 +1767,52 @@
         "mainEventId": "none",
         "reason": "The article is a marketing overview and cost analysis for ultrasonic metal welding in wire harnesses, lacking any concrete business event or material company results.",
         "articleEvidence": "The Total Cost of Ultrasonic Welding"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_f5776470525bc374c2b6",
+      "articleId": "real_gasgoo_2026_11_30_15",
+      "contentHash": "0ce8706000ed68dc2e4246c89c4fe10a8c351f38c39fee2f091988439e6192cb",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T01:28:19.356Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f5776470525bc374c2b6",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses general pricing trends for high-end autonomous driving in mass-market vehicles without detailing material operating results or concrete supply chain events.",
+        "articleEvidence": "高阶智驾的下一场仗，在15万元以内"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_f5a172b4700e004e4c54",
+      "articleId": "real_open_compute_project_2026_11_05_the_infrastructure_challenges_of_ai_data_centers_and_how_ai",
+      "contentHash": "c3d0d22386186258196fdae0341fbb913e6ccb9231e484fa1304905c0dce4a71",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-28T11:51:53.223Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f5a172b4700e004e4c54",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses general infrastructure challenges and cooling for AI data centers without reporting a concrete, attributable product launch, earnings, or operational event.",
+        "articleEvidence": "The Infrastructure Challenges of AI Data Centers"
       },
       "technicalValidation": {
         "valid": true,
@@ -1698,6 +1859,29 @@
         "mainEventId": "none",
         "reason": "Long-range product roadmap announcements without immediate operational impact are classified as routine marketing and announcements.",
         "articleEvidence": "NVIDIA has announced a new GPU for scientific computing at SC26."
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_ff1be8182849806d11de",
+      "articleId": "real_data_center_dynamics_2026_11_28_sponsored_from_pilot_to_production_three_enterprise_ai_infr",
+      "contentHash": "5e3e25ff6aeb6d524ddd1c88329692b5d2c33ea2358a28d166d8ef61c20d90f0",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-29T19:16:32.838Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_ff1be8182849806d11de",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Sponsored discussion and general advice on enterprise AI infrastructure strategy without concrete product announcements or material operating results.",
+        "articleEvidence": "Sponsored: From pilot to production: Three enterprise AI infrastructure decisions that matter"
       },
       "technicalValidation": {
         "valid": true,
