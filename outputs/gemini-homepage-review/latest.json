@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-30T01:28:19.356Z",
+  "updatedAt": "2026-11-30T06:17:20.152Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -318,29 +318,6 @@
         "mainEventId": "none",
         "reason": "The article discusses an organizational reshuffle and AI software strategy for telecom services, lacking concrete data-center, automotive, or material supply chain impact.",
         "articleEvidence": "LG Uplus seeks to monetize AI with 2027 organizational reshuffle"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
-    },
-    {
-      "candidateId": "v3_203702e67a0d8f75e2e6",
-      "articleId": "real_ithome_2026_11_29_sk_k_ai_100_100_ai",
-      "contentHash": "83ec8fe12244a5ef79de867f153fe02b3288b55b4f05b6cc1fd76102a429036f",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T19:16:32.838Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_203702e67a0d8f75e2e6",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article is about expanding an AI business alliance and ecosystem rather than reporting a concrete engineering validation, operational result, or product deployment.",
-        "articleEvidence": "SK 拟将韩国 K-AI 联盟扩至 100 家企业，打造 100 万亿韩元规模 AI 生态"
       },
       "technicalValidation": {
         "valid": true,
@@ -1017,6 +994,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_89875fc589afc3f148d0",
+      "articleId": "real_ithome_2026_11_30_microchip",
+      "contentHash": "9bca5d5ccb7566ff0fe72d4a55770402b4be969f30b62987d5a166d8dd57db40",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T06:17:20.152Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_89875fc589afc3f148d0",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "Corporate restructuring or spin-off announcement without a concrete manufacturing, supply risk, or direct engineering impact on data-center hardware.",
+        "articleEvidence": "芯片制造商 Microchip 宣布有意将数据中心解决方案业务单元拆分上市"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_8a3597696368310deb97",
       "articleId": "real_storagereview_2026_11_16_cornelis_cn6000_doubles_omni_path_to_800g_with_a_pcie_6_0_supernic",
       "contentHash": "28cb5f202591fe51941755889c336f1d989af79b0159ba1fdf6c8bb792f164e2",
@@ -1291,29 +1291,6 @@
       },
       "reviewVerdict": "SHOW",
       "mainEventId": "p1s1"
-    },
-    {
-      "candidateId": "v3_b57823ac19db80e3e559",
-      "articleId": "real_ithome_2026_11_29_800_fvm85",
-      "contentHash": "6d01acbe1b8c9477b47f4a4dfc7630801e009c3be6da13061d8cf59e773ac920",
-      "ruleVersion": "gemini-homepage-decision-v2",
-      "status": "completed",
-      "attempts": 1,
-      "reviewedAt": "2026-11-29T19:16:32.838Z",
-      "modelId": "gemini-3.5-flash-lite",
-      "modelOutput": {
-        "candidateId": "v3_b57823ac19db80e3e559",
-        "verdict": "HIDE",
-        "mainEventId": "none",
-        "reason": "The article reports on a supplier's camera module mass production, which lacks sufficient material impact or direct relevance to core data-center, telecom, or major enterprise supply chain metrics.",
-        "articleEvidence": "福瑞泰克宣布 800 万像素单目前视摄像头模组 FVM85 实现规模化量产交付"
-      },
-      "technicalValidation": {
-        "valid": true,
-        "errors": []
-      },
-      "reviewVerdict": "HIDE",
-      "mainEventId": "none"
     },
     {
       "candidateId": "v3_b6768045e15628f143fd",
@@ -1638,6 +1615,52 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_e5d6caa9565618d38847",
+      "articleId": "real_ithome_2026_11_30_ai",
+      "contentHash": "aed0fe0d952768ab270480e3bb47d36df727080818f36d47fd835445066b1382",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T06:17:20.152Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_e5d6caa9565618d38847",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article discusses general industry price increases and lead times for optical networking equipment driven by the AI boom, which lacks specific material operating results or engineering conclusions for a covered company.",
+        "articleEvidence": "AI 热潮推高光网络设备价格，有运营商等交付最久得等一年半"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_e68e2d621174a38ddb3d",
+      "articleId": "real_samtec_news_2026_11_03_samtec_dual_functionality_accelerate_mp_connectors_save_pcb_space",
+      "contentHash": "84e65e2d65681e91d180a6129e656a5ee6a47df26f1a1f6a821b3a256cc650e4",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T06:17:20.152Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_e68e2d621174a38ddb3d",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "This is a routine product announcement for a component connector, which is generally classified as marketing or routine specifications rather than a concrete material operating result or supply risk.",
+        "articleEvidence": "Samtec Dual Functionality AcceleRate® mP Connectors Save PCB Space"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_e9b01bc82d0f46022aea",
       "articleId": "real_lenovo_press_2026_11_24_lenovo_reveals_data_behind_marc_m_rquez_s_history_making_motogp_cha",
       "contentHash": "6a37bed36656c2ea0f201c08744f3a7e0805bf2360de3dddc6b612fc16646c01",
@@ -1753,6 +1776,29 @@
       "mainEventId": "none"
     },
     {
+      "candidateId": "v3_f344c3e8d7d5466fb356",
+      "articleId": "real_ithome_2026_11_30_ai",
+      "contentHash": "2e87f29dd5b345d0bbfa9f28cabe34d1fd4757d24898959b85c02c927f54f093",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T06:17:20.152Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_f344c3e8d7d5466fb356",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article reports on local protests against data center construction due to environmental and health concerns, which is not a concrete supply chain, manufacturing, or engineering event.",
+        "articleEvidence": "AI 数据中心建到家门口，欧洲多地民众抗议"
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
       "candidateId": "v3_f3745b2e56144a92d92f",
       "articleId": "real_wiring_harness_news_2026_11_23_the_total_cost_of_ultrasonic_welding",
       "contentHash": "f1beb30688771e7ea4e42ce8b7130bb81a81fd57b97b8eabf15a0d595a315950",
@@ -1859,6 +1905,29 @@
         "mainEventId": "none",
         "reason": "Long-range product roadmap announcements without immediate operational impact are classified as routine marketing and announcements.",
         "articleEvidence": "NVIDIA has announced a new GPU for scientific computing at SC26."
+      },
+      "technicalValidation": {
+        "valid": true,
+        "errors": []
+      },
+      "reviewVerdict": "HIDE",
+      "mainEventId": "none"
+    },
+    {
+      "candidateId": "v3_fc704d29c62c41859a82",
+      "articleId": "real_gasgoo_2026_11_29",
+      "contentHash": "fc1ae960bba654ccb8e0ae3b13b718fa4a091a71aa5a4a69488fdef946421a53",
+      "ruleVersion": "gemini-homepage-decision-v2",
+      "status": "completed",
+      "attempts": 1,
+      "reviewedAt": "2026-11-30T06:17:20.152Z",
+      "modelId": "gemini-3.5-flash-lite",
+      "modelOutput": {
+        "candidateId": "v3_fc704d29c62c41859a82",
+        "verdict": "HIDE",
+        "mainEventId": "none",
+        "reason": "The article offers generic commentary and lacks sufficient attributable evidence regarding material operating results or concrete automotive product relevance.",
+        "articleEvidence": "汽车贬值速度太离谱"
       },
       "technicalValidation": {
         "valid": true,
