@@ -791,43 +791,46 @@ function renderArticles() {
     state.lang === "zh"
       ? `${filtered.length} 条信息 · 当前视图共 ${total} 条${state.relevance === "默认" && hidden ? ` · ${t("hiddenLow")} ${hidden} 条` : ""}`
       : `${filtered.length} ${t("items")} · ${total} ${t("currentView")}${state.relevance === "默认" && hidden ? ` · ${hidden} ${t("hidden")}` : ""}`;
-  document.getElementById("article-list").innerHTML =
-    filtered
-      .map((article) => {
-        const source = getSource(article);
-        const relevance = article.relevance || "中";
-        return `
-          <article class="article-card">
-            <div class="article-main">
-              <div class="article-meta">
-                <span>${displayLabel(article.dataSourceType || "样例数据")}</span>
-                <span>${displayLabel(relevance)}${state.lang === "zh" ? t("relevanceSuffix") : ` ${t("relevanceSuffix")}`}</span>
-                <span>${displayLabel(article.signalCategory)}</span>
-                <span>${displayLabel(article.industry)}</span>
-                <span>${article.publishedAt}</span>
-              </div>
-              <h3>${getArticleTitle(article)}</h3>
-              <p>${getArticleSummary(article)}</p>
-              <div class="tag-row">
-                ${article.tags.map((tag) => `<span>${tag}</span>`).join("")}
-              </div>
-            </div>
-            <aside class="article-side">
-              <span class="importance importance-${article.importance}">${displayLabel(article.importance)}</span>
-              <div>
-                <small>${t("involvedCompanies")}</small>
-                <p>${article.companies.join(" / ")}</p>
-              </div>
-              <div>
-                <small>${t("source")}</small>
-                <p>${source.name}</p>
-                <p><a href="${article.sourceUrl || source.url}" target="_blank" rel="noreferrer">${t("openOriginal")}</a></p>
-              </div>
-            </aside>
-          </article>
-        `;
-      })
-      .join("") || `<div class="empty">${t("noResults")}</div>`;
+  const articleCard = (article) => {
+    const source = getSource(article);
+    const relevance = article.relevance || "中";
+    return `
+      <article class="article-card">
+        <div class="article-main">
+          <div class="article-meta">
+            <span>${displayLabel(article.dataSourceType || "样例数据")}</span>
+            <span>${displayLabel(relevance)}${state.lang === "zh" ? t("relevanceSuffix") : ` ${t("relevanceSuffix")}`}</span>
+            <span>${displayLabel(article.signalCategory)}</span>
+            <span>${displayLabel(article.industry)}</span>
+            <span>${article.publishedAt}</span>
+          </div>
+          <h3>${getArticleTitle(article)}</h3>
+          <p>${getArticleSummary(article)}</p>
+          <div class="tag-row">
+            ${article.tags.map((tag) => `<span>${tag}</span>`).join("")}
+          </div>
+        </div>
+        <aside class="article-side">
+          <span class="importance importance-${article.importance}">${displayLabel(article.importance)}</span>
+          <div>
+            <small>${t("involvedCompanies")}</small>
+            <p>${article.companies.join(" / ")}</p>
+          </div>
+          <div>
+            <small>${t("source")}</small>
+            <p>${source.name}</p>
+            <p><a href="${article.sourceUrl || source.url}" target="_blank" rel="noreferrer">${t("openOriginal")}</a></p>
+          </div>
+        </aside>
+      </article>
+    `;
+  };
+  const observations = state.relevance === "默认" ? filtered.filter(article => article.homepageQualityReview?.tier === "observation") : [];
+  const primary = filtered.filter(article => !observations.includes(article));
+  const observationHeading = state.lang === "zh" ? "行业观察" : "Industry Watch";
+  document.getElementById("article-list").innerHTML = (primary.map(articleCard).join("")
+    + (observations.length ? `<div class="section-heading"><h2>${observationHeading}</h2></div>${observations.map(articleCard).join("")}` : ""))
+    || `<div class="empty">${t("noResults")}</div>`;
 }
 
 function syncSignalPanelHeight() {

@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { FULL_REVIEW_VERSION, validFullApproval } from "../experiments/gemini-homepage-review/full-review.mjs";
 import { validAppliedPromotion } from "../experiments/gemini-homepage-review/decision.mjs";
 
 function configuredFileUrl(environmentName, fallback) {
@@ -87,6 +88,9 @@ if (rootAssetVersions.length < 2 || siteAssetVersions.length < 2) {
   throw new Error("index.html is missing cache-busted real-data.js or taxonomy.js asset versions.");
 }
 const defaultFeedCount = articles.filter((article) => article.showByDefault === true).length;
+const invalidFullApproval = articles.find(article => article.showByDefault === true
+  && article.homepageQualityReview?.version === FULL_REVIEW_VERSION && !validFullApproval(article));
+if (invalidFullApproval) throw new Error(`Invalid full-text approval for ${invalidFullApproval.id}`);
 if (defaultFeedCount === 0 && generationMetadata?.homepageReviewMode !== 'required') {
   throw new Error("No default-feed articles generated. Refusing to publish empty default feed.");
 }
@@ -254,7 +258,7 @@ function validateV3Audit(article) {
   }
   if (article.showByDefault === true) {
     const programAccepted = audit.decisionStatus === "accepted" && audit.admissionPath && audit.admissionPath !== "none";
-    if (!programAccepted && !validAppliedPromotion(article)) {
+    if (!programAccepted && !validAppliedPromotion(article) && !validFullApproval(article)) {
       reportArticleError("V3 default-feed article lacks an accepted evidence path", article);
     }
     if (audit.evidenceSufficiency !== "sufficient") {

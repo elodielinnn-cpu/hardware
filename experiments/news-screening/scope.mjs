@@ -15,7 +15,7 @@ const upstreamDomains = new Set(['semiconductor_and_memory_upstream']);
 const aliases = {
   ai_rack_scale_integration: ['rack-scale system', 'rack-scale systems', 'NVL72', 'NVL144'],
   server_power_supply: ['PSUs', 'power shelf', 'power shelves', 'power module', '电源模块', '电源架'],
-  coolant_distribution_unit: ['CDUs'],
+  coolant_distribution_unit: ['CDUs', 'coolant distribution units'],
   cold_plate: ['cold plates', 'direct-to-chip liquid cooling', '冷板'],
   busbar: ['busbars', '母排'],
   optical_module: ['optical transceivers', 'optical transceiver module', '光收发模块'],

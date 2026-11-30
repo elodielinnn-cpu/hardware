@@ -67,22 +67,22 @@ jobs:
             git show "${RECOVERY_COMMIT}:real-data.js" > "$NEWS_REVIEW_RECOVERY_DIR/real-data.js"
             git show "${RECOVERY_COMMIT}:outputs/gemini-homepage-review/latest.json" > "$NEWS_REVIEW_RECOVERY_DIR/latest.json"
           fi
-          node scripts/fetch_real_sources.mjs
+          cp real-data.js "$RUNNER_TEMP/previous-reviewed-news.js"
+          NEWS_FULL_REVIEW_BODIES="$RUNNER_TEMP/full-review-bodies.json" node scripts/fetch_real_sources.mjs
           cp real-data.js taxonomy.js site/
           node experiments/gemini-homepage-review/test-integration.mjs
           node experiments/gemini-homepage-review/test-decision.mjs
           node experiments/gemini-homepage-review/test-apply-script.mjs
-          node experiments/gemini-homepage-review/prepare-candidates.mjs
+          node experiments/gemini-homepage-review/test-full-review.mjs
 
       - name: Review before publication
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node experiments/gemini-homepage-review/run-review.mjs
+        run: node scripts/review_full_news.mjs "$RUNNER_TEMP/previous-reviewed-news.js" "$RUNNER_TEMP/full-review-bodies.json"
 
       - name: Publish only reviewed decisions
         run: |
           set -euo pipefail
-          node scripts/apply_gemini_homepage_review.mjs
           cp real-data.js taxonomy.js site/
           node scripts/update_asset_versions.mjs
           node scripts/sync_site_assets.mjs --check
@@ -109,7 +109,8 @@ jobs:
           const report = JSON.parse(fs.readFileSync(path, "utf8"));
           console.log(`- Review status: ${report.manifestStatus}`);
           console.log(`- Selected/completed/failed/deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
-          console.log(`- SHOW/HIDE: ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
+          console.log(`- Model recommendations (focus or observation / archive): ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
+          console.log(`- New approvals / retained published articles: ${report.summary.approved}/${report.summary.pinned}`);
           console.log(`- API requests: ${report.usage.requests}`);
           console.log("- Publication occurs only after valid cloud decisions; a failed job leaves the last published homepage in place.");
           NODE
