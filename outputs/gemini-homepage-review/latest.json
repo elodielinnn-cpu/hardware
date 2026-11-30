@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-11-30T08:27:52.786Z",
+  "updatedAt": "2026-11-30T11:40:20.293Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -1960,7 +1960,7 @@
       "mainEventId": "none"
     }
   ],
-  "fullReviewVersion": "full-article-review-v1",
+  "fullReviewVersion": "full-article-review-v2",
   "fullIntake": {
     "v3_5b2e1071f9270731810d": {
       "state": "archive",
@@ -2002,138 +2002,17 @@
       "url": "sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
       "publishedAt": "2026-11-24",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "body_unavailable",
-      "article": {
-        "id": "real_sec_googl_8_k_2026_11_24_0001193125_26_475973",
-        "title": "Google filed 8-K",
-        "signalCategory": "财报",
-        "industry": "数据中心硬件",
-        "topic": "8-K",
-        "companies": [
-          "Google"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
-        "publishedAt": "2026-11-24",
-        "summary": "Google 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Google filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "Google"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_65590bf08700d1baa00c",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_8eb6b3b96d50433de6c1": {
       "url": "sec.gov/Archives/edgar/data/1571996/000157199626000050/dell-20261124.htm",
       "publishedAt": "2026-11-24",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "missing_bound_action",
+      "inputKind": "filing",
       "article": {
         "id": "real_sec_dell_8_k_2026_11_24_0001571996_26_000050",
         "title": "Dell filed 8-K",
@@ -2262,268 +2141,24 @@
       "url": "sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
       "publishedAt": "2026-11-23",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "body_unavailable",
-      "article": {
-        "id": "real_sec_nvda_8_k_2026_11_23_0001045810_26_000090",
-        "title": "NVIDIA filed 8-K",
-        "signalCategory": "财报",
-        "industry": "数据中心硬件",
-        "topic": "8-K",
-        "companies": [
-          "NVIDIA"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
-        "publishedAt": "2026-11-23",
-        "summary": "NVIDIA 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "NVIDIA filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "NVIDIA"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_611d8709eea467783ec9",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_b0ac8639e4e0c9fe7df5": {
       "url": "sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
       "publishedAt": "2026-11-23",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "body_unavailable",
-      "article": {
-        "id": "real_sec_meta_8_k_2026_11_23_0001628280_26_075541",
-        "title": "Meta filed 8-K",
-        "signalCategory": "财报",
-        "industry": "数据中心硬件",
-        "topic": "8-K",
-        "companies": [
-          "Meta"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
-        "publishedAt": "2026-11-23",
-        "summary": "Meta 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Meta filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "Meta"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_b0ac8639e4e0c9fe7df5",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_ff4b94fcee2a0a2fbf83": {
       "url": "sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm",
       "publishedAt": "2026-11-23",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_hpe_8_k_2026_11_23_0001645590_26_000097",
         "title": "HPE filed 8-K",
@@ -2653,7 +2288,7 @@
       "publishedAt": "2026-11-20",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_amd_8_k_2026_11_20_0000002488_26_000218",
         "title": "AMD filed 8-K",
@@ -2783,7 +2418,7 @@
       "publishedAt": "2026-11-06",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_smci_10_q_2026_11_06_0001375365_26_000027",
         "title": "Supermicro filed 10-Q",
@@ -2913,7 +2548,7 @@
       "publishedAt": "2026-11-05",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_msft_8_k_2026_11_05_0001193125_26_448357",
         "title": "Microsoft filed 8-K",
@@ -3043,7 +2678,7 @@
       "publishedAt": "2026-11-05",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_mu_8_k_2026_11_05_0001104659_26_123389",
         "title": "Micron filed 8-K",
@@ -3173,7 +2808,7 @@
       "publishedAt": "2026-11-03",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "index_only",
       "article": {
         "id": "real_sec_smci_8_k_2026_11_03_0001375365_26_000026",
         "title": "Supermicro filed 8-K",
@@ -3819,7 +3454,9 @@
       "publishedAt": "2026-11-16",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "request_failed",
+      "nextAttemptAt": "2026-12-01T11:40:20.293Z",
+      "lastError": "403 Forbidden: https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon/",
       "article": {
         "id": "real_vertiv_news_2026_11_16_vertiv_atlas_proves_ai_infrastructure_ahead_of_silicon",
         "title": "Vertiv ATLAS proves AI infrastructure ahead of silicon",
@@ -3952,7 +3589,8 @@
       "publishedAt": "2026-11-13",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "focus_conditions_not_met",
+      "reason": "missing_bound_action",
+      "inputKind": "body",
       "article": {
         "id": "real_vertiv_news_2026_11_13_vertiv_introduces_high_density_remote_power_panel_for_next_generatio",
         "title": "Vertiv introduces high-density remote power panel for next-generation AI data centers",
@@ -4290,150 +3928,9 @@
       "url": "semiengineering.com/chip-industry-technical-paper-roundup-nov-25-2",
       "publishedAt": "2026-11-25",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "body_unavailable",
-      "article": {
-        "id": "real_semiconductor_engineering_2026_11_25_chip_industry_technical_paper_roundup_nov_25",
-        "title": "Chip Industry Technical Paper Roundup: Nov. 25",
-        "signalCategory": "供应链",
-        "industry": "核心零部件",
-        "topic": "",
-        "companies": [
-          "Semiconductor Engineering"
-        ],
-        "importance": "未知",
-        "sourceId": "semiconductor_engineering",
-        "sourceUrl": "https://semiengineering.com/chip-industry-technical-paper-roundup-nov-25-2/",
-        "publishedAt": "2026-11-25",
-        "summary": "Hybrid-bonded 3D NAND analog IMC; defect-aware chiplet matching for HI yield; HBF latency reduction for GPU systems; backside clock meshes for BSPDN; LLM-agent verification for post-quantum HW; self-supervised CMP virtual metrology; e-beam stitching losses in SOI waveguides.",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
-        "sourceWeight": 3,
-        "sourceCategory": "discovery",
-        "briefingValue": [
-          "Supply signal"
-        ],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Chip Industry Technical Paper Roundup: Nov. 25",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "GPU",
-          "Packaging",
-          "Storage",
-          "Semiconductor Engineering"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_a8e5def6f04e26aa03ad",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [
-            {
-              "productId": "gpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "nand_flash",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            }
-          ],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "summary"
     },
     "v3_2bb3f962a7e0f8f56d6d": {
       "state": "archive",
@@ -4890,7 +4387,7 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "evidence_insufficient",
       "article": {
         "id": "real_ithome_2026_11_30_4_259",
         "title": "小米米家窗帘伴侣卷帘版开启众筹：单次续航 4 个月，259 元",
@@ -5045,7 +4542,8 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "extraction_failed",
+      "lastError": "",
       "article": {
         "id": "real_gasgoo_2026_11_30_c_talk",
         "title": "C Talk|对话海微李林峰",
@@ -5210,7 +4708,8 @@
       "publishedAt": "2026-11-29",
       "firstSeen": "2026-11-30T06:17:20.152Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "capacity_change_not_supported",
+      "inputKind": "body",
       "article": {
         "id": "real_data_center_dynamics_2026_11_29_cloudpe_launches_cloud_region_in_noida_india",
         "title": "CloudPe launches cloud region in Noida, India",
@@ -5220,20 +4719,20 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
         "publishedAt": "2026-11-29",
-        "summary": "The source did not provide enough attributable summary evidence; open the original article before drawing conclusions.",
+        "summary": "The company's Noida facility spans 300,000 sq ft (27,870 sqm) and has 30MW of IT capacity, expandable to 50MW across the campus.",
         "whyItMatters": "对立讯来说，这是客户供应链区域化和竞品产能迁移信号，影响印度/越南产能布局、客户审计、订单分配和备选供应商策略。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "CloudPe launches cloud region in Noida, India",
@@ -5265,42 +4764,49 @@
             "datacom",
             "automotive"
           ],
-          "articleDomains": [],
+          "articleDomains": [
+            "datacom"
+          ],
           "mainEvent": null,
           "displayEvents": [],
           "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "unclassifiedReason": "no_in_scope_event",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "placeholder_summary_requires_source_body; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_0b1133d94518a25ae9e3",
-          "relevanceStatus": "provisional",
+          "relevanceStatus": "final",
           "eventStage": "unknown",
           "eventStagesDetected": [
             "unknown"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "placeholder_summary_requires_source_body",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "event_extraction",
           "reasonCodes": [
-            "placeholder_summary_requires_source_body",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
           ],
           "mainObject": "",
           "mainObjectLevel": "unknown",
@@ -5309,10 +4815,10 @@
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
+          "detailError": "",
           "programMainEventId": "",
           "candidateDecisions": [
             {
@@ -5325,11 +4831,13 @@
               "domains": [],
               "evidence": "",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "event_extraction",
               "reasons": [
-                "placeholder_summary_requires_source_body"
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -5524,7 +5032,7 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "evidence_insufficient",
       "article": {
         "id": "real_ithome_2026_11_30_40_ai",
         "title": "年薪 40 万美元的谷歌电气工程师自述：AI 时代我们被忽视了",
@@ -5658,7 +5166,7 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
       "state": "needs_evidence",
-      "reason": "body_unavailable",
+      "reason": "evidence_insufficient",
       "article": {
         "id": "real_ithome_2026_11_30_aorus_k1_gen2",
         "title": "技嘉带来 AORUS K1 GEN2 机械键盘：全配列单模",
@@ -5787,7 +5295,8 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
       "state": "needs_evidence",
-      "reason": "missing_bound_evidence",
+      "reason": "missing_bound_action",
+      "inputKind": "body",
       "article": {
         "id": "real_ithome_2026_11_30_2nm_a16_ai",
         "title": "台积电公布先进工艺路线图：2nm 家族将长期服役，A16 主打 AI 芯片",
@@ -5936,7 +5445,8 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
       "state": "needs_evidence",
-      "reason": "missing_bound_evidence",
+      "reason": "observation_conditions_not_met",
+      "inputKind": "body",
       "article": {
         "id": "real_trendforce_news_2026_11_30_mlcc_contract_prices_set_to_continue_rising_in_1q27_as_consumer_",
         "title": "MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce",
@@ -6078,7 +5588,8 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
       "state": "needs_evidence",
-      "reason": "missing_bound_evidence",
+      "reason": "object_business_unmapped",
+      "inputKind": "body",
       "article": {
         "id": "real_ithome_2026_11_30_ai",
         "title": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
@@ -6298,6 +5809,2754 @@
               "reasons": [
                 "low_relevance",
                 "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_6ee7bc5da2dddb2451ce": {
+      "url": "eetimes.com/lorawan-reaches-150-million-connected-devices-with-low-power-iot",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_e5140ff19966668f2c57": {
+      "url": "tomshardware.com/3d-printing/maker-designs-a-working-3d-printed-pocket-watch-packs-a-tunable-escapement-glow-in-the-dark-dial-and-clear-exhibition-windows",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_a5f912cd2798b914781e": {
+      "url": "tomshardware.com/live/news/best-cyber-monday-2026-3d-printer-deals",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_5219f618772f110f6bde": {
+      "url": "tomshardware.com/tech-industry/drones/russian-firm-deploys-brain-implanted-pigeons-as-remote-controlled-biodrones-with-cameras-pigeons-offer-hours-long-aerial-photography-services-without-drone-permits",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_77e6125f7efde5a2dd98": {
+      "url": "ithome.com/1/034/651.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_b8677dbaad03ac5f04bf": {
+      "url": "ithome.com/1/034/599.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_efbf8c458559c8db7822": {
+      "url": "ithome.com/1/034/585.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "archive",
+      "reason": "outside_business_scope"
+    },
+    "v3_b3e980a371ea718072a2": {
+      "url": "ithome.com/1/034/573.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "needs_evidence",
+      "reason": "evidence_insufficient",
+      "article": {
+        "id": "real_ithome_2026_11_30_2026_lga1150_h81m_h_m_2_rev_1_1_1_2",
+        "title": "技嘉在 2026 年推出英特尔 LGA1150 主板改款 H81M-H M.2 (Rev. 1.1/1.2)",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/573.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 官网显示，该企业在近期推出了一款英特尔 Socket FCLGA1150 平台的主板改款 H81M-H M.2 (Rev. 1.1/1.2)。",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "技嘉在 2026 年推出英特尔 LGA1150 主板改款 H81M-H M.2 (Rev. 1.1/1.2)",
+        "titleEn": "技嘉在 2026 年推出英特尔 LGA1150 主板改款 H81M-H M.2 (Rev. 1.1/1.2)",
+        "summaryZh": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 官网显示，该企业在近期推出了一款英特尔 Socket FCLGA1150 平台的主板改款 H81M-H M.2 (Rev. 1.1/1.2)。",
+        "summaryEn": "IT之家 11 月 30 日消息，技嘉 (GIGABYTE) 官网显示，该企业在近期推出了一款英特尔 Socket FCLGA1150 平台的主板改款 H81M-H M.2 (Rev. 1.1/1.2)。",
+        "whyZh": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_b3e980a371ea718072a2",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/573.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_1045e85dfc1993adff78": {
+      "url": "datacenterdynamics.com/en/marketwatch/a-guide-to-harnessing-enterprise-agentic-ai",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T08:27:47.429Z",
+      "state": "archive",
+      "reason": "excluded_content"
+    },
+    "v3_411fd7fedf1b09311115": {
+      "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-and-infineon-deepen-strategic-partnership-for-critical-power-infrastructure",
+      "publishedAt": "2026-11-04",
+      "firstSeen": "2026-11-24T06:44:42.578Z",
+      "state": "needs_evidence",
+      "reason": "missing_bound_action",
+      "inputKind": "body",
+      "article": {
+        "id": "real_vertiv_news_2026_11_04_vertiv_and_infineon_deepen_strategic_partnership_for_critical_power_",
+        "title": "Vertiv and Infineon deepen strategic partnership for critical power infrastructure",
+        "signalCategory": "公司动态",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Vertiv"
+        ],
+        "importance": "低",
+        "sourceId": "vertiv_news",
+        "sourceUrl": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-and-infineon-deepen-strategic-partnership-for-critical-power-infrastructure/",
+        "publishedAt": "2026-11-04",
+        "summary": "COLUMBUS, Ohio —Vertiv Holdings Co. (NYSE: VRT), a global leader in critical digital infrastructure, today announced a three-year strategic agreement with Infineon Technologies AG (FSE: IFX / OTCQX: IFNNY) to deepen their long-standing collaboration and support long-term reliable access to, and supply of, critical silicon (Si) and silicon carbide (SiC) power semiconductors. The strategic agreement supports supply continuity and reliable, on-time delivery as Vertiv scales production to meet growing demand for critical digital infrastructure. Infineon’s components are manufactured globally and will be integrated into Vertiv products worldwide, supporting data center, communication network, and commercial and industrial applications. The agreement provides Vertiv with greater visibility and predictability for power semiconductor supply over the three-year term.",
+        "whyItMatters": "公司动态需要判断是否改变客户关系、技术路线或订单归属；没有落到这些变量上就不应放大解读。",
+        "tags": [
+          "通信与数据中心",
+          "新技术"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "official",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Vertiv and Infineon deepen strategic partnership for critical power infrastructure",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Power",
+          "Vertiv"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p10s1",
+            "actor": "Vertiv",
+            "object": "&ldquo;The agreement with reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice Preside",
+            "action": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+            "eventType": "technology",
+            "stage": "unknown",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+            "paragraphId": 10,
+            "objectLevel": "unknown",
+            "eventTime": null,
+            "publishedAt": "2026-11-04",
+            "titleFit": 5,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p10s1",
+              "actor": "Vertiv",
+              "object": "&ldquo;The agreement with reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice Preside",
+              "action": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+              "paragraphId": 10,
+              "objectLevel": "unknown",
+              "eventTime": null,
+              "publishedAt": "2026-11-04",
+              "titleFit": 5,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p9s2",
+              "actor": "未明确",
+              "object": "By aligning our technology roadmaps with Infineon &ndash; and securing access to critical power semiconductors &ndash; we are taking another proactive step that enables our custome",
+              "action": "By aligning our technology roadmaps with Infineon &ndash; and securing access to critical power semiconductors &ndash; we are taking another proactive step that enables our customers to scale with confidence.&rdquo;",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "By aligning our technology roadmaps with Infineon &ndash; and securing access to critical power semiconductors &ndash; we are taking another proactive step that enables our customers to scale with confidence.&rdquo;",
+              "paragraphId": 9,
+              "objectLevel": "unknown",
+              "eventTime": null,
+              "publishedAt": "2026-11-04",
+              "titleFit": 3,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "新技术"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_411fd7fedf1b09311115",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "&ldquo;The agreement with reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice Preside",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p10s1",
+          "candidateDecisions": [
+            {
+              "id": "p10s1",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "Vertiv",
+              "object": "&ldquo;The agreement with reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice Preside",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "&ldquo;The agreement with Vertiv reflects our shared commitment to supporting the evolving requirements of critical power infrastructure,&rdquo; said Andreas Weisl, Executive Vice President and Chief Sales Officer Industrial & Infrastructure at Infineon. &ldquo;Through our comprehensive portfolio and manufacturing capabilities, we can provide Vertiv with the advanced power semiconductor technologies needed to support its continued innovation and growth.&rdquo;",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p9s2",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "未明确",
+              "object": "By aligning our technology roadmaps with Infineon &ndash; and securing access to critical power semiconductors &ndash; we are taking another proactive step that enables our custome",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "By aligning our technology roadmaps with Infineon &ndash; and securing access to critical power semiconductors &ndash; we are taking another proactive step that enables our customers to scale with confidence.&rdquo;",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_2a4df62cea86787364b2": {
+      "url": "semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "needs_evidence",
+      "reason": "no_supported_fact",
+      "inputKind": "body",
+      "article": {
+        "id": "real_semiconductor_engineering_2026_11_30_balancing_customization_and_standardization_in_risc_v_",
+        "title": "Balancing Customization And Standardization In RISC-V Designs",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "Semiconductor Engineering"
+        ],
+        "importance": "低",
+        "sourceId": "semiconductor_engineering",
+        "sourceUrl": "https://semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs/",
+        "publishedAt": "2026-11-30",
+        "summary": "Unique instructions promise differentiation, but rigid kernels and fragmented toolchains can trap users.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Balancing Customization And Standardization In RISC-V Designs",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Semiconductor Engineering"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_2a4df62cea86787364b2",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_34d009d6ce4eab055c14": {
+      "url": "datacenterdynamics.com/en/dcd-downloads/case-study-how-schneider-electric-extended-event-visibility-beyond-the-show-floor",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_30_case_study_how_schneider_electric_extended_event_visibility",
+        "title": "Case study: How Schneider Electric extended event visibility beyond the show floor",
+        "signalCategory": "产品",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Schneider Electric"
+        ],
+        "importance": "低",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/dcd-downloads/case-study-how-schneider-electric-extended-event-visibility-beyond-the-show-floor/",
+        "publishedAt": "2026-11-30",
+        "summary": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend event visibility, engage infrastructure decision-makers and turn industry conversations into measurable commercial outcomes. Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "商业合作"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Case study: How Schneider Electric extended event visibility beyond the show floor",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Schneider Electric"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p1s2",
+            "actor": "未明确",
+            "object": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and ",
+            "action": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+            "eventType": "partnership",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+            "paragraphId": 1,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 4,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p1s2",
+              "actor": "未明确",
+              "object": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and ",
+              "action": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+              "paragraphId": 1,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 4,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p1s1",
+              "actor": "未明确",
+              "object": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend ev",
+              "action": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend event visibility, engage infrastructure decision-makers and turn industry conversations into measurable commercial outcomes.",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend event visibility, engage infrastructure decision-makers and turn industry conversations into measurable commercial outcomes.",
+              "paragraphId": 1,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 2,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "商业合作"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_34d009d6ce4eab055c14",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
+          "eventStagesDetected": [
+            "not_applicable"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and ",
+          "mainObjectLevel": "business",
+          "mainEvidence": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p1s2",
+          "candidateDecisions": [
+            {
+              "id": "p1s2",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and ",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Discover how Schneider Electric partnered with DCD to transform its Innovation Summit into a sustained, multi-channel thought leadership campaign, extending executive insights and engaging a global audience long after the event ended.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p1s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend ev",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Keeping infrastructure decision makers engaged through an integrated content campaign As data center investment accelerates, technology providers need to find new ways to extend event visibility, engage infrastructure decision-makers and turn industry conversations into measurable commercial outcomes.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_3a3286636f911300ad92": {
+      "url": "lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_light_reading_2026_11_30_rakuten_mobile_to_lean_on_samsung_in_next_5g_splurge",
+        "title": "Rakuten Mobile to lean on Samsung in next 5G splurge",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "Samsung"
+        ],
+        "importance": "中",
+        "sourceId": "light_reading",
+        "sourceUrl": "https://www.lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge",
+        "publishedAt": "2026-11-30",
+        "summary": "Last year, Rakuten Mobile invested about 63 billion Japanese yen (US$400 million) in capex. This year, after the KDDI move that nobody saw coming, it plans to spend as much as JPY200 billion ($1.3 billion). It had got through only JPY105.7 billion ($660 million) of that by September. Better known for its smartphone chips, Qualcomm is to supply the same type of silicon to Starlink for the planned deployment of a new mobile network in the US next year.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Rakuten Mobile to lean on Samsung in next 5G splurge",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Smartphone",
+          "Samsung"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_relevance"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_3a3286636f911300ad92",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "substantive_industry_event",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_40375b59cca45dbccac5": {
+      "url": "semiengineering.com/strategic-challenges-and-options-for-nvidia",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_semiconductor_engineering_2026_11_30_strategic_challenges_and_options_for_nvidia",
+        "title": "Strategic Challenges And Options For Nvidia",
+        "signalCategory": "产品",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "NVIDIA"
+        ],
+        "importance": "低",
+        "sourceId": "semiconductor_engineering",
+        "sourceUrl": "https://semiengineering.com/strategic-challenges-and-options-for-nvidia/",
+        "publishedAt": "2026-11-30",
+        "summary": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "投资与产能"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Strategic Challenges And Options For Nvidia",
+        "summaryZh": "",
+        "summaryEn": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "NVIDIA"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": {
+            "id": "p49s1",
+            "actor": "Physical AI",
+            "object": "not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than ",
+            "action": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+            "eventType": "investment",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+            "paragraphId": 49,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 1,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p49s1",
+              "actor": "Physical AI",
+              "object": "not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than ",
+              "action": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+              "paragraphId": 49,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 1,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "投资与产能"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_40375b59cca45dbccac5",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
+          "eventStagesDetected": [
+            "not_applicable"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than ",
+          "mainObjectLevel": "business",
+          "mainEvidence": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p49s1",
+          "candidateDecisions": [
+            {
+              "id": "p49s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "Physical AI",
+              "object": "not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than ",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Physical AI is not going to scale as fast as data center AI, but investing big here could provide a stronghold for Nvidia, although it’s likely to be on a much smaller scale for a long time than data center AI.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_4cc5f0089473395259c2": {
+      "url": "ithome.com/1/034/589.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_ithome_2026_11_30",
+        "title": "长鑫科技回应注册咖啡商标：服务公司内部，没有对外商业运营的打算",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "低",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/589.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，据蓝鲸新闻今日报道，长鑫科技成功注册“鑫享咖啡”商标的消息引发网络关注，长鑫方面回应称，咖啡的初心是服务公司内部，没有对外商业运营的打算。",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal",
+          "Technology shift"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "长鑫科技回应注册咖啡商标：服务公司内部，没有对外商业运营的打算",
+        "titleEn": "长鑫科技回应注册咖啡商标：服务公司内部，没有对外商业运营的打算",
+        "summaryZh": "IT之家 11 月 30 日消息，据蓝鲸新闻今日报道，长鑫科技成功注册“鑫享咖啡”商标的消息引发网络关注，长鑫方面回应称，咖啡的初心是服务公司内部，没有对外商业运营的打算。",
+        "summaryEn": "IT之家 11 月 30 日消息，据蓝鲸新闻今日报道，长鑫科技成功注册“鑫享咖啡”商标的消息引发网络关注，长鑫方面回应称，咖啡的初心是服务公司内部，没有对外商业运营的打算。",
+        "whyZh": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "HBM",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_4cc5f0089473395259c2",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_55d57151f4dceb60c436": {
+      "url": "ithome.com/1/034/568.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_ithome_2026_11_30_sk_dram",
+        "title": "传 SK 海力士拟于英特尔美国俄亥俄园区建设全资 DRAM 内存晶圆厂，年内动工",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/568.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，韩媒《每日经济》当地时间今日报道称，SK 海力士计划在英特尔美国俄亥俄州园区新奥尔巴尼园区内 建设一座 SK 海力士独资的 DRAM 内存晶圆厂 。 目前尚不清楚 SK 海力士将以何种方式取得厂址使用权。 报道表示， SK 海力士计划在 2026 年内启动项目施工 ，为的是赶上美国尖端制造业投资税收抵免优惠的最后期限。",
+        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal",
+          "Technology shift",
+          "Capital allocation",
+          "Luxshare business fit"
+        ],
+        "relevance": "未知",
+        "impactScore": 0,
+        "titleZh": "传 SK 海力士拟于英特尔美国俄亥俄园区建设全资 DRAM 内存晶圆厂，年内动工",
+        "titleEn": "传 SK 海力士拟于英特尔美国俄亥俄园区建设全资 DRAM 内存晶圆厂，年内动工",
+        "summaryZh": "IT之家 11 月 30 日消息，韩媒《每日经济》当地时间今日报道称，SK 海力士计划在英特尔美国俄亥俄州园区新奥尔巴尼园区内 建设一座 SK 海力士独资的 DRAM 内存晶圆厂 。 目前尚不清楚 SK 海力士将以何种方式取得厂址使用权。 报道表示， SK 海力士计划在 2026 年内启动项目施工 ，为的是赶上美国尖端制造业投资税收抵免优惠的最后期限。",
+        "summaryEn": "IT之家 11 月 30 日消息，韩媒《每日经济》当地时间今日报道称，SK 海力士计划在英特尔美国俄亥俄州园区新奥尔巴尼园区内 建设一座 SK 海力士独资的 DRAM 内存晶圆厂 。 目前尚不清楚 SK 海力士将以何种方式取得厂址使用权。 报道表示， SK 海力士计划在 2026 年内启动项目施工 ，为的是赶上美国尖端制造业投资税收抵免优惠的最后期限。",
+        "whyZh": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "HBM",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_55d57151f4dceb60c436",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [
+            {
+              "productId": "dram_memory",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/568.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_58df24a42aa83f962a78": {
+      "url": "ithome.com/1/034/662.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_ithome_2026_11_30_qlc_m_2_ae631_10gb_s",
+        "title": "忆联推出消费级 QLC M.2 固态硬盘 AE631，提供 10GB/s 顺序性能",
+        "signalCategory": "供应链",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "低",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/662.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，忆联 (Union Memory) 本月 27 日宣布 AE631 固态硬盘已正式发布。",
+        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal",
+          "Technology shift"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "忆联推出消费级 QLC M.2 固态硬盘 AE631，提供 10GB/s 顺序性能",
+        "titleEn": "忆联推出消费级 QLC M.2 固态硬盘 AE631，提供 10GB/s 顺序性能",
+        "summaryZh": "IT之家 11 月 30 日消息，忆联 (Union Memory) 本月 27 日宣布 AE631 固态硬盘已正式发布。",
+        "summaryEn": "IT之家 11 月 30 日消息，忆联 (Union Memory) 本月 27 日宣布 AE631 固态硬盘已正式发布。",
+        "whyZh": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "HBM",
+          "Storage",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "ordinary_consumer_product_without_supply_chain_impact; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_58df24a42aa83f962a78",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "event_extraction",
+          "reasonCodes": [
+            "ordinary_consumer_product_without_supply_chain_impact",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [
+            {
+              "productId": "complete_ssd_device",
+              "relationshipLevel": "adjacent",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "event_extraction",
+              "reasons": [
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_7f250e24fc9fa2b637e6": {
+      "url": "eetimes.com/cim-chips-hit-millions-shipped-actions-technology-overtakes-rivals-in-edge-ai",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_eetimes_2026_11_30_cim_chips_hit_millions_shipped_actions_technology_overtakes_rivals_in_ed",
+        "title": "CIM Chips Hit Millions Shipped: Actions Technology Overtakes Rivals in Edge AI",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "EE Times"
+        ],
+        "importance": "未知",
+        "sourceId": "eetimes",
+        "sourceUrl": "https://www.eetimes.com/cim-chips-hit-millions-shipped-actions-technology-overtakes-rivals-in-edge-ai/",
+        "publishedAt": "2026-11-30",
+        "summary": "Actions Technology set an industry benchmark as the first company to bring CIM technology to commercial deployment.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "CIM Chips Hit Millions Shipped: Actions Technology Overtakes Rivals in Edge AI",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "规模部署",
+          "detectedIncrementEvidence": "commercial deployment",
+          "eventType": "commercial_deployment",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "Edge AI CIM Chips Hit Millions Shipped: Actions Technology Overtakes Rivals in Edge AI Actions Technology set an industry benchmark as the first company to bring CIM technology to commercial deployment. The post CIM Chips Hit Millions Shipped: Actions Technology Overtakes Rivals in Edge AI appeared first on EE Times .",
+          "qualifiesDefaultFeedIncrement": true,
+          "defaultHideReason": "",
+          "showByDefault": true
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "EE Times"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "concrete_headline_event_not_extracted; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_7f250e24fc9fa2b637e6",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "extraction_unresolved",
+          "evidenceSufficiencyReason": "concrete_headline_event_not_extracted",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "event_extraction",
+          "reasonCodes": [
+            "concrete_headline_event_not_extracted",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "event_extraction",
+              "reasons": [
+                "concrete_headline_event_not_extracted"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_857153d5551425ef1cd9": {
+      "url": "ithome.com/1/034/639.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_ithome_2026_11_30_100_5",
+        "title": "极氪第 100 万辆量产车下线，用时 5 年多",
+        "signalCategory": "供应链",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "IT之家"
+        ],
+        "importance": "中",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/639.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，极氪今日宣布，极氪第 100 万辆量产车正式下线。 IT之家注意到，2021 年 10 月， 极氪首辆量产车极氪 001 下线 ，并于同月开启交付， 距今已超 5 年 。 极氪汽车此前宣布，2026 年 10 月极氪品牌交付 32,483 辆，同比增长 51.6%；",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal",
+          "Technology shift",
+          "Capital allocation"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "极氪第 100 万辆量产车下线，用时 5 年多",
+        "titleEn": "极氪第 100 万辆量产车下线，用时 5 年多",
+        "summaryZh": "IT之家 11 月 30 日消息，极氪今日宣布，极氪第 100 万辆量产车正式下线。 IT之家注意到，2021 年 10 月， 极氪首辆量产车极氪 001 下线 ，并于同月开启交付， 距今已超 5 年 。 极氪汽车此前宣布，2026 年 10 月极氪品牌交付 32,483 辆，同比增长 51.6%；",
+        "summaryEn": "IT之家 11 月 30 日消息，极氪今日宣布，极氪第 100 万辆量产车正式下线。 IT之家注意到，2021 年 10 月， 极氪首辆量产车极氪 001 下线 ，并于同月开启交付， 距今已超 5 年 。 极氪汽车此前宣布，2026 年 10 月极氪品牌交付 32,483 辆，同比增长 51.6%；",
+        "whyZh": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "量产",
+          "detectedIncrementEvidence": "量产",
+          "eventType": "mass_production",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "极氪第 100 万辆量产车下线，用时 5 年多 极氪第 100 万辆量产车下线，用时 5 年多 极氪第 100 万辆量产车下线，用时 5 年多 IT之家 11 月 30 日消息，极氪今日宣布，极氪第 100 万辆量产车正式下线。 IT之家注意到，2021 年 10 月， 极氪首辆量产车极氪 001 下线 ，并于同月开启交付， 距今已超 5 年 。 极氪汽车此前宣布，2026 年 10 月极氪品牌交付 32,483 辆，同比增长 51.6%；1-10 月共交付 320,887 辆，同比增长 94.4%。 延伸阅读 极氪（ZEEKR）成立于 2021 年 3 月，是吉利控股集团旗下的高端智能纯电品牌。其中“极”意为极致，代表对产品极致性能、用户极致体验的不妥协；“氪”是化学元素 Kr，为放电时发光的稀有气体，代表电驱智能时代的科技符号。 2024 年 5 月 10 日，极氪正式在美国纽交所挂牌上市，股票代码为“ZK”，从公司成立到上市历时 37 个月，打破了新能源车企的最快 IPO 纪录。 2025 年，极氪与领克",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "增量事件阶段证据不足",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "HBM",
+          "IT之家"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_relevance"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_857153d5551425ef1cd9",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "substantive_industry_event",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_87d82b05e44e7e04515d": {
+      "url": "datacenterdynamics.com/en/news/gpx-global-systems-to-sell-egyptian-data-center-portfolio-for-145m",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_30_gpx_global_systems_to_sell_egyptian_data_center_portfolio_f",
+        "title": "GPX Global Systems to sell Egyptian data center portfolio for $145m",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "DatacenterDynamics"
+        ],
+        "importance": "未知",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/news/gpx-global-systems-to-sell-egyptian-data-center-portfolio-for-145m/",
+        "publishedAt": "2026-11-30",
+        "summary": "Raya Data Centers will purchase two carrier-neutral facilities in Cairo",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Demand signal"
+        ],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "GPX Global Systems to sell Egyptian data center portfolio for $145m",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Data Center",
+          "DatacenterDynamics"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_87d82b05e44e7e04515d",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/gpx-global-systems-to-sell-egyptian-data-center-portfolio-for-145m/",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_bb3a487a5ab2b5b47bfa": {
+      "url": "datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_30_uk_government_declines_to_hold_public_consultation_on_ai_da",
+        "title": "UK government declines to hold public consultation on AI data centers after petition",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "DatacenterDynamics"
+        ],
+        "importance": "未知",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition/",
+        "publishedAt": "2026-11-30",
+        "summary": "Claims Data Centre Covenant and other measures are enough",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "UK government declines to hold public consultation on AI data centers after petition",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Data Center",
+          "DatacenterDynamics"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_bb3a487a5ab2b5b47bfa",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition/",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_d9e0fe7d7efe50abe2e4": {
+      "url": "datacenterdynamics.com/en/news/us-bars-retn-from-transit-peering-and-data-center-interconnections",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_30_us_bars_retn_from_transit_peering_and_data_center_interconn",
+        "title": "US bars RETN from transit, peering, and data center interconnections",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "DatacenterDynamics"
+        ],
+        "importance": "低",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/news/us-bars-retn-from-transit-peering-and-data-center-interconnections/",
+        "publishedAt": "2026-11-30",
+        "summary": "Firm faces rush to remove all equipment from U.S. networks by 2027 British-headquartered network service provider RETN is set to be banned in the US.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "政策与风险"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Technology shift"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "US bars RETN from transit, peering, and data center interconnections",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "无实质增量",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Data Center",
+          "Networking",
+          "DatacenterDynamics"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p11s1",
+            "actor": "US",
+            "object": "“As a UK company that complies with all , UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, w",
+            "action": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+            "eventType": "risk",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+            "paragraphId": 11,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 1,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p11s1",
+              "actor": "US",
+              "object": "“As a UK company that complies with all , UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, w",
+              "action": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+              "eventType": "risk",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+              "paragraphId": 11,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 1,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p13s1",
+              "actor": "未明确",
+              "object": "It continues: “We have invested substantial resources in building a geographically diverse network designed to withstand geopolitical, geographical, natural, and other disruptions,",
+              "action": "It continues: “We have invested substantial resources in building a geographically diverse network designed to withstand geopolitical, geographical, natural, and other disruptions, ensuring reliable connectivity for more than 1,000 customers across Europe, Asia",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "It continues: “We have invested substantial resources in building a geographically diverse network designed to withstand geopolitical, geographical, natural, and other disruptions, ensuring reliable connectivity for more than 1,000 customers across Europe, Asia",
+              "paragraphId": 13,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "政策与风险"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_d9e0fe7d7efe50abe2e4",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
+          "eventStagesDetected": [
+            "not_applicable"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "“As a UK company that complies with all , UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, w",
+          "mainObjectLevel": "business",
+          "mainEvidence": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p11s1",
+          "candidateDecisions": [
+            {
+              "id": "p11s1",
+              "eventType": "risk",
+              "stage": "not_applicable",
+              "actor": "US",
+              "object": "“As a UK company that complies with all , UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, w",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "“As a UK company that complies with all US, UK, and European sanctions, we will take the required action of notifying the limited number of affected customers immediately; however, we would like to emphasize the detrimental impact of [the] US government’s decision on US companies that rely on RETN connectivity solutions,” the company said in a statement.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p13s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "It continues: “We have invested substantial resources in building a geographically diverse network designed to withstand geopolitical, geographical, natural, and other disruptions,",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "It continues: “We have invested substantial resources in building a geographically diverse network designed to withstand geopolitical, geographical, natural, and other disruptions, ensuring reliable connectivity for more than 1,000 customers across Europe, Asia",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p15s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "30 Sep 2026 Optical interconnect startup CScale emerges from stealth following investment from Nvidia and Intel",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "30 Sep 2026 Optical interconnect startup CScale emerges from stealth following investment from Nvidia and Intel",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_ed86b255e9ad8f93abcf": {
+      "url": "tomshardware.com/pc-components/upgrade-your-home-network-for-usd6-99-with-this-5-port-network-switch-the-cheapest-ever-gigabit-ethernet-unmanaged-switch-is-61-percent-off-ends-today",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_tomshardware_2026_11_30_upgrade_your_home_network_for_6_99_with_this_5_port_network_switch_",
+        "title": "Upgrade your home network for $6.99 with this 5-port network switch, the cheapest ever",
+        "signalCategory": "产品",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Amazon"
+        ],
+        "importance": "低",
+        "sourceId": "tomshardware",
+        "sourceUrl": "https://www.tomshardware.com/pc-components/upgrade-your-home-network-for-usd6-99-with-this-5-port-network-switch-the-cheapest-ever-gigabit-ethernet-unmanaged-switch-is-61-percent-off-ends-today",
+        "publishedAt": "2026-11-30",
+        "summary": "Wavlink's 5-Port Gigabit Ethernet Unmanaged Switch is only $6.99 on Amazon for Cyber Monday. The networking firm's 5-Port Gigabit Ethernet Unmanaged Switch is only $6.99 on Amazon for Cyber Monday. The device's regular price is $17.99, says Amazon, so this deal represents a 61% discount. Remember, this is a $6.99 set-and-forget 5-port wired networking solution , though, priced at less than $1.40 per port.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Upgrade your home network for $6.99 with this 5-port network switch, the cheapest ever",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Networking",
+          "Amazon"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_priority"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_ed86b255e9ad8f93abcf",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "event_extraction",
+          "reasonCodes": [
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "event_extraction",
+              "reasons": [
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_f9bbacc43039b433701e": {
+      "url": "datacenterdynamics.com/en/news/gazprom-floats-plans-to-turn-idle-gas-compressor-stations-into-power-plants-for-data-centers",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_data_center_dynamics_2026_11_30_gazprom_floats_plans_to_turn_idle_gas_compressor_stations_i",
+        "title": "Gazprom floats plans to turn idle gas compressor stations into power plants for data centers",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "DatacenterDynamics"
+        ],
+        "importance": "未知",
+        "sourceId": "data_center_dynamics",
+        "sourceUrl": "https://www.datacenterdynamics.com/en/news/gazprom-floats-plans-to-turn-idle-gas-compressor-stations-into-power-plants-for-data-centers/",
+        "publishedAt": "2026-11-30",
+        "summary": "This data-center hardware update may affect server architecture, network or storage design and deployment requirements.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Gazprom floats plans to turn idle gas compressor stations into power plants for data centers",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "Data Center",
+          "Power",
+          "DatacenterDynamics"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_f9bbacc43039b433701e",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [
+            {
+              "contextId": "data_center_infrastructure_scope",
+              "reason": "generic_infrastructure_evidence_does_not_identify_a_direct_product",
+              "possibleRelatedProductIds": [
+                "ai_rack_scale_integration",
+                "server_power_supply",
+                "coolant_distribution_unit"
+              ],
+              "evidence": "Gazprom floats plans to turn idle gas compressor stations into power plants for data centers This data-center hardware update may affect server architecture, network or storage design and deployment requirements."
+            }
+          ],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/gazprom-floats-plans-to-turn-idle-gas-compressor-stations-into-power-plants-for-data-centers/",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_fb5095540b6de6683c2f": {
+      "url": "ithome.com/1/034/579.htm",
+      "publishedAt": "2026-11-30",
+      "firstSeen": "2026-11-30T11:40:13.439Z",
+      "state": "budget",
+      "reason": "run_budget",
+      "article": {
+        "id": "real_ithome_2026_11_30_ai_pcie_gen6",
+        "title": "三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产",
+        "signalCategory": "产品",
+        "industry": "核心零部件",
+        "topic": "",
+        "companies": [
+          "Samsung",
+          "NVIDIA",
+          "AMD"
+        ],
+        "importance": "未知",
+        "sourceId": "ithome",
+        "sourceUrl": "https://www.ithome.com/1/034/579.htm",
+        "publishedAt": "2026-11-30",
+        "summary": "IT之家 11 月 30 日消息，据韩媒 ZDNET Korea 报道，三星电子副总裁 오문욱 在本月 27 日举行的一场学术会议上发言称， 全球 AI 基础建设规模远超企业预期 ，客户对固态硬盘的需求已连续 1~2 年大幅高于估计水平。",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "zh",
+        "evidenceAvailability": "summary_only",
+        "sourceWeight": 3,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Demand signal",
+          "Supply signal",
+          "Technology shift",
+          "Customer move"
+        ],
+        "relevance": "未知",
+        "impactScore": 10,
+        "titleZh": "三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产",
+        "titleEn": "三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产",
+        "summaryZh": "IT之家 11 月 30 日消息，据韩媒 ZDNET Korea 报道，三星电子副总裁 오문욱 在本月 27 日举行的一场学术会议上发言称， 全球 AI 基础建设规模远超企业预期 ，客户对固态硬盘的需求已连续 1~2 年大幅高于估计水平。",
+        "summaryEn": "IT之家 11 月 30 日消息，据韩媒 ZDNET Korea 报道，三星电子副总裁 오문욱 在本月 27 日举行的一场学术会议上发言称， 全球 AI 基础建设规模远超企业预期 ，客户对固态硬盘的需求已连续 1~2 年大幅高于估计水平。",
+        "whyZh": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
+        "whyEn": "For Luxshare, track this only if it changes orders, specifications, qualification paths, customer allocation, or supply risk.",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "量产",
+          "detectedIncrementEvidence": "量产",
+          "eventType": "mass_production",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产 三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产 三星电子副总裁：全球 AI 基建规模远超预期，PCIe Gen6 固态硬盘加速量产 IT之家 11 月 30 日消息，据韩媒 ZDNET Korea 报道，三星电子副总裁 오문욱 在本月 27 日举行的一场学术会议上发言称， 全球 AI 基础建设规模远超企业预期 ，客户对固态硬盘的需求已连续 1~2 年大幅高于估计水平。 오문욱 提到，AI 正推动 PCIe 规范在存储领域加速迭代： 支持 PCIe Gen6 的固态硬盘随着 NVIDIA Vera Rubin 提前量产 ，订单规模较过去扩大了 2~3 倍；与此同时、AMD、英特尔也正积极为 CPU 引入 PCIe Gen6 存储支持。 这位副总裁表示，KV Cache（键值缓存）在 AI 工作负载中的重要性日益凸显，三星电子也正积极研发适合这一用例的特化存储产品",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "增量事件阶段证据不足",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Samsung",
+          "NVIDIA"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "event_bound_stage_unknown"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_fb5095540b6de6683c2f",
+          "relevanceStatus": "provisional",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "requires_full_text",
+          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "admissionPath": "none",
+          "decisionStatus": "needs_review",
+          "decisionGate": "input_evidence",
+          "reasonCodes": [
+            "summary_does_not_resolve_candidate_event",
+            "event_bound_stage_unknown"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [
+            {
+              "productId": "complete_ssd_device",
+              "relationshipLevel": "adjacent",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "summary_only",
+          "sourceBodyStatus": "summary_only",
+          "bodyExtractionWarning": null,
+          "detailError": "514 Frequency Capped: https://www.ithome.com/1/034/579.htm",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "unknown",
+              "importance": "unknown",
+              "decisionGate": "input_evidence",
+              "reasons": [
+                "summary_does_not_resolve_candidate_event"
               ]
             }
           ]
