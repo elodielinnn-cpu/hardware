@@ -12,6 +12,7 @@ import { retainReviewedArticles } from "../experiments/gemini-homepage-review/re
 import { mergeGeminiReviewStore } from "../experiments/gemini-homepage-review/cache.mjs";
 import { SCREENING_RULE_VERSION } from "../config/news-screening-rules-v2.mjs";
 import { isConsumerStory } from "../experiments/news-screening/scope.mjs";
+import { inputFailure, publicSummary } from "../experiments/gemini-homepage-review/evidence-input.mjs";
 import { extractBody } from "../experiments/news-screening/extract.mjs";
 
 function configuredFileUrl(environmentName, fallbackUrl) {
@@ -2665,6 +2666,10 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
         _v3DetailError: detailFetchError ? sanitizeDiagnosticError(detailFetchError) : ""
       }, analysisEvidence, sourceConfig.sourceName, summaryEvidence);
 
+  if (v3Enabled && process.env.NEWS_FULL_REVIEW_BODIES) {
+    article._reviewSourceSummary = publicSummary(item.title,item.description);
+    article._reviewBodyFailure = inputFailure(article._v3DetailError,detailAttempted);
+  }
   if (v3Enabled && bodyEvidence.length) article.bodyEvidence = bodyEvidence;
   if (v3Enabled) article.evidenceAvailability = bodyStatus === "full_text" ? "full_text" : "summary_only";
 
@@ -4316,8 +4321,10 @@ async function collectV3EditorialArticles() {
   const pendingReview = process.env.NEWS_FULL_REVIEW_BODIES
     ? JSON.parse(await fs.readFile(process.env.GEMINI_REVIEW_STORE_PATH || "outputs/gemini-homepage-review/latest.json","utf8")).fullIntake || {}
     : {};
-  const needsReviewBody = id => pendingReview[id]?.reason === "body_unavailable"
-    || pendingReview[id]?.reason === "body_insufficient";
+  const bodyPending = new Set(["body_unavailable","body_insufficient","request_failed","extraction_failed","evidence_insufficient"]);
+  const collectionTime = new Date().toISOString();
+  const retryCooling = id => pendingReview[id]?.nextAttemptAt > collectionTime;
+  const needsReviewBody = id => bodyPending.has(pendingReview[id]?.reason) && !retryCooling(id);
   const sourceById = new Map(editorialRssSources.map((source) => [source.sourceId, source]));
   const fetchResults = await Promise.allSettled(editorialRssSources.map((source) => fetchEditorialRssCandidates(source)));
   const fetchedCandidates = [];
@@ -4337,7 +4344,7 @@ async function collectV3EditorialArticles() {
 
   const currentIds = new Set(prepareCandidates(fetchedCandidates).map((item) => item.candidateId));
   const restoredCandidates = previousQueue.items
-    .filter((item) => (item.status === "pending" || needsReviewBody(item.candidateId))
+    .filter((item) => ((item.status === "pending" && !pendingReview[item.candidateId]?.nextAttemptAt) || needsReviewBody(item.candidateId))
       && sourceById.has(item.sourceId) && !currentIds.has(item.candidateId))
     .map(queueItemToCandidate);
   const knownIds = new Set([...currentIds, ...restoredCandidates.map(item => item.candidateId)]);
@@ -4349,7 +4356,7 @@ async function collectV3EditorialArticles() {
   const candidates = prepareCandidates([...fetchedCandidates, ...restoredCandidates].filter((item) => !isConsumerStory({ title: item.title, summary: item.description || item.originalSummary })), {
     sourceConfigs: new Map(editorialRssSources.map((source) => [source.sourceId, source]))
   });
-  const eligibleDeferredIds = previousQueue.items.filter((item) => item.status === "pending" || needsReviewBody(item.candidateId)
+  const eligibleDeferredIds = previousQueue.items.filter((item) => (item.status === "pending" && !pendingReview[item.candidateId]?.nextAttemptAt) || needsReviewBody(item.candidateId)
     || (item.status === "completed" && !reusableArticleSnapshot(item, articleSnapshotVersion)))
     .map((item) => item.candidateId).concat(restoredCandidates.map(item=>item.candidateId));
   const completedArticleById = new Map(previousQueue.items
@@ -4360,7 +4367,7 @@ async function collectV3EditorialArticles() {
     .map((item) => item.candidateId);
   const plan = planFairProcessing(candidates, {
     deferredCandidateIds: eligibleDeferredIds,
-    skipDetailCandidateIds: completedCandidateIds
+    skipDetailCandidateIds: completedCandidateIds.concat(candidates.filter(item=>retryCooling(item.candidateId)).map(item=>item.candidateId))
   });
   const selectedIds = new Set(plan.selected.map((item) => item.candidateId));
   const transformItems = plan.baseMetadataRetained.map((item) => ({
@@ -4500,7 +4507,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
         droppedArticles.push({ id: repairedArticle.id, title: repairedArticle.title, reason: result.exclusionReason });
         continue;
       }
-      const { _candidateId, _v3DetailDeferred, _v3DetailError, businessDropReason, lowValueReason, safetyReason,
+      const { _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure, businessDropReason, lowValueReason, safetyReason,
         bodyEvidence: _bodyEvidence, ...publicArticle } = repairedArticle;
       const attributableEvidence = result.unifiedTagging?.mainEvent?.evidence
         || result.unifiedTagging?.engineeringConclusion || "";
@@ -4587,7 +4594,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
     } catch (error) {
       const reason = sanitizeDiagnosticError(error);
       articleWarnings.push({ id: sourceArticle.id, title: sourceArticle.title, reason: `V3 classification needs review: ${reason}` });
-      const { bodyEvidence: _bodyEvidence, _candidateId, _v3DetailDeferred, _v3DetailError,
+      const { bodyEvidence: _bodyEvidence, _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure,
         ...publicArticle } = sourceArticle;
       articles.push({ ...publicArticle, tags: [], searchTags: publicArticle.tags || [],
         relevance: "未知", importance: "未知", showByDefault: false,
@@ -4773,8 +4780,9 @@ async function main() {
       recordFunnelWarning(sourceId, `source execution failed — ${message}`);
     }
   }
+  const observedArticles = batches.flatMap(batch=>batch.status === "fulfilled" ? batch.value : []);
   const dedupedArticles = dedupeArticles(
-    batches.flatMap((batch) => (batch.status === "fulfilled" ? batch.value : [])),
+    observedArticles,
     (article, retained) => {
       const metric = getSourceMetric(article.sourceId);
       if (!metric) return;
@@ -4875,11 +4883,21 @@ async function main() {
     const relatedSources = ["light_reading","lightwave_data_center","data_center_dynamics","datacenter_dynamics",
       "electronics_cooling","storagereview","gasgoo","wiring_harness_news","semiconductor_engineering",
       "data_center_frontier","cabling_installation","cfol_news","trendforce_news","supermicro_newsroom",
-      "vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news"];
-    const reviewBodies = Object.fromEntries(dedupedArticles.filter(article=>article.bodyEvidence?.length
-      && article.evidenceAvailability==="full_text").map(article=>[article._candidateId || createCandidateId(article),article.bodyEvidence]));
+      "vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news","sec_edgar"];
+    const reviewBodies = Object.fromEntries(dedupedArticles.map(article=>[
+      article._candidateId || createCandidateId(article), {
+        paragraphs:article.evidenceAvailability==="full_text" ? article.bodyEvidence || [] : [],
+        summary:article._reviewSourceSummary || "",
+        reason:article.sourceId==="sec_edgar" ? "index_only" : article._reviewBodyFailure
+      }
+    ]));
+    const alternatives = observedArticles.filter(article=>article.evidenceAvailability==="full_text"
+      && (article.sourceCategory==="official" || relatedSources.includes(article.sourceId))
+      && !isConsumerStory(article)).map(({title,publishedAt,sourceId,sourceUrl,bodyEvidence})=>({
+        title,publishedAt,sourceId,sourceUrl,bodyEvidence
+      }));
     await fs.writeFile(process.env.NEWS_FULL_REVIEW_BODIES,JSON.stringify({
-      generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies
+      generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies, alternatives
     }),"utf8");
   }
   await fs.writeFile(outputPath, file, "utf8");

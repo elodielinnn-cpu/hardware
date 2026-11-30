@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { FULL_REVIEW_VERSION, validFullApproval } from "../experiments/gemini-homepage-review/full-review.mjs";
+import { isFullApprovalVersion, validFullApproval } from "../experiments/gemini-homepage-review/full-review.mjs";
 import { validAppliedPromotion } from "../experiments/gemini-homepage-review/decision.mjs";
 
 function configuredFileUrl(environmentName, fallback) {
@@ -89,7 +89,7 @@ if (rootAssetVersions.length < 2 || siteAssetVersions.length < 2) {
 }
 const defaultFeedCount = articles.filter((article) => article.showByDefault === true).length;
 const invalidFullApproval = articles.find(article => article.showByDefault === true
-  && article.homepageQualityReview?.version === FULL_REVIEW_VERSION && !validFullApproval(article));
+  && isFullApprovalVersion(article.homepageQualityReview?.version) && !validFullApproval(article));
 if (invalidFullApproval) throw new Error(`Invalid full-text approval for ${invalidFullApproval.id}`);
 if (defaultFeedCount === 0 && generationMetadata?.homepageReviewMode !== 'required') {
   throw new Error("No default-feed articles generated. Refusing to publish empty default feed.");

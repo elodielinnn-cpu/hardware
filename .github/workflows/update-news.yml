@@ -74,6 +74,7 @@ jobs:
           node experiments/gemini-homepage-review/test-decision.mjs
           node experiments/gemini-homepage-review/test-apply-script.mjs
           node experiments/gemini-homepage-review/test-full-review.mjs
+          node experiments/gemini-homepage-review/test-evidence-input.mjs
 
       - name: Review before publication
         env:

@@ -1,12 +1,14 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
-import { FULL_REVIEW_VERSION, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
+import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
+import { addAlternative, matchingAlternative } from './evidence-input.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 const pending = new Set(['pending','needs_evidence','retry','budget']);
+const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
 
-export async function runFullReview({fresh, previous, store, queue, bodies = {}, profile, relatedSources,
+export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], resolveFiling, profile, relatedSources,
   request, now, limit = 12, inputBudget = 50000, outputBudget = 3000}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
@@ -25,7 +27,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   for (const article of previous) {
     const id = candidateIdentity(article);
     if (!id || !articleInWindow(article,now)) continue;
-    if (article.showByDefault && article.homepageQualityReview?.version===FULL_REVIEW_VERSION && !validFullApproval(article)) {
+    if (article.showByDefault && isFullApprovalVersion(article.homepageQualityReview?.version) && !validFullApproval(article)) {
       throw new Error('Published full-text approval did not match its snapshot');
     }
     if (article.showByDefault && (validFullApproval(article) || (article.homepageQualityReview?.verdict==='SHOW'
@@ -52,6 +54,12 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   for (const [id,state] of ledger) {
     if (pending.has(state.state) && state.article && !batch.has(id)) batch.set(id,state.article);
   }
+  const aliases = new Map();
+  for (const article of alternatives) addAlternative(aliases,article);
+  let filingRequests=0;
+  const sourceStats = {};
+  const counter = id => sourceStats[id] ||= {candidates:0,fullBody:0,sufficientSummary:0,summaryAvailable:0,alternateSource:0,
+    sent:0,newApproved:0,filingIndexesSeen:0,index_only:0,request_failed:0,extraction_failed:0,evidence_insufficient:0};
   const ready = [];
   const diagnostics = [];
   const update = (id,entry,state,reason,extra={}) => {
@@ -63,7 +71,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     if (visible && !pinned.has(id) && state!=='approved') {
       output.set(id,{...visible,defaultFeedAudit:{...visible.defaultFeedAudit,defaultHideReason:reason}});
     }
-    diagnostics.push({candidateId:id,state,reason,previousProgramGate:article?.v3Audit?.decisionGate,...extra});
+    diagnostics.push({candidateId:id,sourceId:article?.sourceId,state,reason,previousProgramGate:article?.v3Audit?.decisionGate,...extra});
   };
   for (const [id,article] of batch) {
     if (!id || !articleInWindow(article,now) || pinned.has(id)) continue;
@@ -78,20 +86,69 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if ((previousEntry && !pending.has(previousEntry.state)) || (!store?.fullIntake && previousFinal.has(id))) continue;
     if (hardExcluded(article)) { update(id,entry,'archive','excluded_content'); continue; }
+    const stats = counter(article.sourceId);
+    stats.candidates++;
     const snapshot = q?.articleSnapshot;
-    const cachedBody = snapshot?.id===article.id && slug(snapshot)===slug(article) ? snapshot.bodyEvidence : null;
-    const body = bodies[id] || cachedBody || [];
+    const cached = snapshot?.id===article.id && slug(snapshot)===slug(article) ? snapshot : null;
+    const supplied = Array.isArray(bodies[id]) ? {paragraphs:bodies[id]} : bodies[id] || {};
+    let body = supplied.paragraphs?.length ? supplied.paragraphs : cached?.bodyEvidence || [];
+    let input = {kind:'body',url:article.sourceUrl};
+    let reason = supplied.reason || (q?.lastError?'request_failed':cached?'extraction_failed':'evidence_insufficient');
+    let nextAttemptAt = previousEntry?.nextAttemptAt;
+    let httpStatus = previousEntry?.httpStatus;
+    if (!body.length && retryCooling(previousEntry,now)) reason = previousEntry.reason;
+    if (!body.length && article.sourceId==='sec_edgar') {
+      stats.filingIndexesSeen++;
+      reason = 'index_only';
+      if (nextAttemptAt>now.toISOString()) reason = previousEntry.reason;
+      else if (resolveFiling && filingRequests<4) {
+        filingRequests++;
+        const document = await resolveFiling(article);
+        body = document.paragraphs || [];
+        if (body.length) input = {kind:document.kind,url:document.url};
+        reason = document.reason;
+        nextAttemptAt = document.nextAttemptAt;
+        httpStatus = document.httpStatus;
+      }
+    }
+    if (!body.length && reason==='request_failed') {
+      const alternate = matchingAlternative(article,aliases);
+      if (alternate) {
+        body = alternate.bodyEvidence;
+        input = {kind:'alternate',url:alternate.sourceUrl,sourceId:alternate.sourceId};
+      } else if (!(nextAttemptAt>now.toISOString())) {
+        const denied = /^(?:401|403)\b/u.test(q?.lastError || '');
+        nextAttemptAt = new Date(now.getTime()+(denied?24:6)*3600000).toISOString();
+      }
+    }
+    if (!body.length && article.sourceId==='sec_edgar' && reason==='extraction_failed' && !nextAttemptAt) {
+      nextAttemptAt = new Date(now.getTime()+24*3600000).toISOString();
+    }
+    if (reason && reason!=='index_only' && ['request_failed','extraction_failed'].includes(reason)) stats[reason]++;
+    if (!body.length && (supplied.summary || cached?._reviewSourceSummary)) {
+      body = [supplied.summary || cached._reviewSourceSummary];
+      input = {kind:'summary',url:article.sourceUrl};
+      stats.summaryAvailable++;
+    }
     if (!body.length) {
-      update(id,entry,'needs_evidence','body_unavailable');
+      if (['evidence_insufficient','index_only'].includes(reason)) stats[reason]++;
+      update(id,entry,'needs_evidence',reason || 'evidence_insufficient',{nextAttemptAt,httpStatus,lastError:q?.lastError});
       continue;
     }
-    const prepared = makeFullPacket(article,body,profile,relatedSources);
+    if (input.kind!=='summary') {
+      stats.fullBody++;
+      if (input.kind==='alternate') stats.alternateSource++;
+    }
+    const prepared = makeFullPacket(article,body,profile,relatedSources,input);
     if (prepared.reason) {
-      update(id,entry,prepared.reason==='body_insufficient'?'needs_evidence':'archive',prepared.reason);
+      if (prepared.reason==='evidence_insufficient') stats.evidence_insufficient++;
+      update(id,entry,prepared.reason==='evidence_insufficient'?'needs_evidence':'archive',prepared.reason);
       continue;
     }
-    if (bodies[id]) comparisonQueue.set(id,{candidateId:id,articleSnapshot:{...article,bodyEvidence:body}});
-    ready.push({id,article,entry,prepared});
+    if (input.kind!=='summary') {
+      comparisonQueue.set(id,{candidateId:id,articleSnapshot:{...article,bodyEvidence:body}});
+    }
+    ready.push({id,article,entry,prepared,stats,input});
   }
   ready.sort((a,b)=>a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
 
@@ -102,14 +159,15 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     const decided = byUrl.get(c.entry.url);
     if (decided && !pending.has(decided.state)) continue;
     const estimated = JSON.stringify(c.prepared.packet).length + 2400;
-    if (providerStopped || requests>=limit || inputTokens+estimated>inputBudget || outputBudget-outputTokens<220) {
+    if (providerStopped || requests>=limit || inputTokens+estimated>inputBudget || outputBudget-outputTokens<320) {
       update(c.id,c.entry,'budget',providerStopped ? 'provider_stopped' : 'run_budget');
       continue;
     }
     requests++;
+    c.stats.sent++;
     selected.push({candidateId:c.id,title:c.article.title,url:c.article.sourceUrl,firstSeen:c.entry.firstSeen,
-      bodyHash:c.prepared.hash,paragraphs:c.prepared.packet.paragraphs.length,range:c.prepared.range});
-    const response = await request(c.prepared.packet,Math.min(700,outputBudget-outputTokens),requests);
+      bodyHash:c.prepared.hash,evidenceSource:c.input,paragraphs:c.prepared.packet.paragraphs.length,range:c.prepared.range});
+    const response = await request(c.prepared.packet,Math.min(1100,outputBudget-outputTokens),requests);
     inputTokens += response.usage?.inputTokens || 0;
     outputTokens += response.usage?.outputTokens || 0;
     let modelOutput;
@@ -130,9 +188,14 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       continue;
     }
     completed++;
-    const result = {candidateId:c.id,status:'completed',modelOutput,decision:decision.reason || decision.state};
+    const result = {candidateId:c.id,status:'completed',modelOutput,decision:decision.reason || decision.state,verified:decision.verified};
     results.push(result);
-    if (decision.state!=='eligible') { update(c.id,c.entry,decision.state,decision.reason); continue; }
+    if (decision.state!=='eligible') {
+      if (decision.state==='needs_evidence') c.stats.evidence_insufficient++;
+      update(c.id,c.entry,decision.state,decision.reason,{inputKind:c.input.kind});
+      continue;
+    }
+    if (c.input.kind==='summary') c.stats.sufficientSummary++;
     const approved = approveArticle(c.article,decision,now);
     if (!approved) { update(c.id,c.entry,'needs_evidence','no_publishable_summary'); continue; }
     const deduped = compareNewAdmission(approved,[...pinned.values()],{items:[...comparisonQueue.values()]});
@@ -146,11 +209,12 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       update(c.id,c.entry,'archive','observation_limit'); continue;
     }
     update(c.id,c.entry,'approved',decision.proof.tier,{eventKey:decision.proof.key});
+    c.stats.newApproved++;
     pin(approved);
   }
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
   return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake},
-    selected,results,diagnostics,
+    selected,results,diagnostics,sourceStats,
     summary:{selected:requests,completed,failed:requests-completed,deferred:diagnostics.filter(x=>x.state==='budget').length,
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,
       hideRecommendations:results.filter(x=>x.modelOutput?.recommendation==='archive').length,

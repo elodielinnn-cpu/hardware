@@ -17,11 +17,15 @@ const ship = 'Acme began shipping the Delta coolant distribution unit to its fir
 const planned = 'Acme will begin production of the Delta coolant distribution unit for its data center customers after final site inspections.';
 const guidance = 'Rated testing for coolant distribution units differs from data center operating conditions. The author recommends checking interfaces where a leak would cause the most damage.';
 const forecast = 'Analysts at Supply Monitor forecast contract prices for server DRAM may decline as new supply reaches cloud customers.';
-const outputFor = (quote, overrides = {}) => ({
-  recommendation: 'focus', subject: 'Acme', object: 'Delta', kind: 'product_change',
-  change: quote, business_id: 'coolant_distribution_unit', evidence: quote,
-  business_evidence: quote, phase_evidence: quote, event_date: '', ...overrides
-});
+const citation = (role,quote,paragraph_id='p1') => ({role,quote,paragraph_id});
+const outputFor = (quote, overrides = {}) => {
+  const {recommendation='focus',...fact} = overrides;
+  return {recommendation,facts:[{
+    subject:'Acme',object:'Delta',object_type:'coolant distribution unit',kind:'product_change',
+    change:quote,business_id:'coolant_distribution_unit',status:'',event_date:'',
+    citations:[citation('action',quote)],...fact
+  }]};
+};
 const a = fixture('a', 'Acme unveils Delta cooling system for high-density data centers');
 const b = fixture('b', 'Media recap of first Acme Delta release');
 const c = fixture('c', 'First units of Acme Delta reach data center customers');
@@ -36,12 +40,16 @@ const review = (extra = {}) => ({
 
 const prepared = makeFullPacket(a, [launch], profile, new Set());
 assert.equal(validateFullDecision(a, prepared, outputFor(launch), profile).state, 'eligible');
-assert.equal(validateFullDecision(a, prepared, outputFor(launch, {evidence:'A fabricated quote about shipping'}), profile).reason, 'missing_bound_evidence');
-assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).reason, 'unsupported_business_id');
-assert.equal(validateFullDecision(a, prepared, outputFor(launch, {phase_evidence:ship}), profile).reason, 'missing_bound_evidence');
+assert.equal(validateFullDecision(a, prepared, outputFor(launch, {citations:[citation('action','A fabricated quote about shipping')]}), profile).reason, 'missing_bound_action');
+assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).proof.businessId, 'coolant_distribution_unit');
+const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'shipped',
+  citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);
+assert.equal(independent.event.stage,'published');
+assert.equal(independent.proof.citations.length,1);
+assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','announced')]}),profile).reason,'missing_bound_action');
 assert.equal(validateFullDecision(a, makeFullPacket(a,[planned],profile,new Set()), outputFor(planned,{kind:'capacity_change'}), profile).event.stage, 'planned');
 const opinion = {...a,sourceUrl:'https://example.com/opinions/connections'};
-assert.equal(validateFullDecision(opinion, makeFullPacket(opinion,[guidance],profile,new Set()), outputFor(guidance,{kind:'engineering_result'}), profile).reason, 'technical_reference_without_new_milestone');
+assert.equal(validateFullDecision(opinion, makeFullPacket(opinion,[guidance],profile,new Set()), outputFor(guidance,{subject:'The author',object:'coolant distribution units',kind:'engineering_result'}), profile).reason, 'technical_reference_without_new_milestone');
 const forecastPacket = makeFullPacket(a,[forecast],profile,new Set());
 const observed = validateFullDecision(a, forecastPacket, outputFor(forecast,{recommendation:'observation',
   subject:'Supply Monitor',object:'server DRAM',kind:'market_shift',business_id:'dram_memory'}), profile);
@@ -56,7 +64,7 @@ const published = first.articles.find(item=>item.id==='a');
 assert.equal(published.showByDefault,true);
 assert.equal(validFullApproval(published),true);
 assert.equal(validFullApproval({...published,summary:'Changed'}),false);
-assert.equal(first.store.fullIntake.missing.reason,'body_unavailable');
+assert.equal(first.store.fullIntake.missing.reason,'evidence_insufficient');
 assert.equal(first.store.fullIntake.ad.state,'archive');
 const second = await runFullReview(review({
   fresh:[b,c,ad],previous:first.articles,store:first.store,bodies:{b:[launch],c:[ship],ad:[launch]},
@@ -79,4 +87,28 @@ const resumed = await runFullReview(review({store:retry.store,bodies:{a:[launch]
   request:async()=>({finishReason:'STOP',rawContent:JSON.stringify(outputFor(launch))})
 }));
 assert.equal(resumed.articles.find(item=>item.id==='a').showByDefault,true);
+const summaryRun = await runFullReview(review({fresh:[a],bodies:{a:{summary:launch,reason:'request_failed'}}}));
+assert.equal(summaryRun.store.fullIntake.a.state,'approved');
+assert.equal(summaryRun.sourceStats.specialist.sufficientSummary,1);
+assert.equal(summaryRun.sourceStats.specialist.request_failed,1);
+assert.equal(summaryRun.articles[0].homepageQualityReview.evidenceSource.kind,'summary');
+
+const alternateRun = await runFullReview(review({fresh:[a],bodies:{a:{reason:'request_failed'}},
+  alternatives:[{...a,sourceId:'official',sourceUrl:'https://official.example.com/release',bodyEvidence:[launch]}]}));
+assert.equal(alternateRun.articles[0].homepageQualityReview.evidenceSource.url,'https://official.example.com/release');
+assert.equal(alternateRun.sourceStats.specialist.alternateSource,1);
+assert.equal(alternateRun.sourceStats.specialist.newApproved,1);
+
+const filing = {...fixture('filing','Acme filed 8-K'),sourceId:'sec_edgar',topic:'8-K'};
+const filingRun = await runFullReview(review({fresh:[filing],bodies:{filing:{reason:'index_only'}},
+  resolveFiling:async()=>({kind:'filing',url:'https://www.sec.gov/release.htm',paragraphs:[launch]})}));
+assert.equal(filingRun.sourceStats.sec_edgar.filingIndexesSeen,1);
+assert.equal(filingRun.sourceStats.sec_edgar.index_only,0);
+assert.equal(filingRun.articles[0].homepageQualityReview.evidenceSource.kind,'filing');
+
+const coolingRun = await runFullReview(review({fresh:[filing],bodies:{filing:{reason:'index_only'}},
+  resolveFiling:async()=>({reason:'request_failed',httpStatus:429,nextAttemptAt:'2026-11-30T09:00:00Z'})}));
+assert.equal(coolingRun.store.fullIntake.filing.httpStatus,429);
+assert.equal(coolingRun.sourceStats.sec_edgar.request_failed,1);
+await runFullReview(review({fresh:[filing],store:coolingRun.store,resolveFiling:()=>assert.fail('Unexpected early retry')}));
 console.log('Full-text review regression checks passed.');

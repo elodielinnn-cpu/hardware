@@ -6,31 +6,42 @@ import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
 import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
-export const FULL_REVIEW_VERSION = 'full-article-review-v1';
+export const FULL_REVIEW_VERSION = 'full-article-review-v2';
+export const isFullApprovalVersion = version => ['full-article-review-v1',FULL_REVIEW_VERSION].includes(version);
 export const reviewTiers = ['focus','observation','archive','needs_evidence'];
-const factKinds = ['product_change','engineering_result','adoption_or_delivery','capacity_change',
-  'operating_change','market_shift','policy_or_supply_risk'];
-const evidenceFields = ['subject','object','change','business_id','evidence','business_evidence','phase_evidence','event_date','kind'];
+const factKinds = ['product_change','engineering_result','adoption_or_delivery','capacity_change','procurement',
+  'collaboration','operating_change','market_shift','policy_or_supply_risk'];
+const evidenceRoles = ['action','object','status','downstream'];
+const strings = ['subject','object','object_type','change','business_id','status','event_date','kind'];
+const citationSchema = {type:'object',properties:{
+  paragraph_id:{type:'string'},quote:{type:'string'},role:{type:'string',enum:evidenceRoles}
+},required:['paragraph_id','quote','role']};
+const factSchema = {type:'object',properties:{
+  ...Object.fromEntries(strings.map(key=>[key,{type:'string'}])),
+  citations:{type:'array',items:citationSchema,maxItems:7}
+},required:[...strings,'citations']};
 export const fullSchema = {type:'object',properties:{
-  recommendation:{type:'string',enum:reviewTiers},
-  ...Object.fromEntries(evidenceFields.map(key=>[key,{type:'string'}]))
-},required:['recommendation', ...evidenceFields]};
+  recommendation:{type:'string',enum:reviewTiers},facts:{type:'array',items:factSchema,maxItems:3}
+},required:['recommendation','facts']};
 
 const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const normalize = value => String(value || '').normalize('NFKC').replace(/\s+/gu,' ').trim();
-const evidenceAt = (packet, value) => normalize(value).length >= 8
-  && packet.paragraphs.some(p=>normalize(p.text).includes(normalize(value)));
+const includes = (text,value) => Boolean(normalizeText(value)) && normalizeText(text).includes(normalizeText(value));
 const stageMap = {announced:'published',shipped:'initial_use',in_use:'initial_use',
   in_production:'initial_use',validated:'validation',planned:'planned',contracted:'published'};
 const typeMap = {product_change:'product',engineering_result:'technology',adoption_or_delivery:'order',
-  capacity_change:'investment',operating_change:'operations',market_shift:'operations',policy_or_supply_risk:'risk'};
+  capacity_change:'investment',procurement:'order',collaboration:'partnership',operating_change:'operations',market_shift:'operations',policy_or_supply_risk:'risk'};
 const explicitForecast = /\b(?:forecasts?|project(?:s|ed)|expects?|may|could)\b|预测|预计|预期|可能/iu;
 const comparison = /\b(?:measur\w+|benchmark\w*|compared|versus|reduced?|increased?|demonstrated|achieved|outperformed)\b|实测|对比|相比|实证|降低|提升|达到/iu;
 const signed = /\b(?:signed|secured|awarded)\b[^.!?]{0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|获得订单|正式定点|中标/iu;
 const impact = /\b(?:requires?|changes?|replaces?|reduces?|raises?|constrains?|improves?|increases?|drives?)\b|要求|改用|改变|替代|降低|推高|提升|影响/iu;
 const opinion = /\/opinions?\/|\/industry-views\//iu;
 const observations = /\b(?:procurement|orders?|purchases?|lead times?|capital expenditure|capex|contract prices?|supply|alternative)\b|采购|订单|交期|资本开支|合同价|供应|供需|替代/iu;
-const concrete = /\b(?:doubled?|increased?|reduced?|revised?|launched|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|设计|供应|成本|价格/iu;
+const capacity = /\b(?:capacity|production lines?|factory|manufacturing plant|output|production)\b|产能|产量|产线|工厂|扩产|量产|投产/iu;
+const cooperation = /\b(?:collaborat\w+|partner\w*|jointly develop|co-develop)\b|合作|共同开发|联合开发/iu;
+const availability = /\b(?:available (?:now|today)|now (?:available|orderable)|orderable today)\b|现已上市|现已可订购|已可购买/iu;
+const application = /\b(?:data[ -]?centers?|AI servers?|server racks?|hyperscalers?|cloud (?:service providers?|customers?)|optical modules?|automotive|vehicles?|telecom|network switches?)\b|数据中心|服务器|机柜|车载|汽车|光模块|光通信|通信网络|云厂商/iu;
+const concrete = /\b(?:doubled?|increased?|reduced?|revised?|launched|introduced|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|宣布|设计|供应|成本|价格/iu;
 const rumor = /\b(?:unconfirmed|rumou?red|anonymous sources?)\b|传闻|未经证实|匿名消息/iu;
 const placeholder = /来源未提供足够|source did not provide enough/i;
 
@@ -46,71 +57,133 @@ export function hardExcluded(article) {
     || isConsumerStory(article) || rumor.test(article.title || '');
 }
 
-export function makeFullPacket(article, body, profile, relatedSources) {
+export function makeFullPacket(article, body, profile, relatedSources, evidenceSource = {kind:'body',url:article.sourceUrl}) {
   const {paragraphs,range} = prepareBody(body,12000);
-  if (normalize(paragraphs.map(p=>p.text).join(' ')).length < 90) return {reason:'body_insufficient'};
+  if (!paragraphs.length) return {reason:'evidence_insufficient'};
   const matches = matchProducts([article.title,...paragraphs.map(p=>p.text)].join(' '),profile,['datacom','automotive']);
-  if (!matches.length && !relatedSources.has(article.sourceId)) return {reason:'outside_business_scope'};
+  if (!matches.length && !relatedSources.has(article.sourceId)) {
+    return {reason:evidenceSource.kind==='summary'?'evidence_insufficient':'outside_business_scope'};
+  }
   const products = (matches.length ? matches : activeProducts(profile)).filter(p=>p.relationshipLevel!=='unconfirmed')
     .map(p=>({id:p.productId,name:p.productName,relation:p.relationshipLevel}));
   const packet = {candidateId:candidateIdentity(article),title:article.title,publishedAt:article.publishedAt,
-    url:article.sourceUrl,paragraphs,products};
+    url:article.sourceUrl,evidenceSource,paragraphs,products};
   return {packet,range,hash:sha(packet)};
 }
 
-export function validateFullDecision(article, prepared, output, profile) {
+function locateEvidence(packet,fact) {
+  const paragraphs = new Map(packet.paragraphs.map(p=>[p.paragraph_id,p.text]));
+  return fact.citations.flatMap(citation=>{
+    if (!citation || !evidenceRoles.includes(citation.role) || typeof citation.quote!=='string') return [];
+    const context = paragraphs.get(citation.paragraph_id);
+    const quote = normalize(citation.quote);
+    return context && quote && normalize(context).includes(quote) ? [{...citation,context}] : [];
+  });
+}
+
+function validateFact(packet,hash,fact,tier,article,profile) {
   const reject = reason => ({state:'needs_evidence',reason});
-  if (!output || !reviewTiers.includes(output.recommendation)
-    || evidenceFields.some(k=>typeof output[k]!=='string' || output[k].length>520)) {
-    return {state:'invalid_response',reason:'invalid_fields'};
+  if (!fact || !factKinds.includes(fact.kind) || !Array.isArray(fact.citations)
+    || strings.some(k=>typeof fact[k]!=='string' || fact[k].length>520)) return reject('invalid_fact');
+  if (!fact.subject.trim() || !fact.object.trim() || !fact.change.trim()) return reject('missing_fact_fields');
+  const located = locateEvidence(packet,fact);
+  const actions = located.filter(c=>c.role==='action');
+  const objects = located.filter(c=>c.role==='object');
+  const core = [...actions,...objects];
+  const namedObject = normalizeText(fact.object);
+  const claimedType = normalizeText(fact.object_type);
+  const groundedType = claimedType && (namedObject.includes(claimedType) || core.some(c=>{
+    const tail = normalizeText(c.context).split(namedObject).slice(1);
+    return tail.some(part=>{
+      const boundary = part.indexOf(claimedType);
+      return boundary>=0 && boundary<=36
+        && !/\b(?:for|on|in|used|with|connects?|feeds?|requires?)\b|用于|搭载|应用于|接入/u.test(part.slice(0,boundary));
+    });
+  })) ? fact.object_type : '';
+  const objectWords = [fact.object,groundedType].filter(Boolean);
+  const bindsObject = value => objectWords.some(term=>includes(value,term));
+  if (!actions.some(c=>(includes(c.quote,fact.subject) || bindsObject(c.quote))
+    && (concrete.test(c.quote) || cooperation.test(c.quote) || signed.test(c.quote)))
+    || !includes(core.map(c=>c.quote).join(' '),fact.subject) || !bindsObject(core.map(c=>c.quote).join(' '))) return reject('missing_bound_action');
+  if (actions.some(c=>rumor.test(c.quote))) return reject('unconfirmed_event');
+
+  // The object establishes product classification. Downstream systems provide impact evidence only.
+  const products = matchProducts([fact.object,groundedType].filter(Boolean).join(' '),profile,['datacom','automotive'])
+    .filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
+      && packet.products.some(option=>option.id===p.productId));
+  const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0] : null);
+  const actionIds = new Set(actions.map(c=>c.paragraph_id));
+  const boundContext = citation => actionIds.has(citation.paragraph_id) || bindsObject(citation.context);
+  const downstream = located.find(c=>c.role==='downstream' && boundContext(c) && application.test(c.quote));
+  const status = located.filter(c=>c.role==='status' && boundContext(c) && !rumor.test(c.quote));
+  let kind = fact.kind;
+  const actionText = actions.map(c=>c.quote).join(' ');
+  if (kind==='capacity_change' && !capacity.test(actionText)) {
+    if (!signed.test(actionText)) return reject('capacity_change_not_supported');
+    kind='procurement';
   }
-  if (output.recommendation==='needs_evidence') return reject('model_requested_evidence');
-  if (hardExcluded(article)) return {state:'archive',reason:'excluded_content'};
-  if (output.recommendation==='archive') return {state:'archive',reason:'model_archive'};
-  const {packet,hash} = prepared;
-  if (!factKinds.includes(output.kind) || !output.subject.trim() || !output.object.trim() || !output.change.trim()
-    || !evidenceAt(packet,output.evidence) || !evidenceAt(packet,output.business_evidence)
-    || (output.phase_evidence && !evidenceAt(packet,output.phase_evidence))) return reject('missing_bound_evidence');
-  const product = matchProducts(output.business_evidence,profile,['datacom','automotive'])
-    .find(p=>p.productId===output.business_id && ['direct','upstream','adjacent'].includes(p.relationshipLevel));
-  if (!product || !packet.products.some(p=>p.id===product.productId)) return reject('unsupported_business_id');
-  const sameParagraph = packet.paragraphs.some(p=>normalize(p.text).includes(normalize(output.evidence))
-    && normalize(p.text).includes(normalize(output.business_evidence)));
-  const objectInBinding = normalizeText(output.business_evidence).includes(normalizeText(output.object));
-  if (!sameParagraph && !objectInBinding) return reject('business_evidence_not_bound_to_change');
-  if (output.phase_evidence && !packet.paragraphs.some(p=>normalize(p.text).includes(normalize(output.evidence))
-    && normalize(p.text).includes(normalize(output.phase_evidence)))
-    && !normalizeText(output.phase_evidence).includes(normalizeText(output.object))) return reject('unbound_phase');
-  if (rumor.test(output.evidence) || rumor.test(output.phase_evidence)) return reject('unconfirmed_event');
-  const phaseQuote = output.phase_evidence || output.evidence;
-  const inferredPhase = factStage({type:output.kind,quote:phaseQuote});
-  const phase = inferredPhase==='unknown' && signed.test(phaseQuote) ? 'contracted'
-    : inferredPhase==='not_applicable' && explicitForecast.test(phaseQuote) ? 'planned' : inferredPhase;
-  const stage = stageMap[phase] || 'not_applicable';
-  const factEvidence = output.evidence;
-  if (output.recommendation==='focus') {
+  if (kind==='collaboration' && !cooperation.test(actionText)) return reject('collaboration_not_supported');
+  if (kind==='procurement' && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
+
+  const phaseFor = (text) => {
+    if (/\b(?:not yet|has not|have not|no longer|never)\b|尚未|并未|未曾/iu.test(text)) return 'unknown';
+    const stage = factStage({type:kind,quote:text});
+    if (signed.test(text) && !['planned','shipped','in_use','in_production'].includes(stage)) return 'contracted';
+    if (availability.test(text) && ['unknown','announced'].includes(stage)) return 'announced';
+    if (kind==='collaboration' && cooperation.test(text) && /宣布|公布|\b(?:announced|entered into)\b/iu.test(text)) return 'announced';
+    return ['unknown','not_applicable'].includes(stage) && explicitForecast.test(text) ? 'planned' : stage;
+  };
+  const mainStages = actions.map(c=>phaseFor(c.quote));
+  // Status fragments are checked in their paragraph. If they fail, the independently supported main action survives.
+  const statusPhases = c=>[phaseFor(c.quote),phaseFor(c.context)];
+  const statusStages = status.flatMap(statusPhases)
+    .filter(stage=>stage!=='announced' || availability.test(status.map(c=>c.quote).join(' ')) || mainStages.includes('announced'));
+  const phase = stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
+    : mainStages.find(stage=>stageMap[stage]) || 'unknown';
+  const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
+  if (tier==='focus') {
     if (opinion.test(article.sourceUrl || '') && !['validated','in_use','shipped','in_production'].includes(phase)) {
       return {state:'archive',reason:'technical_reference_without_new_milestone'};
     }
-    if ((product.relationshipLevel!=='direct' && !impact.test(output.business_evidence))
-      || !concrete.test(factEvidence)
-      || (['capacity_change','adoption_or_delivery','product_change'].includes(output.kind) && !stageMap[phase])
-      || (output.kind==='engineering_result' && phase!=='validated' && !comparison.test(factEvidence))) {
-      return reject('focus_conditions_not_met');
+    if (!product) return {...reject('object_business_unmapped'),verified};
+    if (product.relationshipLevel!=='direct' && !impact.test(downstream?.quote || '')) {
+      return {...reject('business_impact_unverified'),verified};
     }
-  } else if (!['market_shift','operating_change','policy_or_supply_risk','engineering_result'].includes(output.kind)
-    || !observations.test(factEvidence)
-    || (output.kind==='engineering_result' && phase!=='validated')) return reject('observation_conditions_not_met');
+    if (['capacity_change','adoption_or_delivery','product_change','collaboration','procurement'].includes(kind) && !stageMap[phase]) {
+      return {...reject('event_stage_unverified'),verified};
+    }
+    if (kind==='engineering_result' && phase!=='validated' && !comparison.test(actionText)) {
+      return {...reject('engineering_change_unverified'),verified};
+    }
+  } else if ((!product && !downstream) || !['market_shift','operating_change','policy_or_supply_risk','engineering_result','procurement'].includes(kind)
+    || !observations.test(actionText) || (kind==='engineering_result' && phase!=='validated')) {
+    return {...reject('observation_conditions_not_met'),verified};
+  }
 
-  const date = /^\d{4}-\d{2}-\d{2}$/u.test(output.event_date)
-    && [output.evidence,output.phase_evidence].some(q=>q.includes(output.event_date)) ? output.event_date : '';
-  const event = {eventType:typeMap[output.kind],actor:output.subject,object:output.object,stage,
-    evidence:factEvidence,domains:[product.domain],id:'full-text'};
-  const key = [output.subject,output.object,output.kind,phase,date].map(normalizeText).join('|');
-  const proof = {version:FULL_REVIEW_VERSION,tier:output.recommendation,bodyHash:hash,businessId:output.business_id,
-    businessEvidence:output.business_evidence,phaseEvidence:output.phase_evidence,change:output.change,
-    key,date,phase,kind:output.kind};
-  return {state:'eligible',event,proof};
+  const date = /^\d{4}-\d{2}-\d{2}$/u.test(fact.event_date)
+    && [...actions,...status].some(c=>c.quote.includes(fact.event_date)) ? fact.event_date : '';
+  const domains = product ? [product.domain] : /automotive|vehicles?|汽车|车载/iu.test(downstream.quote) ? ['automotive'] : ['datacom'];
+  const stage = stageMap[phase] || 'not_applicable';
+  const event = {eventType:typeMap[kind],actor:fact.subject,object:fact.object,stage,
+    evidence:actions.map(c=>c.quote).join(' '),domains,id:'full-text'};
+  const key = [fact.subject,fact.object,kind,phase,date].map(normalizeText).join('|');
+  const used = [...core,...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),...(downstream?[downstream]:[])].map(({context,...citation})=>citation);
+  const proof = {version:FULL_REVIEW_VERSION,tier,bodyHash:hash,businessId:product?.productId || '',
+    evidenceSource:packet.evidenceSource,citations:used,change:fact.change,key,date,phase,kind};
+  return {state:'eligible',event,proof,verified};
+}
+
+export function validateFullDecision(article,prepared,output,profile) {
+  if (!output || !reviewTiers.includes(output.recommendation) || !Array.isArray(output.facts) || output.facts.length>3) {
+    return {state:'invalid_response',reason:'invalid_fields'};
+  }
+  if (output.recommendation==='needs_evidence') return {state:'needs_evidence',reason:'model_requested_evidence'};
+  if (hardExcluded(article)) return {state:'archive',reason:'excluded_content'};
+  if (output.recommendation==='archive') return {state:'archive',reason:'model_archive'};
+  const {packet,hash} = prepared;
+  const decisions = output.facts.map(fact=>validateFact(packet,hash,fact,output.recommendation,article,profile));
+  const selected = decisions.find(result=>result.state==='eligible') || decisions[0];
+  return selected || {state:'needs_evidence',reason:'no_supported_fact'};
 }
 
 function publicationHash(article,review) {
@@ -145,8 +218,9 @@ export function approveArticle(article, decision, now) {
 
 export function validFullApproval(article) {
   const approval = article.homepageQualityReview;
-  if (approval?.version!==FULL_REVIEW_VERSION || approval.verdict!=='SHOW'
-    || !['focus','observation'].includes(approval.tier) || !approval.businessId
+  if (!isFullApprovalVersion(approval?.version) || approval.verdict!=='SHOW'
+    || !['focus','observation'].includes(approval.tier) || (!approval.businessId && (approval.version!==FULL_REVIEW_VERSION || approval.tier!=='observation'
+      || !approval.citations?.some(c=>c.role==='downstream')))
     || !approval.articleEvidence || !approval.bodyHash) return false;
   const {publicationHash:expected,...review} = approval;
   return expected===publicationHash(article,review);
@@ -159,7 +233,8 @@ export function compareNewAdmission(candidate, existing, queue) {
     && normalizeText(event?.object) && normalizeText(event.object)===normalizeText(previous?.object);
   for (const old of existing) {
     const prior = old.homepageQualityReview;
-    if (canonicalUrl(old.sourceUrl) && canonicalUrl(old.sourceUrl)===canonicalUrl(candidate.sourceUrl)) {
+    const newUrls = [candidate.sourceUrl,current?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
+    if ([old.sourceUrl,prior?.evidenceSource?.url].map(canonicalUrl).some(url=>url && newUrls.includes(url))) {
       return {state:'duplicate',duplicateOf:old.sourceUrl};
     }
     if (current?.key && current.key===prior?.key) return {state:'duplicate',duplicateOf:old.sourceUrl};
