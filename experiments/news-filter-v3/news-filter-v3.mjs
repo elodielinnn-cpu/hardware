@@ -423,7 +423,12 @@ function financialEventIdentity(article) {
   return `${company}:${metric}:${millions}`;
 }
 
-export function hideDuplicateHomepageEvents(articles) {
+export function hideDuplicateHomepageEvents(articles, {protectedIds = new Set()} = {}) {
+  const protectionOrder = (a,b)=>Number(protectedIds.has(b.id))-Number(protectedIds.has(a.id));
+  const differentMilestone = (a,b) => {
+    const stages = [a,b].map(article=>article.unifiedTagging?.mainEvent?.stage);
+    return stages.every(stage=>stage && !['unknown','not_applicable'].includes(stage)) && stages[0]!==stages[1];
+  };
   const grouped = new Map();
   for (const article of articles.filter(item => item.showByDefault)) {
     const title = canonicalNewsTitle(article.title).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/gu, ' ').trim();
@@ -435,14 +440,18 @@ export function hideDuplicateHomepageEvents(articles) {
   }
   const duplicateOf = new Map();
   for (const group of grouped.values()) {
-    group.sort((a, b) => Number(b.sourceCategory === 'official') - Number(a.sourceCategory === 'official')
+    group.sort((a, b) => protectionOrder(a,b)
+      || Number(b.sourceCategory === 'official') - Number(a.sourceCategory === 'official')
       || Number(b.sourceId === 'nvidia_newsroom') - Number(a.sourceId === 'nvidia_newsroom')
       || (b.summary?.length || 0) - (a.summary?.length || 0)
       || String(a.sourceUrl).localeCompare(String(b.sourceUrl)));
-    const winner = group[0];
-    for (const item of group.slice(1)) {
-      const daysApart = Math.abs(Date.parse(item.publishedAt) - Date.parse(winner.publishedAt)) / 86400000;
-      if (daysApart <= 7) duplicateOf.set(item.id, winner.sourceUrl);
+    const winners = [];
+    for (const item of group) {
+      const winner = !protectedIds.has(item.id) && winners.find(previous =>
+        !differentMilestone(previous,item)
+        && Math.abs(Date.parse(item.publishedAt) - Date.parse(previous.publishedAt)) <= 7 * 86400000);
+      if (winner) duplicateOf.set(item.id,winner.sourceUrl);
+      else winners.push(item);
     }
   }
   // A later media report can repeat an official product announcement with a new
@@ -458,6 +467,7 @@ export function hideDuplicateHomepageEvents(articles) {
       const a = visible[i];
       const b = visible[j];
       if (duplicateOf.has(a.id) || duplicateOf.has(b.id) || a.sourceId === b.sourceId
+        || (protectedIds.has(a.id) && protectedIds.has(b.id)) || differentMilestone(a,b)
         || !actor(a) || actor(a) !== actor(b)
         || !a.unifiedTagging?.mainEvent?.eventType
         || a.unifiedTagging.mainEvent.eventType !== b.unifiedTagging?.mainEvent?.eventType
@@ -467,7 +477,8 @@ export function hideDuplicateHomepageEvents(articles) {
       const shared = [...aTokens].filter(token => bTokens.has(token));
       if (!shared.some(token => /\d/.test(token) && /[a-z]/.test(token))
         || shared.length < 4 || shared.length / Math.min(aTokens.size, bTokens.size) < 0.55) continue;
-      const winner = a.sourceCategory === 'official' ? a : b.sourceCategory === 'official' ? b
+      const winner = protectedIds.has(a.id) ? a : protectedIds.has(b.id) ? b
+        : a.sourceCategory === 'official' ? a : b.sourceCategory === 'official' ? b
         : Date.parse(a.publishedAt) <= Date.parse(b.publishedAt) ? a : b;
       const loser = winner === a ? b : a;
       duplicateOf.set(loser.id, winner.sourceUrl);

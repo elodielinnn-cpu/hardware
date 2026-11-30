@@ -249,6 +249,15 @@ const separateProducts = hideDuplicateHomepageEvents([
     unifiedTagging: { mainEvent: { eventType: 'product' } } }
 ]);
 assert.equal(separateProducts.filter(item => item.showByDefault).length, 2);
+const previouslyPublished = delayedMediaCopy.find(item => item.id === 'media');
+const latestOfficial = delayedMediaCopy.find(item => item.id === 'source');
+const priorMedia = {...previouslyPublished,showByDefault:true,v3Audit:{}};
+const afterPublished = hideDuplicateHomepageEvents([latestOfficial,priorMedia],{protectedIds:new Set(['media'])});
+assert.equal(afterPublished[1],priorMedia);
+assert.equal(afterPublished[0].v3Audit.homepageDuplicateOf,priorMedia.sourceUrl);
+assert.deepEqual(hideDuplicateHomepageEvents([latestOfficial,priorMedia],
+  {protectedIds:new Set(['source','media'])}),[latestOfficial,priorMedia]);
+
 
 const oldSnapshot = mergeDeferredQueue({ version: 1, items: [] }, [{
   candidateId: 'cache-example', sourceId: 'example', title: 'Cached article',

@@ -35,4 +35,11 @@ assert.equal(result.articles.find(item => item.id === 'distinct').showByDefault,
 assert.equal(result.articles.find(item => item.id === 'adoption').showByDefault, true);
 assert.equal(hideDuplicateHomepageBodies([official, report], { items: [] }).diagnostics.duplicatesHidden, 0);
 assert.throws(() => hideDuplicateHomepageBodies([official, report], {}), /valid V3 article cache/);
-console.log('Homepage body comparison checks passed');
+const pinned = hideDuplicateHomepageBodies([official,report,laterAdoption],queue,{protectedIds:new Set(['report'])});
+assert.equal(pinned.articles[1],report);
+assert.equal(pinned.articles[0].v3Audit.homepageDuplicateOf,report.sourceUrl);
+assert.equal(pinned.articles[2],laterAdoption);
+const existing = hideDuplicateHomepageBodies([official,report],queue,{protectedIds:new Set(['official','report'])});
+assert.deepEqual(existing.articles,[official,report]);
+assert.equal(existing.diagnostics.pairsCompared,0);
+console.log('Homepage body comparison and published-article protection checks passed');

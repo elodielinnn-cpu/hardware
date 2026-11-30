@@ -92,6 +92,8 @@ export function applyGeminiDecisions(articles, store, now = new Date()) {
       diagnostics.invalid += 1;
       return pending(article);
     }
+    if (article.v3Audit?.retainedReviewedSnapshot && article.showByDefault
+      && review.modelOutput.verdict === 'SHOW') return article;
     if (review.modelOutput.verdict === 'UNCERTAIN') {
       diagnostics.uncertain += 1;
       return pending(article);

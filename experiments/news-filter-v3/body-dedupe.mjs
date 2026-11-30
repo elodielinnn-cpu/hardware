@@ -74,10 +74,10 @@ function preference(left, right) {
 // Compare independent reports after cloud review, before anything reaches the homepage.
 // Two long, highly overlapping body paragraphs plus the same event context are required;
 // a common topic or a single reused quote is insufficient.
-export function hideDuplicateHomepageBodies(articles, queue) {
+export function hideDuplicateHomepageBodies(articles, queue, {protectedIds = new Set()} = {}) {
   if (!Array.isArray(queue?.items)) throw new Error('Body comparison requires a valid V3 article cache');
   const queueByCandidateId = new Map(queue.items.map(item => [item.candidateId, item]));
-  const visible = articles.filter(article => article.showByDefault).sort(preference);
+  const visible = articles.filter(article => article.showByDefault).sort((a,b)=>Number(protectedIds.has(b.id))-Number(protectedIds.has(a.id)) || preference(a,b));
   const bodies = new Map(visible.map(article => [article.id, bodyParagraphs(article, queueByCandidateId)]));
   const duplicateOf = new Map();
   let pairsCompared = 0;
@@ -85,7 +85,7 @@ export function hideDuplicateHomepageBodies(articles, queue) {
     const winner = visible[index];
     if (duplicateOf.has(winner.id) || bodies.get(winner.id).length < 2) continue;
     for (const candidate of visible.slice(index + 1)) {
-      if (duplicateOf.has(candidate.id) || bodies.get(candidate.id).length < 2
+      if (protectedIds.has(candidate.id) || duplicateOf.has(candidate.id) || bodies.get(candidate.id).length < 2
         || !sameEventContext(winner, candidate)) continue;
       pairsCompared += 1;
       if (sharedParagraphs(bodies.get(winner.id), bodies.get(candidate.id)) >= 2) {

@@ -18,6 +18,8 @@ const identities = article => [article.id && 'id:'+article.id,
   sourceIdentity(article.sourceUrl) && 'url:'+sourceIdentity(article.sourceUrl)].filter(Boolean);
 
 export function retainReviewedArticles({ fresh, observed, snapshots, store, profileHash, ruleVersion, now }) {
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',
+    year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const present = new Set([...fresh,...observed].flatMap(identities));
   const latestReview = new Map();
   for (const record of store?.reviews || []) {
@@ -27,9 +29,12 @@ export function retainReviewedArticles({ fresh, observed, snapshots, store, prof
       latestReview.set(record.candidateId,record);
     }
   }
+  const pinnedIdentities = new Set();
   const retained = [];
   const recoveredRecords = [];
-  for (const { snapshot, reviews } of snapshots) {
+  for (const [index, {snapshot, reviews}] of snapshots.entries()) {
+    // First snapshot is the current homepage. Further snapshots are optional recovery inputs.
+    const currentHomepage = index === 0;
     if (snapshot?.metadata?.homepageReviewMode !== 'required' || snapshot.metadata.filterMode !== 'v3'
       || snapshot.metadata.articleCount !== snapshot.articles?.length
       || reviews?.ruleVersion !== GEMINI_REVIEW_RULE_VERSION || !Array.isArray(reviews.reviews)) continue;
@@ -37,18 +42,21 @@ export function retainReviewedArticles({ fresh, observed, snapshots, store, prof
       && r.ruleVersion===GEMINI_REVIEW_RULE_VERSION).map(r=>[r.candidateId+':'+r.contentHash,r]));
     for (const article of snapshot.articles) {
       const keys = identities(article);
+      const displayAge = (Date.parse(today) - Date.parse(article.publishedAt)) / 86400000;
+      if (!Number.isInteger(displayAge) || displayAge < 0 || displayAge >= 30) continue;
       const approval = article.homepageQualityReview;
       const audit = article.v3Audit;
       if (!article.showByDefault || approval?.verdict !== 'SHOW'
         || approval.ruleVersion !== GEMINI_REVIEW_RULE_VERSION || !audit?.candidateId
-        || audit.profileHash !== profileHash || audit.ruleVersion !== ruleVersion
-        || keys.some(key=>present.has(key)) || isConsumerStory(article)) continue;
+        || keys.some(key=>pinnedIdentities.has(key))
+        || (!currentHomepage && (audit.profileHash !== profileHash || audit.ruleVersion !== ruleVersion
+          || keys.some(key=>present.has(key)) || isConsumerStory(article)))) continue;
       const record = records.get(audit.candidateId+':'+approval.contentHash);
       if (!record || record.reviewedAt !== approval.reviewedAt) continue;
       const reviewedAt = Date.parse(record.reviewedAt);
       if (!Number.isFinite(reviewedAt) || reviewedAt > +now || +now-reviewedAt > GEMINI_REVIEW_CACHE_MAX_AGE_MS) continue;
       const newest = latestReview.get(audit.candidateId);
-      if (newest && Date.parse(newest.reviewedAt) >= reviewedAt
+      if (!currentHomepage && newest && Date.parse(newest.reviewedAt) >= reviewedAt
         && (newest.modelOutput?.verdict !== 'SHOW' || newest.contentHash !== record.contentHash)) continue;
 
       // Older published snapshots may have reordered the main event at review time.
@@ -64,10 +72,11 @@ export function retainReviewedArticles({ fresh, observed, snapshots, store, prof
         retained.push(carried);
         if (!newest || newest.contentHash !== record.contentHash
           || Date.parse(newest.reviewedAt) < reviewedAt) recoveredRecords.push(record);
-        keys.forEach(key=>present.add(key));
+        keys.forEach(key=>pinnedIdentities.add(key));
         break;
       }
     }
   }
-  return { articles:[...fresh,...retained], retained, recoveredRecords };
+  const newArticles = fresh.filter(article=>!identities(article).some(key=>pinnedIdentities.has(key)));
+  return { articles:[...newArticles,...retained], retained, recoveredRecords };
 }

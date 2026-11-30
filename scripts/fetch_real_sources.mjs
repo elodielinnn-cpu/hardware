@@ -4601,7 +4601,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
   if (dedupedArticles.length > 0 && articleWarnings.length === dedupedArticles.length) {
     console.warn("V3 classification failed for every article; all retained as needs_review.");
   }
-  const displayArticles = hideDuplicateHomepageEvents(articles);
+  const displayArticles = options.dedupeAfterReview ? articles : hideDuplicateHomepageEvents(articles);
   const displayById = new Map(displayArticles.map(article => [article.id, article]));
   for (const decision of defaultFeedDecisions) {
     const displayArticle = displayById.get(decision.id);
@@ -4785,14 +4785,16 @@ async function main() {
     safetyResult: legacySafetyResult,
     selectionResult: legacySelectionResult
   };
-  const v3Pipeline = v3Enabled ? await classifyWithV3(dedupedArticles, legacyPipeline) : null;
+  const keepReviewed = newsFilterMode === "v3" && process.env.NEWS_KEEP_REVIEWED === "1";
+  const v3Pipeline = v3Enabled ? await classifyWithV3(dedupedArticles, legacyPipeline,
+    { dedupeAfterReview:keepReviewed }) : null;
   if (newsFilterMode === "v3" && v3CollectionFallback) throw new Error(v3CollectionFallback);
   const activePipeline = newsFilterMode === "v3" ? v3Pipeline : legacyPipeline;
   const diagnosticDedupedArticles = dedupedArticles;
   const safetyResult = activePipeline.safetyResult;
   const selectionResult = activePipeline.selectionResult;
   let articles = activePipeline.articles;
-  if (newsFilterMode === "v3" && process.env.NEWS_KEEP_REVIEWED === "1") {
+  if (keepReviewed) {
     const readSnapshot = async file => new vm.Script(await fs.readFile(file,"utf8")
       + "\n({metadata:radarGenerationMetadata,articles:radarGeneratedArticles})").runInNewContext(Object.create(null));
     const storePath = process.env.GEMINI_REVIEW_STORE_PATH || "outputs/gemini-homepage-review/latest.json";

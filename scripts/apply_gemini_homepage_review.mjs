@@ -31,7 +31,10 @@ const applied = applyGeminiDecisions(payload.articles, store);
 if (applied.diagnostics.invalidStore || applied.diagnostics.invalid > 0) {
   throw new Error('Cloud review contains invalid decisions; preserving published homepage');
 }
-const bodyComparison = hideDuplicateHomepageBodies(hideDuplicateHomepageEvents(applied.articles), queue);
+const protectedIds = new Set(applied.articles.filter(article =>
+  article.showByDefault && article.v3Audit?.retainedReviewedSnapshot).map(article=>article.id));
+const bodyComparison = hideDuplicateHomepageBodies(
+  hideDuplicateHomepageEvents(applied.articles, {protectedIds}), queue, {protectedIds});
 const publishedArticles = bodyComparison.articles;
 payload.metadata.homepageReviewMode = 'required';
 payload.metadata.homepageReviewedAt = report.reviewedAt;

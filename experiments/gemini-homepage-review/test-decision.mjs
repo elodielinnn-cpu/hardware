@@ -93,10 +93,19 @@ const retention = {fresh:[],observed:[],snapshots,store:{...store,reviews:[]},no
 const carried = retainReviewedArticles(retention);
 assert.equal(carried.retained[0].v3Audit.programMainEventId,'p1s1');
 assert.equal(applyGeminiDecisions(carried.articles,{...store,reviews:carried.recoveredRecords},now).articles[0].showByDefault,true);
-assert.equal(retainReviewedArticles({...retention,observed:[{...original, id:'different',
-  sourceUrl:original.sourceUrl+'?utm_source=feed',v3Audit:null}]}).retained.length,0);
-assert.equal(retainReviewedArticles({...retention,now:new Date(+now+31*86400000)}).retained.length,0);
-assert.equal(retainReviewedArticles({...retention,profileHash:'changed'}).retained.length,0);
-assert.equal(retainReviewedArticles({...retention,store:{...store,reviews:[{...priorRecord,
+const rediscovered = {...original, id:'different', summary:'A changed excerpt from the source feed.',
+  sourceUrl:original.sourceUrl+'?utm_source=feed',v3Audit:null};
+const updated = retainReviewedArticles({...retention,fresh:[rediscovered],observed:[rediscovered],
+  profileHash:'changed',ruleVersion:'changed'});
+assert.equal(updated.articles.length,1);
+assert.equal(updated.articles[0].summary,published.summary);
+assert.equal(updated.articles[0].sourceUrl,published.sourceUrl);
+assert.deepEqual(updated.articles[0].homepageQualityReview,published.homepageQualityReview);
+assert.equal(applyGeminiDecisions(updated.articles,{...store,reviews:updated.recoveredRecords},now).articles[0],updated.articles[0]);
+assert.equal(retainReviewedArticles({...retention,now:new Date('2026-12-22T00:00:00Z')}).retained.length,0);
+const recovery = {...retention,snapshots:[{snapshot:null},...snapshots]};
+assert.equal(retainReviewedArticles({...recovery,observed:[rediscovered]}).retained.length,0);
+assert.equal(retainReviewedArticles({...recovery,profileHash:'changed'}).retained.length,0);
+assert.equal(retainReviewedArticles({...recovery,store:{...store,reviews:[{...priorRecord,
   modelOutput:{...priorRecord.modelOutput,verdict:'HIDE'}}]}}).retained.length,0);
 console.log('Cloud decision, program-gate and reviewed-article retention checks passed');
