@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-12-01T01:57:39.262Z",
+  "updatedAt": "2026-12-01T02:12:31.942Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -2181,391 +2181,25 @@
       "url": "sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
       "publishedAt": "2026-11-05",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "index_only",
-      "article": {
-        "id": "real_sec_msft_8_k_2026_11_05_0001193125_26_448357",
-        "title": "Microsoft filed 8-K",
-        "signalCategory": "财报",
-        "industry": "数据中心硬件",
-        "topic": "8-K",
-        "companies": [
-          "Microsoft"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
-        "publishedAt": "2026-11-05",
-        "summary": "Microsoft 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Microsoft filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "Microsoft"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_358341bdd38ed32f95f7",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_4422e6385cdc151b4327": {
       "url": "sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
       "publishedAt": "2026-11-05",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "index_only",
-      "article": {
-        "id": "real_sec_mu_8_k_2026_11_05_0001104659_26_123389",
-        "title": "Micron filed 8-K",
-        "signalCategory": "财报",
-        "industry": "核心零部件",
-        "topic": "8-K",
-        "companies": [
-          "Micron"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
-        "publishedAt": "2026-11-05",
-        "summary": "Micron 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Micron filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "Micron"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_4422e6385cdc151b4327",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_7a42846bacea9a177123": {
       "url": "sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm",
       "publishedAt": "2026-11-03",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "index_only",
-      "article": {
-        "id": "real_sec_smci_8_k_2026_11_03_0001375365_26_000026",
-        "title": "Supermicro filed 8-K",
-        "signalCategory": "财报",
-        "industry": "数据中心硬件",
-        "topic": "8-K",
-        "companies": [
-          "Supermicro"
-        ],
-        "importance": "未知",
-        "sourceId": "sec_edgar",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm",
-        "publishedAt": "2026-11-03",
-        "summary": "Supermicro 8-K filing is kept as a regulatory alert only; no concrete business disclosure was extracted from the source.",
-        "whyItMatters": "8-K 只有在涉及客户、产能、融资、并购或重大合作时才值得升权；否则只作为背景信息保留。",
-        "tags": [],
-        "dataSourceType": "真实采集",
-        "evidenceAvailability": "summary_only",
-        "originalLanguage": "en",
-        "sourceWeight": 5,
-        "sourceCategory": "regulatory",
-        "briefingValue": [],
-        "relevance": "未知",
-        "impactScore": 0,
-        "titleZh": "",
-        "titleEn": "Supermicro filed 8-K",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "relevance/Priority 不符合默认准入",
-          "showByDefault": false
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "Filings",
-          "Supermicro"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_7a42846bacea9a177123",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
-          "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
-          ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "",
-          "candidateDecisions": [
-            {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
-              "reasons": [
-                "summary_does_not_resolve_candidate_event"
-              ]
-            }
-          ]
-        }
-      }
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
     },
     "v3_74d2e31f1c4995ff9773": {
       "state": "archive",
@@ -5009,7 +4643,7 @@
       "publishedAt": "2026-11-04",
       "firstSeen": "2026-11-24T06:44:42.578Z",
       "state": "needs_evidence",
-      "reason": "object_business_unmapped",
+      "reason": "missing_bound_action",
       "inputKind": "body",
       "article": {
         "id": "real_vertiv_news_2026_11_04_vertiv_and_infineon_deepen_strategic_partnership_for_critical_power_",
@@ -5235,7 +4869,7 @@
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
       "state": "needs_evidence",
-      "reason": "no_supported_fact",
+      "reason": "observation_conditions_not_met",
       "inputKind": "body",
       "article": {
         "id": "real_semiconductor_engineering_2026_11_30_balancing_customization_and_standardization_in_risc_v_",
@@ -5382,8 +5016,9 @@
       "url": "lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "budget",
-      "reason": "run_budget",
+      "state": "needs_evidence",
+      "reason": "missing_bound_action",
+      "inputKind": "body",
       "article": {
         "id": "real_light_reading_2026_11_30_rakuten_mobile_to_lean_on_samsung_in_next_5g_splurge",
         "title": "Rakuten Mobile to lean on Samsung in next 5G splurge",
@@ -5519,8 +5154,8 @@
       "url": "semiengineering.com/strategic-challenges-and-options-for-nvidia",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "budget",
-      "reason": "run_budget",
+      "state": "retry",
+      "reason": "MAX_TOKENS",
       "article": {
         "id": "real_semiconductor_engineering_2026_11_30_strategic_challenges_and_options_for_nvidia",
         "title": "Strategic Challenges And Options For Nvidia",
@@ -9694,23 +9329,26 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/ai-data-centers-force-network-operators-to-wait-up-to-18-months-for-equipment/",
         "publishedAt": "2026-11-30",
-        "summary": "Surging optical demand drives 50 percent surge in prices, Retn report warns",
+        "summary": "Surging optical demand drives 50 percent surge in prices, Retn report warns Network operators are facing lead times as long as 18 months for equipment as AI data centers snap up supplies. Memory-induced supply shortages have already driven equipment prices up, with prior reports suggesting that original equipment manufacturers have raised prices by as much as 45 percent months after contracts have been signed. RETN’s report suggests optical network equipment prices have jumped by around 50 percent in 2026 alone owing to unprecedented demand for dense wavelength-division multiplexing (DWDM) equipment, with the shadow of COVID-era lead times looming ever larger. Cadence chiplets solutions: Helping you realize your chiplet ambitions 10 Nov 2026 AMD looks to tighten grip on CPU crown with Venice customer-centric core power 25 Aug 2026 Could a tiny ‘rainbow’ chip be the key to faster 6G communications?",
         "whyItMatters": "对立讯的意义在于高速互连从服务器内部延伸到光链路，需观察光器件产能、客户认证和连接方案是否改变。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "经营变化"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [
           "Demand signal",
           "Cost signal"
         ],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "AI data centers force network operators to wait up to 18 months for equipment",
@@ -9746,70 +9384,120 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "mainEvent": {
+            "id": "p10s2",
+            "actor": "未明确",
+            "object": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+            "action": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+            "eventType": "operations",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+            "paragraphId": 10,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 0,
+            "sourceStatus": "attributed",
+            "role": "related_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p10s2",
+              "actor": "未明确",
+              "object": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+              "action": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+              "paragraphId": 10,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "经营变化"
+          ],
+          "unclassifiedReason": "",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
           "eventType": "",
-          "eventStage": "unknown",
+          "eventStage": "occurred",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_1c8d7b50c0c5f5d137a7",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
           ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
+          "mainObject": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+          "mainObjectLevel": "business",
+          "mainEvidence": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
           "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/ai-data-centers-force-network-operators-to-wait-up-to-18-months-for-equipment/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p10s2",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
+              "id": "p10s2",
+              "eventType": "operations",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Longer-term headaches could include copper , with future demand from global electrification forecast for the late 2030s.",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -10118,22 +9806,22 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/eia-opens-consultation-on-mandatory-data-center-energy-reporting-in-us-market/",
         "publishedAt": "2026-11-30",
-        "summary": "Would apply to data centers with a capacity of 1MW or more",
+        "summary": "Would apply to data centers with a capacity of 1MW or more The US Energy Information Administration (EIA) has commenced a public consultation on the adoption of mandatory annual energy reporting for data centers with a capacity of 1MW or above. As part of the survey, companies would be tasked with identifying the data centers they operate and subsequently submitting information for each facility that meets the 1MW capacity threshold. Under the rules, multi-building data center campuses are likely to be considered a single facility, where they share power and cooling infrastructure. Most recently, projections from BloombergNEF show US data center capacity increasing to 118GW by 2030, up 52 percent from earlier estimates.",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [
           "Supply signal"
         ],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "EIA opens consultation on mandatory data center energy reporting in US market",
@@ -10176,32 +9864,37 @@
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_2e171ef0da6ae797be31",
-          "relevanceStatus": "provisional",
+          "relevanceStatus": "final",
           "eventStage": "unknown",
           "eventStagesDetected": [
             "unknown"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "event_extraction",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
           ],
           "mainObject": "",
           "mainObjectLevel": "unknown",
@@ -10210,10 +9903,10 @@
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/eia-opens-consultation-on-mandatory-data-center-energy-reporting-in-us-market/",
+          "detailError": "",
           "programMainEventId": "",
           "candidateDecisions": [
             {
@@ -10226,11 +9919,13 @@
               "domains": [],
               "evidence": "",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "event_extraction",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -10252,22 +9947,25 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "中",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/opinions/from-servers-to-racks-how-agentic-ai-is-reshaping-data-centers/",
         "publishedAt": "2026-11-30",
-        "summary": "Infrastructure investments must translate into reliable AI performance",
+        "summary": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase. This shift reduces deployment risks and ensures infrastructure investments translate into reliable AI performance. What rack power density will your AI environment require in 24 months, not today? Many AI initiatives start as contained pilots before rapidly expanding, placing new demands on power delivery, cooling capacity, rack footprint, and floor load capacity.",
         "whyItMatters": "这类信息关系到 AI 服务器从单卡采购转向整机柜交付，立讯应关注电源、散热、线束、连接器和组装复杂度变化。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "新技术"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [
           "Luxshare business fit"
         ],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "From servers to racks: how agentic AI is reshaping data centers",
@@ -10303,78 +10001,217 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "mainEvent": {
+            "id": "p1s1",
+            "actor": "未明确",
+            "object": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and red",
+            "action": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+            "eventType": "technology",
+            "stage": "unknown",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+            "paragraphId": 1,
+            "objectLevel": "unknown",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 0,
+            "sourceStatus": "attributed",
+            "role": "related_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p1s1",
+              "actor": "未明确",
+              "object": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and red",
+              "action": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+              "paragraphId": 1,
+              "objectLevel": "unknown",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            },
+            {
+              "id": "p8s2",
+              "actor": "High bandwidth",
+              "object": "needed to keep accelerators supplied with data as it moves between compute and storage, while low, predictable latency is critical for retrieval, inter-agent communication, and syn",
+              "action": "High bandwidth is needed to keep accelerators supplied with data as it moves between compute and storage, while low, predictable latency is critical for retrieval, inter-agent communication, and synchronisation.",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "High bandwidth is needed to keep accelerators supplied with data as it moves between compute and storage, while low, predictable latency is critical for retrieval, inter-agent communication, and synchronisation.",
+              "paragraphId": 8,
+              "objectLevel": "component",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 1,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "新技术"
+          ],
+          "unclassifiedReason": "",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; specific_quantified_engineering_impact; technical_analysis_without_event_claim; title_and_summary_or_body_available; low_relevance",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_relevance"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_2eec423d272888b716fe",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "not_applicable",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "specific_quantified_engineering_impact",
+            "technical_analysis_without_event_claim",
+            "title_and_summary_or_body_available",
+            "low_relevance"
           ],
-          "mainObject": "",
+          "mainObject": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and red",
           "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [
-            {
-              "productId": "ai_rack_scale_integration",
-              "relationshipLevel": "direct",
-              "productRole": "article_subject",
-              "evidenceStatus": "partially_verified",
-              "impactSupported": false
-            }
-          ],
+          "mainEvidence": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+          "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/opinions/from-servers-to-racks-how-agentic-ai-is-reshaping-data-centers/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p1s1",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
+              "id": "p8s2",
+              "eventType": "technology",
               "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
+              "actor": "High bandwidth",
+              "object": "needed to keep accelerators supplied with data as it moves between compute and storage, while low, predictable latency is critical for retrieval, inter-agent communication, and syn",
+              "objectLevel": "component",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "High bandwidth is needed to keep accelerators supplied with data as it moves between compute and storage, while low, predictable latency is critical for retrieval, inter-agent communication, and synchronisation.",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p16s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "Deciding where to run agentic AI workloads",
+              "object": "direct implications for whether an investment delivers its intended outcomes.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Deciding where to run agentic AI workloads has direct implications for whether an investment delivers its intended outcomes.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p18s2",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "The question is no longer how many accelerators an organization can acquire but whether the surrounding environment can sustain them at scale.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The question is no longer how many accelerators an organization can acquire but whether the surrounding environment can sustain them at scale.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p1s1",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "未明确",
+              "object": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and red",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "By validating compute, storage, networking, power, and cooling together against defined use cases, they give teams a repeatable blueprint for deployment, simplify planning, and reduce the risk of discovering integration or performance gaps after purchase.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance"
+              ]
+            },
+            {
+              "id": "p1s4",
+              "eventType": "product",
+              "stage": "unknown",
+              "actor": "未明确",
+              "object": "Many AI initiatives start as contained pilots before rapidly expanding, placing new demands on power delivery, cooling capacity, rack footprint, and floor load capacity.",
+              "objectLevel": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Many AI initiatives start as contained pilots before rapidly expanding, placing new demands on power delivery, cooling capacity, rack footprint, and floor load capacity.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance"
               ]
             }
           ]
@@ -11692,20 +11529,23 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/orange-suffers-data-center-fire-in-france-no-reported-impact-to-operations/",
         "publishedAt": "2026-11-30",
-        "summary": "Telco sees 100+ staff temporarily evacuated at Val-de-Reuil campus",
+        "summary": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "投资与产能"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "Orange suffers data center fire in France - no reported impact to operations",
@@ -11739,70 +11579,160 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "mainEvent": {
+            "id": "p1s1",
+            "actor": "未明确",
+            "object": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+            "action": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+            "eventType": "investment",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+            "paragraphId": 1,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 3,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p1s1",
+              "actor": "未明确",
+              "object": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+              "action": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+              "paragraphId": 1,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 3,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p11s1",
+              "actor": "未明确",
+              "object": "06 Oct 2026 Investment firm Forum Markets partners with Edge Node for US compute roll-out",
+              "action": "06 Oct 2026 Investment firm Forum Markets partners with Edge Node for US compute roll-out",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "06 Oct 2026 Investment firm Forum Markets partners with Edge Node for US compute roll-out",
+              "paragraphId": 11,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "投资与产能"
+          ],
+          "unclassifiedReason": "",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
           "eventType": "",
-          "eventStage": "unknown",
+          "eventStage": "occurred",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_76aeb2e2cbeb3dec15d3",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
           ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
+          "mainObject": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+          "mainObjectLevel": "business",
+          "mainEvidence": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
           "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/orange-suffers-data-center-fire-in-france-no-reported-impact-to-operations/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p1s1",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
+              "id": "p1s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The company recently sold a stake in its local data centers to investment firm Morrison to form a new jointly controlled data center company in France.",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p11s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "06 Oct 2026 Investment firm Forum Markets partners with Edge Node for US compute roll-out",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "06 Oct 2026 Investment firm Forum Markets partners with Edge Node for US compute roll-out",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -12960,7 +12890,7 @@
         "companies": [
           "IT之家"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "ithome",
         "sourceUrl": "https://www.ithome.com/1/034/752.htm",
         "publishedAt": "2026-11-30",
@@ -12969,11 +12899,11 @@
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "zh",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 3,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 0,
         "titleZh": "6899 元起，华为擎云 HM650/g 商用办公鸿蒙台式电脑正式开售",
         "titleEn": "6899 元起，华为擎云 HM650/g 商用办公鸿蒙台式电脑正式开售",
@@ -13011,38 +12941,44 @@
           "mainEvent": null,
           "displayEvents": [],
           "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "unclassifiedReason": "no_in_scope_event",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_8cf3f1e55ab0a330c742",
-          "relevanceStatus": "provisional",
+          "relevanceStatus": "final",
           "eventStage": "unknown",
           "eventStagesDetected": [
             "unknown"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
           ],
           "mainObject": "",
           "mainObjectLevel": "unknown",
@@ -13050,9 +12986,9 @@
           "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
-          "detailDeferred": true,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
           "detailError": "",
           "programMainEventId": "",
@@ -13067,11 +13003,14 @@
               "domains": [],
               "evidence": "",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "industry",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -14931,20 +14870,23 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/latos-proposes-120m-ai-data-center-in-cumbria-uk/",
         "publishedAt": "2026-11-30",
-        "summary": "Part of plan for network of 40 data centers in Britain",
+        "summary": "The UK operator and developer is set to spend an initial £120 million ($156 million) on the site at Kingmoor Park, which is part of the Kingmoor Park Enterprise Zone near the town of Carlisle. Outline planning for a data center of up to 1.1 million sq ft (102,195 sqm) was granted at the time the park was set up in 2022, and now Latos is set to build one of its Neura Edge facilities, designed to host AI workloads, at the site. Planned IT capacity, or how the facility will be powered, has not been disclosed. Last year it was granted planning permission to build a £100 million ($136m) data center near Middlesbrough, and is also planning a campus in Manchester .",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "商业合作"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "Latos proposes £120m AI data center in Cumbria, UK",
@@ -14980,70 +14922,120 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "mainEvent": {
+            "id": "p6s2",
+            "actor": "Our partnership with Kingmoor Park",
+            "object": "give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and rema",
+            "action": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
+            "eventType": "partnership",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
+            "paragraphId": 6,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 0,
+            "sourceStatus": "attributed",
+            "role": "related_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p6s2",
+              "actor": "Our partnership with Kingmoor Park",
+              "object": "give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and rema",
+              "action": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
+              "paragraphId": 6,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 0,
+              "sourceStatus": "attributed",
+              "role": "related_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "商业合作"
+          ],
+          "unclassifiedReason": "",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
           "eventType": "",
-          "eventStage": "unknown",
+          "eventStage": "occurred",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_f2fe08283c1a063e715b",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
           ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
+          "mainObject": "give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and rema",
+          "mainObjectLevel": "business",
+          "mainEvidence": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
           "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/latos-proposes-120m-ai-data-center-in-cumbria-uk/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p6s2",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
+              "id": "p6s2",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "actor": "Our partnership with Kingmoor Park",
+              "object": "give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and rema",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Our partnership with Kingmoor Park will give British businesses greater choice, reduce reliance on global hyperscalers and support UK AI start-ups and scale-ups with the compute capacity they need to grow, scale and remain in the UK.",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -15864,6 +15856,170 @@
               "reasons": [
                 "low_relevance",
                 "low_priority"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "v3_9954acd22704f1e81a3b": {
+      "url": "techpowerup.com/355189/samsung-doubles-down-on-v9-nand-in-china",
+      "publishedAt": "2026-11-25",
+      "firstSeen": "2026-12-01T02:12:27.860Z",
+      "state": "needs_evidence",
+      "reason": "evidence_insufficient",
+      "article": {
+        "id": "real_techpowerup_2026_11_25_samsung_doubles_down_on_v9_nand_in_china",
+        "title": "Samsung Doubles Down on V9 NAND in China",
+        "signalCategory": "供应链",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Samsung"
+        ],
+        "importance": "中",
+        "sourceId": "techpowerup",
+        "sourceUrl": "https://www.techpowerup.com/355189/samsung-doubles-down-on-v9-nand-in-china",
+        "publishedAt": "2026-11-25",
+        "summary": "Samsung is reportedly planning to increase its NAND production capacity in China, but it's unfortunately not the kind of NAND flash that will benefit regular consumers directly. Overall, this looks like a plan to mostly shift to denser NAND inside an existing fab, rather than a brand-new factory expansion. Samsung has previously denied claims of expanding production capacity, so this might be more of a reshuffle. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
+        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "tags": [],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "discovery",
+        "briefingValue": [
+          "Supply signal",
+          "Cost signal"
+        ],
+        "relevance": "低",
+        "impactScore": 10,
+        "titleZh": "",
+        "titleEn": "Samsung Doubles Down on V9 NAND in China",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "产能扩张",
+          "detectedIncrementEvidence": "factory expansion",
+          "eventType": "capacity_expansion",
+          "eventStage": "confirmed_future",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "0% to 30% of the fab's existing V6 line will also be switched to V9. Overall, this looks like a plan to mostly shift to denser NAND inside an existing fab, rather than a brand-new factory expansion. Samsung has previously denied claims of expanding production capacity, so this might be more of a reshuffle. Still, the numbers suggest that a lot more NAND flash will indeed be produced according to the new plans. It looks like Samsung is doubling down on denser NAND, while TrendForce expects NAND contract prices to",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "未来计划缺少明确范围、时间表或正式承诺",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Data Center",
+          "Storage",
+          "Samsung"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [],
+          "mainEvent": null,
+          "displayEvents": [],
+          "displayTags": [],
+          "unclassifiedReason": "no_in_scope_event",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "upstream_without_specific_downstream_impact; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_relevance"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_9954acd22704f1e81a3b",
+          "relevanceStatus": "final",
+          "eventStage": "unknown",
+          "eventStagesDetected": [
+            "unknown"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
+          "reasonCodes": [
+            "upstream_without_specific_downstream_impact",
+            "substantive_industry_event",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance"
+          ],
+          "mainObject": "",
+          "mainObjectLevel": "unknown",
+          "mainEvidence": "",
+          "articleSubjects": [
+            {
+              "productId": "cpu_chip",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            },
+            {
+              "productId": "nand_flash",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            },
+            {
+              "productId": "complete_ssd_device",
+              "relationshipLevel": "adjacent",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "",
+          "candidateDecisions": [
+            {
+              "id": null,
+              "eventType": null,
+              "stage": "unknown",
+              "actor": "",
+              "object": "",
+              "objectLevel": "unknown",
+              "domains": [],
+              "evidence": "",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "industry",
+              "reasons": [
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance"
               ]
             }
           ]
