@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "ruleVersion": "gemini-homepage-decision-v2",
   "mode": "active",
-  "updatedAt": "2026-12-01T02:12:31.942Z",
+  "updatedAt": "2026-12-01T02:49:52.538Z",
   "reviews": [
     {
       "candidateId": "v3_01a6b3ccf4efc5689062",
@@ -1960,7 +1960,7 @@
       "mainEventId": "none"
     }
   ],
-  "fullReviewVersion": "full-article-review-v2",
+  "fullReviewVersion": "full-article-review-v3",
   "fullIntake": {
     "v3_5b2e1071f9270731810d": {
       "state": "archive",
@@ -2010,9 +2010,10 @@
       "url": "sec.gov/Archives/edgar/data/1571996/000157199626000050/dell-20261124.htm",
       "publishedAt": "2026-11-24",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "missing_bound_action",
-      "inputKind": "filing",
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "retry",
+      "reason": "http",
       "article": {
         "id": "real_sec_dell_8_k_2026_11_24_0001571996_26_000050",
         "title": "Dell filed 8-K",
@@ -2721,6 +2722,8 @@
       "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon",
       "publishedAt": "2026-11-16",
       "firstSeen": "2026-11-30T06:17:20.152Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "request_failed",
       "nextAttemptAt": "2026-12-01T11:40:20.293Z",
@@ -2856,281 +2859,11 @@
       "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-high-density-remote-power-panel-for-next-generation-ai-data-centers",
       "publishedAt": "2026-11-13",
       "firstSeen": "2026-11-30T06:17:20.152Z",
-      "state": "needs_evidence",
-      "reason": "missing_bound_action",
-      "inputKind": "body",
-      "article": {
-        "id": "real_vertiv_news_2026_11_13_vertiv_introduces_high_density_remote_power_panel_for_next_generatio",
-        "title": "Vertiv introduces high-density remote power panel for next-generation AI data centers",
-        "signalCategory": "供应链",
-        "industry": "数据中心硬件",
-        "topic": "",
-        "companies": [
-          "Vertiv"
-        ],
-        "importance": "中",
-        "sourceId": "vertiv_news",
-        "sourceUrl": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-high-density-remote-power-panel-for-next-generation-ai-data-centers/",
-        "publishedAt": "2026-11-13",
-        "summary": "13, 2026) — Vertiv Holdings Co. (NYSE: VRT), a global leader in critical digital infrastructure, today introduced the Vertiv™ PowerStation 3100 RPP , a high-density remote power panel designed to help data center operators streamline power distribution for AI and high-performance computing (HPC) racks with power densities exceeding 100 kW. These architectures introduce new protection and power-isolation requirements. Delivered as a complete, UL-891 listed assembly, the solution is designed to support both fully AC power distribution and DC power rack architectures, enabling operators to standardize on a single platform across deployment types. The solution can be deployed as a standalone system or integrated with Vertiv™ SmartRun, Vertiv's integrated infrastructure solution that combines power and thermal management into a pre-configured system, or with Vertiv™ OneCore, a scalable, factory-built data center solution that brings together Vertiv power, thermal, and IT infrastructure.",
-        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [
-          "通信与数据中心",
-          "新产品"
-        ],
-        "dataSourceType": "真实采集",
-        "originalLanguage": "en",
-        "evidenceAvailability": "full_text",
-        "sourceWeight": 2,
-        "sourceCategory": "official",
-        "briefingValue": [],
-        "relevance": "高",
-        "impactScore": 10,
-        "titleZh": "",
-        "titleEn": "Vertiv introduces high-density remote power panel for next-generation AI data centers",
-        "summaryZh": "",
-        "summaryEn": "",
-        "whyZh": "",
-        "whyEn": "",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "无实质增量",
-          "showByDefault": false
-        },
-        "showByDefault": true,
-        "searchTags": [
-          "AI",
-          "Data Center",
-          "Power",
-          "Vertiv"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [
-            "datacom"
-          ],
-          "mainEvent": {
-            "id": "p5s1",
-            "actor": "Vertiv",
-            "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
-            "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-            "eventType": "product",
-            "stage": "unknown",
-            "availability": "unknown",
-            "domains": [
-              "datacom"
-            ],
-            "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-            "paragraphId": 5,
-            "objectLevel": "unknown",
-            "eventTime": null,
-            "publishedAt": "2026-11-13",
-            "titleFit": 4,
-            "sourceStatus": "attributed",
-            "role": "primary_candidate"
-          },
-          "displayEvents": [
-            {
-              "id": "p5s1",
-              "actor": "Vertiv",
-              "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
-              "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-              "eventType": "product",
-              "stage": "unknown",
-              "availability": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-              "paragraphId": 5,
-              "objectLevel": "unknown",
-              "eventTime": null,
-              "publishedAt": "2026-11-13",
-              "titleFit": 4,
-              "sourceStatus": "attributed",
-              "role": "primary_candidate"
-            },
-            {
-              "id": "p8s1",
-              "actor": "Vertiv PowerStation",
-              "object": "The 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
-              "action": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
-              "eventType": "technology",
-              "stage": "unknown",
-              "availability": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
-              "paragraphId": 8,
-              "objectLevel": "unknown",
-              "eventTime": null,
-              "publishedAt": "2026-11-13",
-              "titleFit": 2,
-              "sourceStatus": "attributed",
-              "role": "primary_candidate"
-            }
-          ],
-          "displayTags": [
-            "通信与数据中心",
-            "新产品"
-          ],
-          "unclassifiedReason": "",
-          "homepageEvent": {
-            "id": "p5s1",
-            "actor": "Vertiv",
-            "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
-            "action": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-            "eventType": "product",
-            "stage": "unknown",
-            "availability": "unknown",
-            "domains": [
-              "datacom"
-            ],
-            "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-            "paragraphId": 5,
-            "objectLevel": "unknown",
-            "eventTime": null,
-            "publishedAt": "2026-11-13",
-            "titleFit": 4,
-            "sourceStatus": "attributed",
-            "role": "primary_candidate"
-          },
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "product_technology_change",
-          "detectedIncrementEvidence": "confirmed_direct_business_subject; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; specific_relevant_change",
-          "eventType": "product",
-          "eventStage": "unknown",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": ""
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_eb0b3ba9e451996ea39d",
-          "relevanceStatus": "final",
-          "eventStage": "unknown",
-          "eventStagesDetected": [
-            "unknown"
-          ],
-          "evidenceSufficiency": "sufficient",
-          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
-          "admissionPath": "product_technology_change",
-          "decisionStatus": "accepted",
-          "decisionGate": "accepted",
-          "reasonCodes": [
-            "confirmed_direct_business_subject",
-            "substantive_industry_event",
-            "event_bound_stage_unknown",
-            "title_and_summary_or_body_available",
-            "specific_relevant_change"
-          ],
-          "mainObject": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-          "articleSubjects": [
-            {
-              "productId": "gpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "ai_rack_scale_integration",
-              "relationshipLevel": "direct",
-              "productRole": "article_subject",
-              "evidenceStatus": "partially_verified",
-              "impactSupported": false
-            }
-          ],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "full_text",
-          "sourceBodyStatus": "article_body",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "p5s1",
-          "candidateDecisions": [
-            {
-              "id": "p5s1",
-              "eventType": "product",
-              "stage": "unknown",
-              "actor": "Vertiv",
-              "object": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said K",
-              "objectLevel": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "\"As new GPU generations drive higher rack power demands, customers need distribution infrastructure that supports both current deployments and evolving architectures,&rdquo; said Kyle Keeper, Senior Vice President of Vertiv&rsquo;s Power Business Unit. &ldquo;We work with customers to select the right power distribution strategy for their application, whether remote power panel or busway-based",
-              "homepage": true,
-              "relevance": "high",
-              "importance": "medium",
-              "decisionGate": "accepted",
-              "reasons": [
-                "specific_relevant_change"
-              ]
-            },
-            {
-              "id": "p8s1",
-              "eventType": "technology",
-              "stage": "unknown",
-              "actor": "Vertiv PowerStation",
-              "object": "The 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
-              "objectLevel": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "The Vertiv PowerStation 3100 RPP is designed to address critical challenges that emerge as rack densities increase and power architectures evolve:",
-              "homepage": false,
-              "relevance": "low",
-              "importance": "low",
-              "decisionGate": "business_relevance",
-              "reasons": [
-                "low_relevance",
-                "low_priority"
-              ]
-            },
-            {
-              "id": "p4s2",
-              "eventType": "technology",
-              "stage": "unknown",
-              "actor": "未明确",
-              "object": "Delivering 415 V or 480 V power to the rack through four-wire designs can increase available fault current, raising short circuit withstand requirements at the rack level.",
-              "objectLevel": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "Delivering 415 V or 480 V power to the rack through four-wire designs can increase available fault current, raising short circuit withstand requirements at the rack level.",
-              "homepage": false,
-              "relevance": "low",
-              "importance": "low",
-              "decisionGate": "business_relevance",
-              "reasons": [
-                "low_relevance",
-                "low_priority"
-              ]
-            }
-          ]
-        }
-      }
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "approved",
+      "reason": "focus",
+      "eventKey": "vertiv holdings co.|vertivtm powerstation 3100 rpp|product change|announced|"
     },
     "v3_473fd9924538dd2a1fdc": {
       "state": "archive",
@@ -3685,6 +3418,8 @@
       "url": "auto.gasgoo.com/news/202611/30I70479327C1207.shtml",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T06:17:20.152Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "extraction_failed",
       "lastError": "",
@@ -3851,6 +3586,8 @@
       "url": "datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india",
       "publishedAt": "2026-11-29",
       "firstSeen": "2026-11-30T06:17:20.152Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "object_business_unmapped",
       "inputKind": "body",
@@ -4189,6 +3926,8 @@
       "url": "ithome.com/1/034/421.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "object_business_unmapped",
       "inputKind": "body",
@@ -4347,233 +4086,11 @@
       "url": "ithome.com/1/034/406.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T08:27:47.429Z",
-      "state": "needs_evidence",
-      "reason": "object_business_unmapped",
-      "inputKind": "body",
-      "article": {
-        "id": "real_ithome_2026_11_30_ai",
-        "title": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
-        "signalCategory": "供应链",
-        "industry": "数据中心硬件",
-        "topic": "",
-        "companies": [
-          "IT之家"
-        ],
-        "importance": "低",
-        "sourceId": "ithome",
-        "sourceUrl": "https://www.ithome.com/1/034/406.htm",
-        "publishedAt": "2026-11-30",
-        "summary": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
-        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [
-          "通信与数据中心",
-          "经营变化"
-        ],
-        "dataSourceType": "真实采集",
-        "originalLanguage": "zh",
-        "evidenceAvailability": "full_text",
-        "sourceWeight": 3,
-        "sourceCategory": "discovery",
-        "briefingValue": [
-          "Demand signal",
-          "Supply signal",
-          "Technology shift",
-          "Luxshare business fit"
-        ],
-        "relevance": "低",
-        "impactScore": 20,
-        "titleZh": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
-        "titleEn": "安森美携手长城电源，共同开发面向下一代 AI 数据中心的先进电源解决方案",
-        "summaryZh": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
-        "summaryEn": "IT之家 11 月 30 日消息，半导体企业 onsemi（安森美）今日宣布与长城电源 (Great Wall Power) 开展技术合作，两家企业将共同开发面向下一代 AI 数据中心的先进电源解决方案。 这份合作关系将 聚焦 AI 服务器电源 、 800V HVDC（高压直流）系统的开发 。 双方还将签署战略合作供应协议。",
-        "whyZh": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "whyEn": "For Luxshare, the focus should be rack integration, power, thermal, high-speed cable, and connector demand rather than only server brands.",
-        "_hasSubstantiveSupplyChainEvidence": false,
-        "_defaultFeedDecision": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "",
-          "eventType": "",
-          "eventStage": "unknown",
-          "evidenceConfidence": "unknown",
-          "eventEvidenceText": "",
-          "qualifiesDefaultFeedIncrement": false,
-          "defaultHideReason": "",
-          "showByDefault": true
-        },
-        "showByDefault": false,
-        "searchTags": [
-          "AI",
-          "Power",
-          "IT之家"
-        ],
-        "unifiedTagging": {
-          "version": "unified-v1",
-          "scope": [
-            "datacom",
-            "automotive"
-          ],
-          "articleDomains": [
-            "datacom"
-          ],
-          "mainEvent": {
-            "id": "p4s1",
-            "actor": "未明确",
-            "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-            "action": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-            "eventType": "operations",
-            "stage": "not_applicable",
-            "availability": "unknown",
-            "domains": [
-              "datacom"
-            ],
-            "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-            "paragraphId": 4,
-            "objectLevel": "business",
-            "eventTime": null,
-            "publishedAt": "2026-11-30",
-            "titleFit": 0,
-            "sourceStatus": "attributed",
-            "role": "related_candidate"
-          },
-          "displayEvents": [
-            {
-              "id": "p4s1",
-              "actor": "未明确",
-              "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-              "action": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-              "eventType": "operations",
-              "stage": "not_applicable",
-              "availability": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-              "paragraphId": 4,
-              "objectLevel": "business",
-              "eventTime": null,
-              "publishedAt": "2026-11-30",
-              "titleFit": 0,
-              "sourceStatus": "attributed",
-              "role": "related_candidate"
-            },
-            {
-              "id": "p5s2",
-              "actor": "未明确",
-              "object": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
-              "action": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
-              "eventType": "operations",
-              "stage": "not_applicable",
-              "availability": "unknown",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
-              "paragraphId": 5,
-              "objectLevel": "business",
-              "eventTime": null,
-              "publishedAt": "2026-11-30",
-              "titleFit": 0,
-              "sourceStatus": "attributed",
-              "role": "related_candidate"
-            }
-          ],
-          "displayTags": [
-            "通信与数据中心",
-            "经营变化"
-          ],
-          "unclassifiedReason": "",
-          "homepageEvent": null,
-          "engineeringConclusion": ""
-        },
-        "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
-          "eventType": "",
-          "eventStage": "occurred",
-          "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
-          "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "low_priority"
-        },
-        "v3Audit": {
-          "ruleVersion": "2.0.0",
-          "profileVersion": "1.0.0",
-          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
-          "candidateId": "v3_a4e95468533ba1247656",
-          "relevanceStatus": "final",
-          "eventStage": "occurred",
-          "eventStagesDetected": [
-            "not_applicable"
-          ],
-          "evidenceSufficiency": "sufficient",
-          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
-          "admissionPath": "none",
-          "decisionStatus": "rejected",
-          "decisionGate": "business_relevance",
-          "reasonCodes": [
-            "normal_technology_or_industry_news",
-            "no_management_priority_signal",
-            "event_bound_stage_not_applicable",
-            "title_and_summary_or_body_available",
-            "low_relevance",
-            "low_priority"
-          ],
-          "mainObject": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-          "mainObjectLevel": "business",
-          "mainEvidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [],
-          "detailDeferred": false,
-          "inputStatus": "full_text",
-          "sourceBodyStatus": "article_body",
-          "bodyExtractionWarning": null,
-          "detailError": "",
-          "programMainEventId": "p4s1",
-          "candidateDecisions": [
-            {
-              "id": "p4s1",
-              "eventType": "operations",
-              "stage": "not_applicable",
-              "actor": "未明确",
-              "object": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-              "objectLevel": "business",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "双方将重点提升电源效率和可靠性，缩小系统尺寸，并应对高密度计算基础设施日益增长的散热需求。",
-              "homepage": false,
-              "relevance": "low",
-              "importance": "low",
-              "decisionGate": "business_relevance",
-              "reasons": [
-                "low_relevance",
-                "low_priority"
-              ]
-            },
-            {
-              "id": "p5s2",
-              "eventType": "operations",
-              "stage": "not_applicable",
-              "actor": "未明确",
-              "object": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
-              "objectLevel": "business",
-              "domains": [
-                "datacom"
-              ],
-              "evidence": "双方的合作将重点优化关键配电路径中的大电流开关性能、降低导通损耗，并采用先进封装技术，以满足液冷系统的应用需求。",
-              "homepage": false,
-              "relevance": "low",
-              "importance": "low",
-              "decisionGate": "business_relevance",
-              "reasons": [
-                "low_relevance",
-                "low_priority"
-              ]
-            }
-          ]
-        }
-      }
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "approved",
+      "reason": "focus",
+      "eventKey": "安森美|长城电源|collaboration|announced|"
     },
     "v3_6ee7bc5da2dddb2451ce": {
       "url": "eetimes.com/lorawan-reaches-150-million-connected-devices-with-low-power-iot",
@@ -4642,8 +4159,10 @@
       "url": "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-and-infineon-deepen-strategic-partnership-for-critical-power-infrastructure",
       "publishedAt": "2026-11-04",
       "firstSeen": "2026-11-24T06:44:42.578Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
-      "reason": "missing_bound_action",
+      "reason": "missing_action_evidence",
       "inputKind": "body",
       "article": {
         "id": "real_vertiv_news_2026_11_04_vertiv_and_infineon_deepen_strategic_partnership_for_critical_power_",
@@ -4868,8 +4387,10 @@
       "url": "semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
-      "reason": "observation_conditions_not_met",
+      "reason": "missing_object_evidence",
       "inputKind": "body",
       "article": {
         "id": "real_semiconductor_engineering_2026_11_30_balancing_customization_and_standardization_in_risc_v_",
@@ -5016,9 +4537,10 @@
       "url": "lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "needs_evidence",
-      "reason": "missing_bound_action",
-      "inputKind": "body",
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "budget",
+      "reason": "run_budget",
       "article": {
         "id": "real_light_reading_2026_11_30_rakuten_mobile_to_lean_on_samsung_in_next_5g_splurge",
         "title": "Rakuten Mobile to lean on Samsung in next 5G splurge",
@@ -5154,8 +4676,10 @@
       "url": "semiengineering.com/strategic-challenges-and-options-for-nvidia",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "retry",
-      "reason": "MAX_TOKENS",
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "budget",
+      "reason": "run_budget",
       "article": {
         "id": "real_semiconductor_engineering_2026_11_30_strategic_challenges_and_options_for_nvidia",
         "title": "Strategic Challenges And Options For Nvidia",
@@ -5336,6 +4860,8 @@
       "url": "ithome.com/1/034/589.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -5478,6 +5004,8 @@
       "url": "ithome.com/1/034/568.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -5630,6 +5158,8 @@
       "url": "ithome.com/1/034/662.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -5781,6 +5311,8 @@
       "url": "eetimes.com/cim-chips-hit-millions-shipped-actions-technology-overtakes-rivals-in-edge-ai",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -5911,6 +5443,8 @@
       "url": "ithome.com/1/034/639.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -6053,6 +5587,8 @@
       "url": "datacenterdynamics.com/en/news/gpx-global-systems-to-sell-egyptian-data-center-portfolio-for-145m",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -6301,8 +5837,12 @@
       "url": "datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "budget",
-      "reason": "run_budget",
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "needs_evidence",
+      "reason": "request_failed",
+      "nextAttemptAt": "2026-12-02T02:49:52.538Z",
+      "lastError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/uk-government-declines-to-hold-public-consultation-on-ai-data-centers-after-petition/",
       "article": {
         "id": "real_data_center_dynamics_2026_11_30_uk_government_declines_to_hold_public_consultation_on_ai_da",
         "title": "UK government declines to hold public consultation on AI data centers after petition",
@@ -6434,6 +5974,8 @@
       "url": "datacenterdynamics.com/en/news/us-bars-retn-from-transit-peering-and-data-center-interconnections",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -6682,6 +6224,8 @@
       "url": "tomshardware.com/pc-components/upgrade-your-home-network-for-usd6-99-with-this-5-port-network-switch-the-cheapest-ever-gigabit-ethernet-unmanaged-switch-is-61-percent-off-ends-today",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -6821,8 +6365,12 @@
       "url": "datacenterdynamics.com/en/news/gazprom-floats-plans-to-turn-idle-gas-compressor-stations-into-power-plants-for-data-centers",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
-      "state": "budget",
-      "reason": "run_budget",
+      "firstDiscoveredAt": null,
+      "isNew": false,
+      "state": "needs_evidence",
+      "reason": "request_failed",
+      "nextAttemptAt": "2026-12-02T02:49:52.538Z",
+      "lastError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/gazprom-floats-plans-to-turn-idle-gas-compressor-stations-into-power-plants-for-data-centers/",
       "article": {
         "id": "real_data_center_dynamics_2026_11_30_gazprom_floats_plans_to_turn_idle_gas_compressor_stations_i",
         "title": "Gazprom floats plans to turn idle gas compressor stations into power plants for data centers",
@@ -6965,6 +6513,8 @@
       "url": "ithome.com/1/034/579.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-11-30T11:40:13.439Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -7132,6 +6682,8 @@
       "url": "techpowerup.com/355350/nvidia-makes-gpu-location-checks-mandatory-for-non-us-ai-cloud-providers",
       "publishedAt": "2026-12-01",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7147,8 +6699,8 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355350/nvidia-makes-gpu-location-checks-mandatory-for-non-us-ai-cloud-providers",
         "publishedAt": "2026-12-01",
-        "summary": "Those new rules took effect on November 19, and require a license to ship advanced AI accelerators to any data center, wherever it may be, that supplies large amount of compute to companies in countries that are already barred from buying those chips. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "summary": "Those new rules took effect on November 19, and require a license to ship advanced AI accelerators to any data center, wherever it may be, that supplies large amount of compute to companies in countries that are already barred from buying those chips.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
@@ -7248,20 +6800,6 @@
               "productRole": "article_subject",
               "evidenceStatus": "user_confirmed_only",
               "impactSupported": false
-            },
-            {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
             }
           ],
           "relatedLuxshareProducts": [],
@@ -7300,6 +6838,8 @@
       "url": "techpowerup.com/355333/leaker-says-ryzen-air-is-amds-name-for-low-power-medusa-point-parts",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7316,8 +6856,8 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355333/leaker-says-ryzen-air-is-amds-name-for-low-power-medusa-point-parts",
         "publishedAt": "2026-11-30",
-        "summary": "While Ryzen AI maps to regular MDS silicon, the new Ryzen AIR maps to MDS LP, with LP presumably standing for \"low power,\" though that bit is speculation for now. Regardless, we don't know much about these chips, and information such as core counts, clock speeds, or power targets remains unknown for now. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "summary": "While Ryzen AI maps to regular MDS silicon, the new Ryzen AIR maps to MDS LP, with LP presumably standing for \"low power,\" though that bit is speculation for now. Regardless, we don't know much about these chips, and information such as core counts, clock speeds, or power targets remains unknown for now.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
@@ -7368,7 +6908,7 @@
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "upstream_without_specific_downstream_impact; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
@@ -7392,7 +6932,7 @@
           "decisionStatus": "rejected",
           "decisionGate": "industry",
           "reasonCodes": [
-            "upstream_without_specific_downstream_impact",
+            "normal_technology_or_industry_news",
             "no_management_priority_signal",
             "event_bound_stage_unknown",
             "title_and_summary_or_body_available",
@@ -7404,22 +6944,7 @@
           "mainObject": "",
           "mainObjectLevel": "unknown",
           "mainEvidence": "",
-          "articleSubjects": [
-            {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            }
-          ],
+          "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
@@ -7457,6 +6982,8 @@
       "url": "techpowerup.com/355327/zensmu-launches-for-amd-ryzen-overclocking-on-linux",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7472,8 +6999,8 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355327/zensmu-launches-for-amd-ryzen-overclocking-on-linux",
         "publishedAt": "2026-11-30",
-        "summary": "ZenSMU was recently published on GitHub as an overclocking utility for Linux, with support for adjusting things like Curve Optimizer on a per-core or all-core basis, as well as full PBO adjustments, and even raw CPU power, voltage, and iGPU parameters. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "summary": "ZenSMU was recently published on GitHub as an overclocking utility for Linux, with support for adjusting things like Curve Optimizer on a per-core or all-core basis, as well as full PBO adjustments, and even raw CPU power, voltage, and iGPU parameters.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
@@ -7568,13 +7095,6 @@
               "productRole": "article_subject",
               "evidenceStatus": "user_confirmed_only",
               "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
             }
           ],
           "relatedLuxshareProducts": [],
@@ -7614,6 +7134,8 @@
       "url": "techpowerup.com/355324/amd-radeon-960m-and-940m-igpu-leaked-benchmarks-reveal-promising-performance",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7629,8 +7151,8 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355324/amd-radeon-960m-and-940m-igpu-leaked-benchmarks-reveal-promising-performance",
         "publishedAt": "2026-11-30",
-        "summary": "It seems as though the next-gen Radeon iGPUs, slated to land in the upcoming Medusa Point Ryzen AI 500-series APUs, have been put through their paces by someone with access to AMD engineering samples, and it also looks as though there will be a decent performance bump over the current generation Radeon 800M-series, likely thanks to the new RDNA 4m architecture in the new iGPUs. Read full story 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "summary": "It seems as though the next-gen Radeon iGPUs, slated to land in the upcoming Medusa Point Ryzen AI 500-series APUs, have been put through their paces by someone with access to AMD engineering samples, and it also looks as though there will be a decent performance bump over the current generation Radeon 800M-series, likely thanks to the new RDNA 4m architecture in the new iGPUs.",
+        "whyItMatters": "核心零部件信号要落到供给瓶颈、BOM 成本、客户认证和量产节奏上，否则容易变成技术噪音。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
@@ -7680,7 +7202,7 @@
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "upstream_without_specific_downstream_impact; rumor_priority_capped; rumor_language; title_and_summary_or_body_available; rumor_not_homepage_eligible",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; rumor_priority_capped; rumor_language; title_and_summary_or_body_available; rumor_not_homepage_eligible",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "rumor",
@@ -7704,7 +7226,7 @@
           "decisionStatus": "rejected",
           "decisionGate": "source_confidence",
           "reasonCodes": [
-            "upstream_without_specific_downstream_impact",
+            "normal_technology_or_industry_news",
             "rumor_priority_capped",
             "rumor_language",
             "title_and_summary_or_body_available",
@@ -7713,22 +7235,7 @@
           "mainObject": "",
           "mainObjectLevel": "unknown",
           "mainEvidence": "",
-          "articleSubjects": [
-            {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            }
-          ],
+          "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
@@ -7763,6 +7270,8 @@
       "url": "techpowerup.com/355323/silicon-motion-joins-nvidia-mgx-ai-factory-ecosystem",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7774,11 +7283,11 @@
         "companies": [
           "NVIDIA"
         ],
-        "importance": "低",
+        "importance": "中",
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355323/silicon-motion-joins-nvidia-mgx-ai-factory-ecosystem",
         "publishedAt": "2026-11-30",
-        "summary": "Silicon Motion Technology Corporation (NasdaqGS: SIMO), a global leader in designing and marketing NAND flash controllers for solid-state storage devices, today announced that it has joined the NVIDIA MGX AI Factory ecosystem, expanding Silicon Motion's role in next-generation AI infrastructure with its Enterprise PCIe NVMe boot drive SSD solutions. Read full story 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
+        "summary": "Silicon Motion Technology Corporation (NasdaqGS: SIMO), a global leader in designing and marketing NAND flash controllers for solid-state storage devices, today announced that it has joined the NVIDIA MGX AI Factory ecosystem, expanding Silicon Motion's role in next-generation AI infrastructure with its Enterprise PCIe NVMe boot drive SSD solutions. NVIDIA MGX is an open, modular architecture that enables partners to build systems—from single-node servers to rack-scale AI factories—including NVIDIA Grace Blackwell, and NVIDIA Vera Rubin systems.",
         "whyItMatters": "这类信息关系到 AI 服务器从单卡采购转向整机柜交付，立讯应关注电源、散热、线束、连接器和组装复杂度变化。",
         "tags": [],
         "dataSourceType": "真实采集",
@@ -7791,7 +7300,7 @@
           "Technology shift",
           "Luxshare business fit"
         ],
-        "relevance": "低",
+        "relevance": "高",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "(PR) Silicon Motion Joins NVIDIA MGX AI Factory Ecosystem",
@@ -7837,13 +7346,13 @@
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "upstream_without_specific_downstream_impact; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
+          "detectedIncrementEvidence": "confirmed_direct_business_subject; substantive_industry_event; event_bound_stage_unknown; title_and_summary_or_body_available; no_supported_event_or_engineering_conclusion",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "low_priority"
+          "defaultHideReason": "no_supported_event_or_engineering_conclusion"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
@@ -7861,25 +7370,16 @@
           "decisionStatus": "rejected",
           "decisionGate": "event_extraction",
           "reasonCodes": [
-            "upstream_without_specific_downstream_impact",
-            "no_management_priority_signal",
+            "confirmed_direct_business_subject",
+            "substantive_industry_event",
             "event_bound_stage_unknown",
             "title_and_summary_or_body_available",
-            "no_supported_event_or_engineering_conclusion",
-            "low_relevance",
-            "low_priority"
+            "no_supported_event_or_engineering_conclusion"
           ],
           "mainObject": "",
           "mainObjectLevel": "unknown",
           "mainEvidence": "",
           "articleSubjects": [
-            {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
             {
               "productId": "nand_flash",
               "relationshipLevel": "upstream",
@@ -7892,6 +7392,13 @@
               "relationshipLevel": "adjacent",
               "productRole": "article_subject",
               "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            },
+            {
+              "productId": "ai_rack_scale_integration",
+              "relationshipLevel": "direct",
+              "productRole": "article_subject",
+              "evidenceStatus": "partially_verified",
               "impactSupported": false
             }
           ],
@@ -7914,13 +7421,11 @@
               "domains": [],
               "evidence": "",
               "homepage": false,
-              "relevance": "low",
-              "importance": "low",
+              "relevance": "high",
+              "importance": "medium",
               "decisionGate": "event_extraction",
               "reasons": [
-                "no_supported_event_or_engineering_conclusion",
-                "low_relevance",
-                "low_priority"
+                "no_supported_event_or_engineering_conclusion"
               ]
             }
           ]
@@ -7931,6 +7436,8 @@
       "url": "techpowerup.com/355321/silverstone-launches-hela-3200rz-psu-with-quad-12v-2x6-connectors",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -7946,8 +7453,8 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355321/silverstone-launches-hela-3200rz-psu-with-quad-12v-2x6-connectors",
         "publishedAt": "2026-11-30",
-        "summary": "This is a 3,200 W fully modular power supply compliant with the ATX 3.1 and PCIe 5.0 standards. The power supply connectors also include four 8-pin EPS/ATX 12 V and seven 8-pin/6-pin PCIe connectors. Despite its high output, the power supply has a relatively compact 200 mm depth, with overall dimensions of 150 x 86 x 200 mm. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
-        "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
+        "summary": "This is a 3,200 W fully modular power supply compliant with the ATX 3.1 and PCIe 5.0 standards. The power supply connectors also include four 8-pin EPS/ATX 12 V and seven 8-pin/6-pin PCIe connectors. Despite its high output, the power supply has a relatively compact 200 mm depth, with overall dimensions of 150 x 86 x 200 mm. SilverStone is yet to reveal the pricing for the HELA 3200Rz power supply.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
@@ -8040,20 +7547,6 @@
               "productRole": "article_subject",
               "evidenceStatus": "verified_public",
               "impactSupported": false
-            },
-            {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
             }
           ],
           "relatedLuxshareProducts": [],
@@ -8105,6 +7598,8 @@
       "url": "auto.gasgoo.com/news/202611/30I70479589C1202.shtml",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "extraction_failed",
       "lastError": "",
@@ -8235,6 +7730,8 @@
       "url": "datacenterdynamics.com/en/news/keppel-breaks-ground-on-60mw-data-center-outside-seoul-south-korea",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -8375,6 +7872,8 @@
       "url": "tomshardware.com/pc-components/nab-a-fast-roomy-crucial-p510-pcie-5-0-with-2-tb-of-storage-for-usd45-off-just-what-you-need-for-a-collection-of-ever-larger-games",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -8512,6 +8011,8 @@
       "url": "hpe.com/us/en/newsroom/press-release/2026/11/hpe-introduces-mission-critical-systems-with-analytics-and-enhanced-data-protection.html",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -8655,6 +8156,8 @@
       "url": "semiengineering.com/optimizing-analog-circuits-with-reinforcement-tuned-small-language-models-mit-adi-ibm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -8795,6 +8298,8 @@
       "url": "datacenterdynamics.com/en/news/uk-national-supercomputer-archer2-shutdown-despite-replacement-system-not-expected-until-2028",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -8806,20 +8311,20 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/uk-national-supercomputer-archer2-shutdown-despite-replacement-system-not-expected-until-2028/",
         "publishedAt": "2026-11-30",
-        "summary": "Leaves country without a national supercomputer for first time in more than three decades",
+        "summary": "The decision, which was first reported by The Times , means that Britain will not have a flagship supercomputer for the first time since a national program was set up 32 years ago. At London Tech Week in June 2026 , former Technology Secretary Liz Kendall provided additional details on the figures, stating around £400 million ($535.6m) will go towards “next-generation chips,” £150 million ($200.9m) of which will be used to buy next-generation inference chips. A further £250 million ($334.8m) will support the purchase of more specialized chips. Nevertheless, despite U-turning on its decision to scrap the system, details of the supercomputer’s processing power have still yet to be revealed, meaning it's unclear if the UK government is still targeting exascale capacity for the system.",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
         "tags": [],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 0,
         "titleZh": "",
         "titleEn": "UK national supercomputer ARCHER2 shut down despite replacement system not expected until 2028",
@@ -8853,38 +8358,44 @@
           "mainEvent": null,
           "displayEvents": [],
           "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "unclassifiedReason": "no_in_scope_event",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_unknown; title_and_summary_or_body_available; outside_active_industry_scope; no_supported_event_or_engineering_conclusion; low_relevance; low_priority",
           "eventType": "",
           "eventStage": "unknown",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_1648a3cc4dcc54170ebd",
-          "relevanceStatus": "provisional",
+          "relevanceStatus": "final",
           "eventStage": "unknown",
           "eventStagesDetected": [
             "unknown"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "industry",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_unknown",
+            "title_and_summary_or_body_available",
+            "outside_active_industry_scope",
+            "no_supported_event_or_engineering_conclusion",
+            "low_relevance",
+            "low_priority"
           ],
           "mainObject": "",
           "mainObjectLevel": "unknown",
@@ -8893,10 +8404,10 @@
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/uk-national-supercomputer-archer2-shutdown-despite-replacement-system-not-expected-until-2028/",
+          "detailError": "",
           "programMainEventId": "",
           "candidateDecisions": [
             {
@@ -8909,11 +8420,14 @@
               "domains": [],
               "evidence": "",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "industry",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "outside_active_industry_scope",
+                "no_supported_event_or_engineering_conclusion",
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -8924,6 +8438,8 @@
       "url": "eetimes.com/heronic-uses-ai-to-bring-specialized-ai-hardware-within-reach-for-small-volumes",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9059,6 +8575,8 @@
       "url": "ithome.com/1/034/733.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9318,6 +8836,8 @@
       "url": "datacenterdynamics.com/en/news/ai-data-centers-force-network-operators-to-wait-up-to-18-months-for-equipment",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9508,6 +9028,8 @@
       "url": "ithome.com/1/034/754.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9657,6 +9179,8 @@
       "url": "semiengineering.com/optical-analysis-of-masks-and-mirrors-for-beyond-euv-lithography",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9795,6 +9319,8 @@
       "url": "datacenterdynamics.com/en/news/eia-opens-consultation-on-mandatory-data-center-energy-reporting-in-us-market",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -9936,6 +9462,8 @@
       "url": "datacenterdynamics.com/en/opinions/from-servers-to-racks-how-agentic-ai-is-reshaping-data-centers",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10222,6 +9750,8 @@
       "url": "datacenterdynamics.com/en/analysis/cool-britannia-chatting-chips-with-uk-semiconductor-centre-ceo-andy-mclean",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10360,6 +9890,8 @@
       "url": "datacenterdynamics.com/en/news/iron-mountain-breaks-ground-on-second-data-center-at-chennai-campus-india",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10546,6 +10078,8 @@
       "url": "3dincites.com/2026/11/when-packages-get-bigger-and-features-get-smaller-the-new-reality-of-advanced-packaging-process-control",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10686,6 +10220,8 @@
       "url": "datacenterdynamics.com/en/news/granite-attracts-16-million-backing-from-danish-sovereign-investment-fund",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10820,6 +10356,8 @@
       "url": "semiengineering.com/tuning-opto-memristive-dynamics-for-reservoir-computing-through-wafer-scale-ws2-atomic-layer-control",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -10960,6 +10498,8 @@
       "url": "ithome.com/1/034/815.htm",
       "publishedAt": "2026-12-01",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11107,6 +10647,8 @@
       "url": "tomshardware.com/networking/routers/best-wi-fi-router-deals-2026-wifi-7-6-6e-mesh",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11246,6 +10788,8 @@
       "url": "auto.gasgoo.com/news/202611/30I70479643C501.shtml",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11380,6 +10924,8 @@
       "url": "lightreading.com/regulatory-politics/california-puc-sues-fcc-over-at-t-copper-shutdown",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11518,6 +11064,8 @@
       "url": "datacenterdynamics.com/en/news/orange-suffers-data-center-fire-in-france-no-reported-impact-to-operations",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11743,6 +11291,8 @@
       "url": "storagereview.com/news/hpe-nonstop-compute-x6-intel-xeon-6-t40-t50-t90",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -11935,6 +11485,8 @@
       "url": "eetimes.com/scaling-physical-ai-requires-more-memory-bandwidth",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12086,6 +11638,8 @@
       "url": "datacenterdynamics.com/en/news/arks-2bn-data-center-scheme-in-watford-uk-rejected-by-planners",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12229,6 +11783,8 @@
       "url": "semiengineering.com/verifier-controlled-multi-agent-ai-for-rtl-generation-repair-and-optimization-imec",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12369,6 +11925,8 @@
       "url": "semiengineering.com/direct-integration-of-mott-neurons-and-spintronic-memory-for-spiking-neural-networks-max-planck",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12511,6 +12069,8 @@
       "url": "semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12654,6 +12214,8 @@
       "url": "datacenterdynamics.com/en/news/sns-telecom-it-private-4g5g-networks-hit-9600-worldwide",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -12879,6 +12441,8 @@
       "url": "ithome.com/1/034/752.htm",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13021,6 +12585,8 @@
       "url": "datacenterdynamics.com/en/news/viettel-singtel-begin-construction-of-2500km-vts-subsea-cable",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13246,6 +12812,8 @@
       "url": "semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13405,6 +12973,8 @@
       "url": "datacenterdynamics.com/en/news/300mw-data-center-and-energy-campus-proposed-outside-newcastle-australia",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13416,20 +12986,23 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "低",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/300mw-data-center-and-energy-campus-proposed-outside-newcastle-australia/",
         "publishedAt": "2026-11-30",
-        "summary": "Hunter Horizon Park proposed by Energy Development Corporation and CABP",
+        "summary": "Energy Development Corporation Pty Ltd (EDC – on behalf of CABP High Tech Park Pty Ltd) has filed a SEARS application with the New South Wales government for a 300MW (IT load, 390MW total) data center campus. The overall project would include 100MW of solar farms co-located with data centers and a 450MW battery energy storage system (BESS). Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "投资与产能"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "低",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "300MW data center and energy campus proposed outside Newcastle, Australia",
@@ -13463,70 +13036,160 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
+          "mainEvent": {
+            "id": "p14s1",
+            "actor": "未明确",
+            "object": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+            "action": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+            "eventType": "investment",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+            "paragraphId": 14,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 3,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p14s1",
+              "actor": "未明确",
+              "object": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+              "action": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+              "paragraphId": 14,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 3,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p1s3",
+              "actor": "未明确",
+              "object": "Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
+              "action": "Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
+              "eventType": "technology",
+              "stage": "unknown",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
+              "paragraphId": 1,
+              "objectLevel": "infrastructure",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 1,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "投资与产能"
+          ],
+          "unclassifiedReason": "",
           "homepageEvent": null,
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
           "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
+          "detectedIncrementEvidence": "normal_technology_or_industry_news; no_management_priority_signal; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance; low_priority",
           "eventType": "",
-          "eventStage": "unknown",
+          "eventStage": "occurred",
           "evidenceConfidence": "attributed_report",
           "eventEvidenceText": "",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": "low_priority"
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_9a5aaee340e1de5ee1f3",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
           "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "normal_technology_or_industry_news",
+            "no_management_priority_signal",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance",
+            "low_priority"
           ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
+          "mainObject": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+          "mainObjectLevel": "business",
+          "mainEvidence": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
           "articleSubjects": [],
           "relatedLuxshareProducts": [],
           "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/300mw-data-center-and-energy-campus-proposed-outside-newcastle-australia/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p14s1",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
+              "id": "p14s1",
+              "eventType": "investment",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "03 Nov 2026 TerraVolt acquires site in Idaho to develop 240MW gas powered behind-the-meter data center campus",
               "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "low_relevance",
+                "low_priority"
+              ]
+            },
+            {
+              "id": "p1s3",
+              "eventType": "technology",
+              "stage": "unknown",
+              "actor": "未明确",
+              "object": "Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
+              "objectLevel": "infrastructure",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Located at 343 Masonite Road, the campus would use closed-loop cooling systems to reduce water use.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "low",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance",
+                "low_priority"
               ]
             }
           ]
@@ -13537,6 +13200,8 @@
       "url": "wiringharnessnews.com/apex-expo-april-6-8-2027-anaheim-ca",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13677,6 +13342,8 @@
       "url": "lightreading.com/ai-machine-learning/eurobites-genai-making-its-mark-on-mobile-network-traffic-ericsson",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -13818,6 +13485,8 @@
       "url": "datacenterdynamics.com/en/news/microchip-technology-to-spin-out-data-center-unit-into-standalone-company-dubbed-pmcs",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14145,6 +13814,8 @@
       "url": "tomshardware.com/pc-components/ram/best-ram-memory-deals-ddr5-ddr4-2026-discount",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14292,6 +13963,8 @@
       "url": "datacenterdynamics.com/en/news/core-scientific-closes-1-billion-credit-agreement",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14433,6 +14106,8 @@
       "url": "ithome.com/1/034/807.htm",
       "publishedAt": "2026-12-01",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14573,6 +14248,8 @@
       "url": "datacenterdynamics.com/en/news/south-koreas",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14584,20 +14261,23 @@
         "companies": [
           "DatacenterDynamics"
         ],
-        "importance": "未知",
+        "importance": "中",
         "sourceId": "data_center_dynamics",
         "sourceUrl": "https://www.datacenterdynamics.com/en/news/south-koreas/",
         "publishedAt": "2026-11-30",
-        "summary": "This data-center hardware update may affect server architecture, network or storage design and deployment requirements.",
+        "summary": "SK ecoplant and Hyosung Heavy Industries (HHI) signed a non-binding Memorandum of Understanding (MoU) to combine SK’s experience in data center power design with HHI’s power equipment development and extensive manufacturing capabilities. The companies said that the tie-up will cover 800VDC distribution technologies, with the partners reviewing varying power system configurations and equipment integration plans for data centers. The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects. Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
         "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
-        "tags": [],
+        "tags": [
+          "通信与数据中心",
+          "商业合作"
+        ],
         "dataSourceType": "真实采集",
         "originalLanguage": "en",
-        "evidenceAvailability": "summary_only",
+        "evidenceAvailability": "full_text",
         "sourceWeight": 2,
         "sourceCategory": "discovery",
         "briefingValue": [],
-        "relevance": "未知",
+        "relevance": "高",
         "impactScore": 10,
         "titleZh": "",
         "titleEn": "SK ecoplant and Hyosung Heavy Industries sign MoU to develop power systems for AI data centers",
@@ -14617,7 +14297,7 @@
           "defaultHideReason": "relevance/Priority 不符合默认准入",
           "showByDefault": false
         },
-        "showByDefault": false,
+        "showByDefault": true,
         "searchTags": [
           "AI",
           "Data Center",
@@ -14633,81 +14313,184 @@
           "articleDomains": [
             "datacom"
           ],
-          "mainEvent": null,
-          "displayEvents": [],
-          "displayTags": [],
-          "unclassifiedReason": "no_supported_change_in_supplied_text",
-          "homepageEvent": null,
+          "mainEvent": {
+            "id": "p1s3",
+            "actor": "SK",
+            "object": "an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, a",
+            "action": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+            "eventType": "partnership",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+            "paragraphId": 1,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 3,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p1s3",
+              "actor": "SK",
+              "object": "an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, a",
+              "action": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+              "paragraphId": 1,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 3,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            },
+            {
+              "id": "p1s4",
+              "actor": "未明确",
+              "object": "Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
+              "action": "Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
+              "paragraphId": 1,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-30",
+              "titleFit": 2,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "商业合作"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": {
+            "id": "p1s3",
+            "actor": "SK",
+            "object": "an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, a",
+            "action": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+            "eventType": "partnership",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+            "paragraphId": 1,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-30",
+            "titleFit": 3,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
           "engineeringConclusion": ""
         },
         "defaultFeedAudit": {
-          "detectedIncrementType": "",
-          "detectedIncrementEvidence": "summary_does_not_resolve_candidate_event; event_bound_stage_unknown",
-          "eventType": "",
-          "eventStage": "unknown",
+          "detectedIncrementType": "product_technology_change",
+          "detectedIncrementEvidence": "confirmed_direct_business_subject; substantive_industry_event; event_bound_stage_not_applicable; title_and_summary_or_body_available; specific_relevant_change",
+          "eventType": "partnership",
+          "eventStage": "occurred",
           "evidenceConfidence": "attributed_report",
-          "eventEvidenceText": "",
+          "eventEvidenceText": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
           "substantiveSupplyChainEvidence": false,
-          "defaultHideReason": "event_bound_stage_unknown"
+          "defaultHideReason": ""
         },
         "v3Audit": {
           "ruleVersion": "2.0.0",
           "profileVersion": "1.0.0",
           "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
           "candidateId": "v3_d7bd320d47215416f863",
-          "relevanceStatus": "provisional",
-          "eventStage": "unknown",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
           "eventStagesDetected": [
-            "unknown"
+            "not_applicable"
           ],
-          "evidenceSufficiency": "requires_full_text",
-          "evidenceSufficiencyReason": "summary_does_not_resolve_candidate_event",
-          "admissionPath": "none",
-          "decisionStatus": "needs_review",
-          "decisionGate": "input_evidence",
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "product_technology_change",
+          "decisionStatus": "accepted",
+          "decisionGate": "accepted",
           "reasonCodes": [
-            "summary_does_not_resolve_candidate_event",
-            "event_bound_stage_unknown"
+            "confirmed_direct_business_subject",
+            "substantive_industry_event",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "specific_relevant_change"
           ],
-          "mainObject": "",
-          "mainObjectLevel": "unknown",
-          "mainEvidence": "",
-          "articleSubjects": [],
-          "relatedLuxshareProducts": [],
-          "unresolvedContexts": [
+          "mainObject": "an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, a",
+          "mainObjectLevel": "business",
+          "mainEvidence": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+          "articleSubjects": [
             {
-              "contextId": "data_center_infrastructure_scope",
-              "reason": "generic_infrastructure_evidence_does_not_identify_a_direct_product",
-              "possibleRelatedProductIds": [
-                "ai_rack_scale_integration",
-                "server_power_supply",
-                "coolant_distribution_unit"
-              ],
-              "evidence": "SK ecoplant and Hyosung Heavy Industries sign MoU to develop power systems for AI data centers This data-center hardware update may affect server architecture, network or storage design and deployment requirements."
+              "productId": "800v_dc_system",
+              "relationshipLevel": "direct",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
             }
           ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
           "detailDeferred": false,
-          "inputStatus": "summary_only",
-          "sourceBodyStatus": "summary_only",
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
           "bodyExtractionWarning": null,
-          "detailError": "403 Forbidden: https://www.datacenterdynamics.com/en/news/south-koreas/",
-          "programMainEventId": "",
+          "detailError": "",
+          "programMainEventId": "p1s3",
           "candidateDecisions": [
             {
-              "id": null,
-              "eventType": null,
-              "stage": "unknown",
-              "actor": "",
-              "object": "",
-              "objectLevel": "unknown",
-              "domains": [],
-              "evidence": "",
-              "homepage": false,
-              "relevance": "unknown",
-              "importance": "unknown",
-              "decisionGate": "input_evidence",
+              "id": "p1s3",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "actor": "SK",
+              "object": "an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, a",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "The company signed an MoU with SK Telecom earlier this month to collaborate on gigawatt-scale AI data centers, including supplying core equipment for 345kV substations, testing 800VDC distribution, and pursuing new data center projects.",
+              "homepage": true,
+              "relevance": "high",
+              "importance": "medium",
+              "decisionGate": "accepted",
               "reasons": [
-                "summary_does_not_resolve_candidate_event"
+                "specific_relevant_change"
+              ]
+            },
+            {
+              "id": "p1s4",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "actor": "未明确",
+              "object": "Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Most notably, it partnered with Amazon to develop a 103MW data center in Ulsan, South Korea, with the first phase expected to be energized late next year.",
+              "homepage": true,
+              "relevance": "high",
+              "importance": "medium",
+              "decisionGate": "accepted",
+              "reasons": [
+                "specific_relevant_change"
               ]
             }
           ]
@@ -14718,6 +14501,8 @@
       "url": "eetimes.com/canada-tackles-lab-to-fab-skills-gap",
       "publishedAt": "2026-12-01",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -14859,6 +14644,8 @@
       "url": "datacenterdynamics.com/en/news/latos-proposes-120m-ai-data-center-in-cumbria-uk",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -15046,6 +14833,8 @@
       "url": "lightreading.com/ai-machine-learning/aoi-s-2-2b-hyperscaler-deal-spotlights-a-swing-back-to-data-centers",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -15233,6 +15022,8 @@
       "url": "tomshardware.com/pc-components/crucials-2tb-pcie-4-0-ssd-is-the-least-expensive-2tb-gen4-ssd-available-right-now-expand-update-your-pc-storage-with-the-e100-for-only-usd249-during-cyber-monday-deals",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:34.496Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -15383,6 +15174,8 @@
       "url": "nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:39.262Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -15673,6 +15466,8 @@
       "url": "nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
       "publishedAt": "2026-11-30",
       "firstSeen": "2026-12-01T01:57:39.262Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "budget",
       "reason": "run_budget",
       "article": {
@@ -15866,6 +15661,8 @@
       "url": "techpowerup.com/355189/samsung-doubles-down-on-v9-nand-in-china",
       "publishedAt": "2026-11-25",
       "firstSeen": "2026-12-01T02:12:27.860Z",
+      "firstDiscoveredAt": null,
+      "isNew": false,
       "state": "needs_evidence",
       "reason": "evidence_insufficient",
       "article": {
@@ -15881,7 +15678,7 @@
         "sourceId": "techpowerup",
         "sourceUrl": "https://www.techpowerup.com/355189/samsung-doubles-down-on-v9-nand-in-china",
         "publishedAt": "2026-11-25",
-        "summary": "Samsung is reportedly planning to increase its NAND production capacity in China, but it's unfortunately not the kind of NAND flash that will benefit regular consumers directly. Overall, this looks like a plan to mostly shift to denser NAND inside an existing fab, rather than a brand-new factory expansion. Samsung has previously denied claims of expanding production capacity, so this might be more of a reshuffle. 19:40 by SmookinJoe Help Needed Diagnosing issues with MSI 4090 Liquid Suprim X ( 5 ) 19:31 by vigor GTA VI ( 55 ) 19:02 by mechtech ProArt X870E-CREATOR WIFI - Bifurcation~Complication ( 17 ) 18:44 by mechtech Windows 11 General Discussion ( 7757 ) 18:29 by WOLFTECHS I forced a 16 Year Old 64GB SSD to write 1 PETABYTE (And it didn't die) ( 195 ) 18:18 by LabRat 891 PC Won’t start up with CPU Power Plugged in ( 2 ) 18:16 by shuffy_losys First checks when only one device loses internet on Wi-Fi?",
+        "summary": "Samsung is reportedly planning to increase its NAND production capacity in China, but it's unfortunately not the kind of NAND flash that will benefit regular consumers directly. Overall, this looks like a plan to mostly shift to denser NAND inside an existing fab, rather than a brand-new factory expansion. Samsung has previously denied claims of expanding production capacity, so this might be more of a reshuffle.",
         "whyItMatters": "存储供给被 AI 数据中心吸走时，会同时影响服务器 BOM 和消费电子备货成本，需看缺货是否传导到客户排产。",
         "tags": [],
         "dataSourceType": "真实采集",
@@ -15973,22 +15770,8 @@
           "mainEvidence": "",
           "articleSubjects": [
             {
-              "productId": "cpu_chip",
-              "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
               "productId": "nand_flash",
               "relationshipLevel": "upstream",
-              "productRole": "article_subject",
-              "evidenceStatus": "user_confirmed_only",
-              "impactSupported": false
-            },
-            {
-              "productId": "complete_ssd_device",
-              "relationshipLevel": "adjacent",
               "productRole": "article_subject",
               "evidenceStatus": "user_confirmed_only",
               "impactSupported": false
@@ -16025,6 +15808,1794 @@
           ]
         }
       }
+    },
+    "v3_4a72a3b0bdffd20f971e": {
+      "url": "sec.gov/Archives/edgar/data/820313/000110465926131603/tm2630528d1_8k.htm",
+      "publishedAt": "2026-11-24",
+      "firstSeen": "2026-12-01T02:49:00.000Z",
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "isNew": true,
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "filing"
+    },
+    "v3_43e7ca8649f00af86bc5": {
+      "url": "ithome.com/1/034/821.htm",
+      "publishedAt": "2026-12-01",
+      "firstSeen": "2026-12-01T02:49:47.498Z",
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "isNew": true,
+      "state": "archive",
+      "reason": "model_archive",
+      "inputKind": "body"
+    },
+    "v3_a09388817fa7175371b2": {
+      "url": "ebg.inventec.com/en/news/Press%20Release/2026/126",
+      "publishedAt": "2026-11-04",
+      "firstSeen": "2026-12-01T02:49:47.498Z",
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "isNew": true,
+      "state": "needs_evidence",
+      "reason": "missing_action_evidence",
+      "inputKind": "body",
+      "article": {
+        "id": "real_inventec_server_news_2026_11_04_inventec_showcases_integrated_ai_and_hpc_infrastructure_at_",
+        "title": "Inventec Showcases Integrated AI and HPC Infrastructure at SC26",
+        "signalCategory": "产品",
+        "industry": "数据中心硬件",
+        "topic": "",
+        "companies": [
+          "Inventec"
+        ],
+        "importance": "中",
+        "sourceId": "inventec_server_news",
+        "sourceUrl": "https://ebg.inventec.com/en/news/Press%20Release/2026/126",
+        "publishedAt": "2026-11-04",
+        "summary": "The showcase will highlight Inventec’s approach to connecting platform choice, rack-level design and integration, and broader infrastructure deployment across diverse AI and HPC workloads. Alongside Artemis III, Inventec will present an Inventec-defined rack solution, demonstrating its ability to design and integrate rack-level infrastructure based on customer requirements. By drawing from Inventec’s broad server portfolio, customers can select the computing platform that best fits their workload and deployment needs and scale that platform into a complete rack solution, giving organizations greater choice in how they build and expand their computing infrastructure. Together, these platforms provide customers with a range of options for AI training, inference, enterprise AI, and high-performance computing applications, while also serving as the foundation for rack-scale deployment.",
+        "whyItMatters": "立讯需要把重点放在整机柜、供电、散热、高速线缆和连接器，而不是只看 GPU 或服务器品牌。",
+        "tags": [
+          "通信与数据中心",
+          "商业合作"
+        ],
+        "dataSourceType": "真实采集",
+        "originalLanguage": "en",
+        "evidenceAvailability": "full_text",
+        "sourceWeight": 2,
+        "sourceCategory": "official",
+        "briefingValue": [],
+        "relevance": "低",
+        "impactScore": 0,
+        "titleZh": "",
+        "titleEn": "Inventec Showcases Integrated AI and HPC Infrastructure at SC26",
+        "summaryZh": "",
+        "summaryEn": "",
+        "whyZh": "",
+        "whyEn": "",
+        "_hasSubstantiveSupplyChainEvidence": false,
+        "_defaultFeedDecision": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "",
+          "eventType": "",
+          "eventStage": "unknown",
+          "evidenceConfidence": "unknown",
+          "eventEvidenceText": "",
+          "qualifiesDefaultFeedIncrement": false,
+          "defaultHideReason": "relevance/Priority 不符合默认准入",
+          "showByDefault": false
+        },
+        "showByDefault": false,
+        "searchTags": [
+          "AI",
+          "Inventec"
+        ],
+        "unifiedTagging": {
+          "version": "unified-v1",
+          "scope": [
+            "datacom",
+            "automotive"
+          ],
+          "articleDomains": [
+            "datacom"
+          ],
+          "mainEvent": {
+            "id": "p5s3",
+            "actor": "Inventec",
+            "object": "Furthermore, will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+            "action": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+            "eventType": "partnership",
+            "stage": "not_applicable",
+            "availability": "unknown",
+            "domains": [
+              "datacom"
+            ],
+            "evidence": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+            "paragraphId": 5,
+            "objectLevel": "business",
+            "eventTime": null,
+            "publishedAt": "2026-11-04",
+            "titleFit": 1,
+            "sourceStatus": "attributed",
+            "role": "primary_candidate"
+          },
+          "displayEvents": [
+            {
+              "id": "p5s3",
+              "actor": "Inventec",
+              "object": "Furthermore, will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+              "action": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "availability": "unknown",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+              "paragraphId": 5,
+              "objectLevel": "business",
+              "eventTime": null,
+              "publishedAt": "2026-11-04",
+              "titleFit": 1,
+              "sourceStatus": "attributed",
+              "role": "primary_candidate"
+            }
+          ],
+          "displayTags": [
+            "通信与数据中心",
+            "商业合作"
+          ],
+          "unclassifiedReason": "",
+          "homepageEvent": null,
+          "engineeringConclusion": ""
+        },
+        "defaultFeedAudit": {
+          "detectedIncrementType": "",
+          "detectedIncrementEvidence": "upstream_without_specific_downstream_impact; substantive_industry_event; event_bound_stage_not_applicable; title_and_summary_or_body_available; low_relevance",
+          "eventType": "",
+          "eventStage": "occurred",
+          "evidenceConfidence": "attributed_report",
+          "eventEvidenceText": "",
+          "substantiveSupplyChainEvidence": false,
+          "defaultHideReason": "low_relevance"
+        },
+        "v3Audit": {
+          "ruleVersion": "2.0.0",
+          "profileVersion": "1.0.0",
+          "profileHash": "bf5dca9cdc98bbb2c2947d0f55fe7dd7af8920e5f30a71ee7c4d8938bd741b6b",
+          "candidateId": "v3_a09388817fa7175371b2",
+          "relevanceStatus": "final",
+          "eventStage": "occurred",
+          "eventStagesDetected": [
+            "not_applicable"
+          ],
+          "evidenceSufficiency": "sufficient",
+          "evidenceSufficiencyReason": "title_and_summary_or_body_available",
+          "admissionPath": "none",
+          "decisionStatus": "rejected",
+          "decisionGate": "business_relevance",
+          "reasonCodes": [
+            "upstream_without_specific_downstream_impact",
+            "substantive_industry_event",
+            "event_bound_stage_not_applicable",
+            "title_and_summary_or_body_available",
+            "low_relevance"
+          ],
+          "mainObject": "Furthermore, will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+          "mainObjectLevel": "business",
+          "mainEvidence": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+          "articleSubjects": [
+            {
+              "productId": "cpu_chip",
+              "relationshipLevel": "upstream",
+              "productRole": "article_subject",
+              "evidenceStatus": "user_confirmed_only",
+              "impactSupported": false
+            }
+          ],
+          "relatedLuxshareProducts": [],
+          "unresolvedContexts": [],
+          "detailDeferred": false,
+          "inputStatus": "full_text",
+          "sourceBodyStatus": "article_body",
+          "bodyExtractionWarning": null,
+          "detailError": "",
+          "programMainEventId": "p5s3",
+          "candidateDecisions": [
+            {
+              "id": "p5s3",
+              "eventType": "partnership",
+              "stage": "not_applicable",
+              "actor": "Inventec",
+              "object": "Furthermore, will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+              "objectLevel": "business",
+              "domains": [
+                "datacom"
+              ],
+              "evidence": "Furthermore, Inventec will highlight its Containerized Data Center Solution, developed in collaboration with Intel.",
+              "homepage": false,
+              "relevance": "low",
+              "importance": "medium",
+              "decisionGate": "business_relevance",
+              "reasons": [
+                "low_relevance"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "firstDiscovery": {
+    "nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "blogs.nvidia.com/blog/nvidia-technologies-holidays-2026": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-announces-upcoming-event-for-financial-community-6929322": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "blogs.nvidia.com/blog/ian-buck-sc26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "blogs.nvidia.com/blog/dgx-spark-hpc-developer-kit-sc26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "blogs.nvidia.com/blog/ai-infrastructure-supply-chain": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "blogs.nvidia.com/blog/lambda-photonics": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1571996/000157199626000050/dell-20261124.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926131603/tm2630528d1_8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1645590/000164559026000092/hpe-20261118.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1645590/000164559026000087/hpe-20261104.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1571996/000119312526427920/d163575d8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926114035/tm2627036d1_8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/1645590/000164559026000084/hpe-20260930.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_8k.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/apex-expo-april-6-8-2027-anaheim-ca": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/solderking-un-tipo-diferente-de-conexion": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/esperar-no-trabajar-lo-que-revela-la-encuesta-whma-de-2026-sobre-los-tiempos-de-cotizacion-de-los-arneses-de-cables": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/la-capacidad-oculta-en-su-operacion-de-trenzado-por-que-el-cronograma-y-no-la-maquina-suele-ser-el-verdadero-cuello-de-botella": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/whma-february-3-5-2027-tempe-az": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/ewpte-may-4-6-2027-milwaukee-wi": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/wire-processing-becomes-the-easy-part-at-airmar": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/the-total-cost-of-ultrasonic-welding": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiringharnessnews.com/sonoweld-ultrasonic-welding-system-2": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/when-packages-get-bigger-and-features-get-smaller-the-new-reality-of-advanced-packaging-process-control": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/jan-vardaman-on-the-state-of-the-industry-its-all-about-packaging-now-live-foundation-webinar": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/when-is-an-ai-gpu-really-done-verifying-completion-across-chiplets-resets": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/yincae-introduces-uf-120ha-10-next-generation-low-cte-underfill-for-high-reliability-semiconductor-packaging": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/indium-corporation-webinar-to-explore-low-silver-solder-alloys-and-reliability-tradeoffs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/qnity-to-acquire-meridians-electronics-business-expands-advanced-packaging-and-thermal-management-capabilities": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/amt-america-supports-resonacs-us-joint-consortium-to-advance-semiconductor-packaging-innovation": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/kulicke-soffa-accelerates-industry-shift-to-panel-level-capability-for-ai-applications": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/acm-research-expands-u-s-operations-with-oregon-rd-and-manufacturing-facility-as-part-of-100-million-investment": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "3dincites.com/2026/11/siemens-to-acquire-breker-verification-systems-to-expand-system-on-chip-verification-portfolio": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/regulatory-politics/california-puc-sues-fcc-over-at-t-copper-shutdown": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/cable-technology/underwood-and-mataya-join-mediacom": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/fttx/verizon-in-talks-to-bulk-up-with-6b-fidium-fiber-buy": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/6g/america-s-6g-spectrum-debate-needs-better-economics": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/ai-machine-learning/aoi-s-2-2b-hyperscaler-deal-spotlights-a-swing-back-to-data-centers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/ai-machine-learning/eurobites-genai-making-its-mark-on-mobile-network-traffic-ericsson": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/rakuten-mobile-to-lean-on-samsung-in-next-5g-splurge": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/cable-technology/viettel-led-vts-subsea-cable-project-enters-construction-phase": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/south-korea-wraps-up-nationwide-5g-sa-deployment-eyes-tiered-service-plans": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/wireless/eurobites-elisa-drei-claim-roaming-breakthrough-with-5g-sa": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/security/eurobites-bt-taps-anthropic-and-friends-to-offer-cyber-training-to-smes": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/ee-and-ericsson-enhance-london-5g-by-putting-ai-in-the-ran": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/regulatory-politics/donald-trump-s-misconduct-hurts-any-us-case-against-huawei": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/spacex-ok-d-to-deploy-up-to-1m-ai-satellites-complete-constellation-by-2040": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/fcc-greenlights-spacex-plan-to-deploy-up-to-1m-ai-satellites": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/cable-technology/comcast-s-bill-in-wherevertv-patent-case-grows-to-334m": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/t-mobile-goes-all-in-to-connect-las-vegas-grand-prix": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/regulatory-politics/eurobites-openreach-sounds-isdn-warning-as-migration-deadline-nears": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/6g/china-rolls-out-6g-pilot-testing-in-eight-provinces": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/orange-taking-nokia-plus-nvidia-very-seriously-for-ran-tender": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/broadband/ntia-spacex-agreement-undermines-goal-of-bead-fba": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/broadband/at-t-calls-hfc-old-fashioned-as-legal-slugfest-with-spectrum-continues": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/operations/eurobites-bics-airtel-africa-upgrade-roaming-partnership": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/broadband/nyc-seeks-public-input-on-new-broadband-plan": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/security/ericsson-provides-5g-for-spanish-military-exercise": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/ai-machine-learning/nvidia-s-ceo-jensen-huang-is-back-after-a-presidential-assist-telcos-take-note": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/the-huang-affair-at-nvidia-risks-blowback-for-nokia": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/finance/starhub-and-m1-to-merge-reshaping-singapore-s-telecom-landscape": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/vmo2-aims-to-cut-5g-costs-with-a-wind-tunnels-help": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/ai-machine-learning/t-mobile-pushes-ahead-with-ai-ran-toward-6g": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/video-broadcast/fcc-proposes-to-relax-radio-and-tv-ownership-rules": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/ai-machine-learning/nvidia-reinstates-jensen-huang-as-ceo-board-director": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/business-transformation/lg-uplus-seeks-to-monetize-ai-with-2027-organizational-reshuffle": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/most-new-starlink-subs-can-score-better-deals-under-dynamic-pricing-model-navi": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/kyivstar-open-to-more-d2d-partners-but-currently-sees-no-starlink-alternative": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/nokia-tie-up-with-nvidia-on-ai-ran-gets-warning-from-orange-cto": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/regulatory-politics/fcc-tightens-grip-on-chinese-telcos-blocks-direct-access-to-us-phone-numbers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/sustainability/eurobites-vmo2-soups-up-its-social-broadband-packages": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/broadband/the-buildout-wow-goes-wide-in-georgia": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/telecom-veteran-bets-airships-in-stratosphere-can-beat-starlink-in-space": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/cable-technology/maria-popo-stepping-down-as-scte-ceo": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/regulatory-politics/fcc-votes-for-final-rules-to-improve-drone-connectivity-and-in-flight-broadband": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/finance/dish-settles-with-american-tower-but-crown-castle-left-out-so-far": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/satellite-broadband-to-capture-most-market-share-from-fwa-report": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/satellite/eurobites-orange-spain-to-track-cattle-with-skylo-s-satellites": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/security/sk-broadband-to-build-quantum-security-testbed-on-sjc2-subsea-cable": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/5g/t-mobile-grabs-for-bluewater-s-600mhz-licenses-keeping-them-out-of-spacex-s-reach": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "lightreading.com/iot/verizon-iot-connects-bosch-motorsport-race-cars-at-200-mph": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/beyond-assumptions-people-perspectives-shaping-lenovo": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/uk-frontline-technology-research": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/data-marc-marquez-history-motogp-championship-ducati": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/signs-antalya-ai-pledge-cop31": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-leader-2026-idc-marketscape-dws": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-earns-frost-sullivans-2026-asia-pacific-agentic-ai-solutions-competitive-strategy-leadership-recognition": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/right-ai-infrastructure-time-with-lenovo-ai-express": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/q2-2026-27-key-achievements-and-milestones-infographic": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/q2-fy-2026-27": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/bring-sovereign-secure-ai-to-where-your-business-runs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-joins-ki-park-to-accelerate-ai-adoption-in-industry": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/harnessing-ai-and-hpc-to-push-the-frontiers-of-human-knowledge": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/next-chapter-lenovo-360-smarter-experience-ai-era": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/a-problem-shared-is-a-problem-halved-what-call-eva-reveals": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-accelerates-ai-and-hpc-convergence-with-next-generation-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/work-reborn-ai-ready-workplace": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/accelerating-scientific-discovery-worldwide-hpc-ai-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-names-amar-babu-new-motorola-mobility-president": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/drone-data-fireline-legion-technology-supports-wildfire-mapping": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/from-ai-adoption-to-ai-growth-indasys-builds-new-business-opportunities-with-lenovo-truscale-infrastructure-as-a-service": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-appoints-diego-majdalani-to-lead-latin-america-business": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/named-a-top-company-for-women-in-2026": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/more-capability-less-complexity-how-the-managed-service-provider-evolving": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/europes-ai-moment-gtc-berlin-26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/lenovo-expands-ai-library-use-cases": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/foundation-support-unicef-global-humanitarian-thematic-fund": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "news.lenovo.com/pressroom/press-releases/isg-digital-sustainability-reports": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiwynn.com/news/wiwynn-wins-two-brandon-hall-group-gold-awards-for-change-readiness-and-employee-engagement": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiwynn.com/news/wiwynn-wins-taiwans-national-sustainable-development-award-and-is-named-one-of-taiwans-top-10-sustainable-manufacturing-companies": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiwynn.com/news/wiwynn-partners-with-rewood-to-promote-campus-tree-care-resource-circularity-and-talent-development": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiwynn.com/news/wiwynn-reports-third-quarter-2026-financial-results": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "wiwynn.com/news/recap-of-wiwynn-at-ocp-global-summit-2026-scaling-ai-beyond-limits": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-introduces-mission-critical-systems-with-analytics-and-enhanced-data-protection.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/sunway-group-accelerates-secure-and-sovereign-enterprise-wide-artificial-intelligence-with-hpe.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-reports-fiscal-2026-fourth-quarter-results.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-names-jennifer-nason-to-board-of-directors.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/hpe-stacks-10-of-the-top-15-most-powerful-supercomputers-in-the-world.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-built-lux-ai-cluster-debuts-at-no-14-on-the-top500.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/our-purpose-in-action-hpe-global-day-of-service.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-addresses-industry-demand-for-scalable-hpc-solutions-with-worlds-fastest-hybrid-supercomputing-storage-and-intelligent-rack-management.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/how-can-enterprises-control-ai-token-costs-at-scale.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/royal-australasian-college-of-surgeons-targets-au21-million-in-savings-with-hpe-private-cloud.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/its-official-mercedes-amg-petronas-formula-one-team-and-driver-kimi-antonelli-win-both-the-constructors-and-drivers-championships-with-support-from-hpe.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/before-you-modernize-measure-how-hpe-cloudphysics-helps-assess-and-optimize-your-infrastructure.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/11/hpe-to-present-live-audio-webcast-of-fiscal-2026-fourth-quarter-earnings-conference-call.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/11/in-the-agentic-enterprise-resilience-means-control.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/hpe-partners-with-brentford-football-club-to-deliver-experience-first-matchdays-with-hpe-self-driving-network.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/hpe-unifies-visibility-of-premier-wired-wireless-and-sase-solutions-to-optimize-user-and-application-experiences-from-edge-to-cloud.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/10/the-cybersecurity-bottleneck-has-never-been-about-risk-detection.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/mzansi-mind-advances-south-africas-sovereign-ai-ambitions-with-hpe-infrastructure.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/10/the-hidden-security-gap-in-private-ai-lifecycle-management.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/hpe-teams-with-nvidia-to-advance-secure-agentic-ai-across-enterprises-and-industrial-environments.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/hpe-spaceborne-computer-to-power-high-performance-computing-and-ai-on-the-moon.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/press-release/2026/10/hpe-and-miami-heat-transform-kaseya-center-fan-experience-with-ai-native-wireless-connectivity-powered-by-an-hpe-self-driving-network.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "hpe.com/us/en/newsroom/blog-post/2026/10/when-software-finds-security-issues-faster-than-we-can-fix-them.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1664/dell-technologies-to-present-at-investor-conferences-in-december": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1663/dell-technologies-delivers-the-trusted-data-and-ai-infrastructure-foundation-needed-to-scale-agentic-enterprise-ai": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1662/university-of-alabama-builds-statewide-high-performance-computing-center-with-dell-technologies": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1661/dell-technologies-to-hold-conference-call-nov-24-to-discuss-third-quarter-fiscal-2027-financial-results": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1660/dell-technologies-strengthens-cybersecurity-and-resilience-across-ai-environments-identity-and-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investors.delltechnologies.com/news-events/press-releases/detail/1659/dell-technologies-advances-enterprise-agentic-ai-from-the-deskside-to-data-center-with-nvidia": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/how-to-get-involved-with-the-open-compute-project-2": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/voting-is-open-ocp-project-lead-elections": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/the-infrastructure-challenges-of-ai-data-centers-and-how-ai-could-help-manage-them": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/call-for-nominations-ocp-top-level-project-leads": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/crafting-a-winning-ocp-summit-breakout-submission-a-guide-to-collaboration-innovation-and-community-impact-2": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "opencompute.org/news/2026-ocp-global-summit-by-the-numbers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investor.marvell.com/news-events/press-releases/detail/1044/marvell-and-penguin-solutions-collaborate-to-address-data-center-ai-memory-and-accelerate-inference-at-scale": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investor.marvell.com/news-events/press-releases/detail/1043/marvell-scales-connectivity-to-address-ai-infrastructures-next-bottleneck-at-supercomputing-2026": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investor.marvell.com/news-events/press-releases/detail/1042/marvell-appoints-three-new-independent-directors-to-its-board": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-in-ai-connectivity": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-atlas-proves-ai-infrastructure-ahead-of-silicon": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-high-density-remote-power-panel-for-next-generation-ai-data-centers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-introduces-medium-voltage-power-system-to-help--ai-data-centers-connect-to-the-grid-faster-and-free-indoor-space-for-compute": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-advances-800-vdc-power-architectures-to-support-growing-ai-data-center-demands": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-and-infineon-deepen-strategic-partnership-for-critical-power-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-launches-global-ecosystem-to-advance-end-to-end-thermal-and-fluid-management-for-ai-scale-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/third-quarter-2026-earnings-release": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-completes-acquisition-of-utilityinnovation-group": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-simplifies-high-density-ai-infrastructure-deployment-across-data-center-environments": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-completes-acquisition-of-king-environmental-services-ltd.-expanding-global-fluid-management-services": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "vertiv.com/en-us/about/news-and-events/corporate-news/2026/vertiv-targets-up-to-30-more-cumulative-ai-token-output-in-first-12-months-using-nvidia-dsx-polar-deploys-approach-at-norway-site": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/canada-tackles-lab-to-fab-skills-gap": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/scaling-physical-ai-requires-more-memory-bandwidth": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/ul-217-smoke-detector-module-with-nuisance-detection": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/heronic-uses-ai-to-bring-specialized-ai-hardware-within-reach-for-small-volumes": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/cim-chips-hit-millions-shipped-actions-technology-overtakes-rivals-in-edge-ai": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/lorawan-reaches-150-million-connected-devices-with-low-power-iot": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/penguin-revives-retired-ddr4-for-ai-servers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/beyond-lithography-the-battle-for-semiconductor-manufacturing-yield": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "eetimes.com/nuvolta-technical-sharing-pcb-grounding-design-and-return-path": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/optical-analysis-of-masks-and-mirrors-for-beyond-euv-lithography": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/tuning-opto-memristive-dynamics-for-reservoir-computing-through-wafer-scale-ws2-atomic-layer-control": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/optimizing-analog-circuits-with-reinforcement-tuned-small-language-models-mit-adi-ibm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/direct-integration-of-mott-neurons-and-spintronic-memory-for-spiking-neural-networks-max-planck": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/verifier-controlled-multi-agent-ai-for-rtl-generation-repair-and-optimization-imec": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/strategic-challenges-and-options-for-nvidia": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "semiengineering.com/blog-review-nov-25-3": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "trendforce.com/presscenter/news/20261130-13330.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "trendforce.com/presscenter/news/20261127-13327.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "trendforce.com/presscenter/news/20261126-13324.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "trendforce.com/presscenter/news/20261125-13321.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "trendforce.com/presscenter/news/20261124-13318.html": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/ram/best-ram-memory-deals-ddr5-ddr4-2026-discount": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/nab-a-fast-roomy-crucial-p510-pcie-5-0-with-2-tb-of-storage-for-usd45-off-just-what-you-need-for-a-collection-of-ever-larger-games": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/crucials-2tb-pcie-4-0-ssd-is-the-least-expensive-2tb-gen4-ssd-available-right-now-expand-update-your-pc-storage-with-the-e100-for-only-usd249-during-cyber-monday-deals": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/software/vpn/the-best-vpn-deals-2026-online-privacy": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/networking/routers/best-wi-fi-router-deals-2026-wifi-7-6-6e-mesh": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/tech-industry/data-centers/google-continues-belgium-data-center-construction-without-permit-strike-two-from-googles-earlier-illegal-tree-cutting-in-finland": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/ssds/samsung-to-reveal-500-plus-layer-nand-with-1-5tb-per-die-in-february-50-percent-more-capacity-per-chip-and-21-percent-faster-i-o-than-its-400-plus-layer-design": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/upgrade-your-home-network-for-usd6-99-with-this-5-port-network-switch-the-cheapest-ever-gigabit-ethernet-unmanaged-switch-is-61-percent-off-ends-today": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/ssds/rapid-4tb-gen5-ssd-plunges-27-percent-in-new-weekend-sale-now-16-cents-per-gb-sandisk-optimus-gx-pro-8100-just-usd689": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/3d-printing/maker-designs-a-working-3d-printed-pocket-watch-packs-a-tunable-escapement-glow-in-the-dark-dial-and-clear-exhibition-windows": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/live/news/best-cyber-monday-2026-3d-printer-deals": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/tech-industry/drones/russian-firm-deploys-brain-implanted-pigeons-as-remote-controlled-biodrones-with-cameras-pigeons-offer-hours-long-aerial-photography-services-without-drone-permits": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/live/news/best-cyber-monday-tech-deals-2026": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/pc-components/cpus/intels-flagship-core-i9-14900k-drops-to-all-time-low-price-of-usd359-99-deal-on-raptor-lake-refresh-cpu-beats-previous-best-by-usd40": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/tech-industry/artificial-intelligence/north-korea-shows-off-new-fountain-of-wisdom-ai-chatbot-homegrown-llm-bans-socio-political-queries-and-warns-users-they-are-fully-responsible-for-consequences": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "tomshardware.com/tech-industry/led-embedded-credit-cards-light-up-when-you-tap-an-nfc-reader-samples-of-these-led-infused-bank-cards-will-be-shown-at-trustech-in-paris-this-week": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355350/nvidia-makes-gpu-location-checks-mandatory-for-non-us-ai-cloud-providers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355344/portal-2-source-code-leaks-online-with-remnants-of-half-life-2-episode-three": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355342/ai-assisted-open-source-nvidia-driver-boosts-linux-gpu-performance-by-up-to-23": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355341/bethesda-insists-elder-scrolls-6-sentinel-isnt-delayed-we-are-where-we-planned-to-be": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355338/more-phantom-blade-zero-content-in-development-following-resounding-commercial-success": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355333/leaker-says-ryzen-air-is-amds-name-for-low-power-medusa-point-parts": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355331/arc-raiders-gets-permanent-pve-mode-in-december-update-after-overwhelming-community-demand": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355329/enermax-lists-spg-i-850-w-sfx-power-supply-series": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355327/zensmu-launches-for-amd-ryzen-overclocking-on-linux": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355324/amd-radeon-960m-and-940m-igpu-leaked-benchmarks-reveal-promising-performance": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355323/silicon-motion-joins-nvidia-mgx-ai-factory-ecosystem": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355321/silverstone-launches-hela-3200rz-psu-with-quad-12v-2x6-connectors": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355319/corsair-and-nvidia-announce-collaboration-to-deliver-enterprise-xr-and-ai-infrastructure": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355311/jagex-confirms-runescape-account-breach": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355306/ea-was-working-on-an-open-world-star-wars-game-orca-gameplay-footage-leaked": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355302/little-nightmares-iii-developer-planning-2-5d-horror-adventure-game-built-on-dread-vulnerability-and-unease": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355294/tsmc-sees-most-chipmakers-bypassing-a16-on-the-way-to-a14": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355292/intels-arc-b580-listed-for-usd-599-99-on-newegg-amid-end-of-life-rumors": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355290/intels-12-p-core-razor-lake-chip-reportedly-gets-120-mb-of-bllc": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355289/dram-prices-may-level-off-in-late-2027-before-dropping-in-2028": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355279/intel-moon-lake-and-wildcat-lake-refresh-compute-tile-sizes-leaked": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355286/warframes-tau-expansion-is-big-enough-to-be-a-sequel-and-lands-on-december-9": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355285/eas-iron-man-game-could-be-revealed-at-the-game-awards": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/354886/revopoint-launches-miraco-2-on-kickstarter-scan-in-one-create-with-agents": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355280/linux-mint-27-goes-wayland-overhauls-system-apps-and-officially-fixes-hibernation": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355271/hollow-knight-silksong-sea-of-sorrow-free-dlc-gets-december-release-date": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355276/intel-names-raptor-lake-s-next-alongside-bartlett-lake-s-in-new-driver-update": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355269/kiwi-ears-launches-the-usd-30-marcato-iems-tuned-for-vocals": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355267/qnap-introduces-ts-hx65u-rackmount-zfs-nas-e1-s-ssd-hybrid-storage": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355261/limited-demand-visibility-and-growing-supply-chain-caution-heighten-risk-of-dram-contract-price-declines-in-2028": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355256/rockstar-union-vote-fails-with-75-of-employees-against-union-recognition": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355249/microsoft-cuts-memory-utilization-in-windows-11-in-response-to-rampocalypse": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355254/sony-patent-describes-a-controller-button-for-swapping-graphics-settings-mid-game": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355250/kioxia-and-nvidia-collaborate-to-expand-effective-high-bandwidth-memory-capacity-with-ssds": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355236/alphacool-launches-full-tower-apex-distro-plate-nv9-mkii": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355234/kioxia-announces-gp2-super-high-iops-ssd-series": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355230/intel-razor-lake-ax-mop-chip-pictured-with-four-lp5x-memory-pads-memory-not-included": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355223/windows-server-2028-wont-run-32-bit-apps-out-of-the-box": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355221/no-mans-sky-gets-fsr-4-in-latest-update": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355220/ubuntu-details-ai-desktop-integration-optional-local-first-privacy-and-security-by-design": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/354429/which-water-filter-is-right-for-you-waterdrop-filters-black-friday-picks-for-different-needs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355196/nvidia-cuts-rtx-50-series-supply-as-rtx-60-series-faces-possible-delay-per-reports": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355210/sk-hynix-to-start-3d-dram-production-in-2031": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355199/samsung-and-sk-hynix-to-license-ymtcs-xtacking-technology": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355208/iiyama-launches-prolite-xcb4994dqsu-b1-49-inch-curved-dual-qhd-monitor": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355205/seoul-semiconductor-enables-beyond-oled-picture-quality-with-lcd": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355202/samsung-display-makes-strategic-push-into-next-generation-ultra-small-microled-technology": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355201/qnap-launches-2u-12-inch-short-depth-8-bay-hdd-nas-ts-h1065eu-ts-h1065eu-rp": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355194/amd-wants-to-ray-trace-large-dynamic-worlds-with-reusable-parts": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355197/kioxia-to-showcase-xl-flash-generation-3-technology-the-next-generation-low-latency-high-performance-flash-memory-for-ai": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355195/intel-core-ultra-4000-nova-lake-s-preliminary-specs-leaked": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355192/cuts-to-chinese-csp-demand-expecting-to-slow-memory-industry-revenue-growth-in-2027": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355187/heroic-launcher-3-0-gets-steam-and-itch-io-support-and-ui-overhaul": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "techpowerup.com/355189/samsung-doubles-down-on-v9-nand-in-china": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/gmktec-evo-x5-pro-review-192gb-amd-gorgon-halo-arrives-with-10gbe": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/dell-pro-p3426wev-usb-c-hub-webcam-monitor-review": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/jetkvm-mini-w-review-a-simple-and-small-wireless-external-kvm-device": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/kioxia-gp2-series-ssd": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "servethehome.com/supermicro-sys-e103-14p-h-fanless-panther-lake-review": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/hpe-nonstop-compute-x6-intel-xeon-6-t40-t50-t90": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/microsoft-ignite-2026-azure-agentic-operations-arm-mcp-server-sre-agent": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/kioxia-gp2-ssd-18-million-iops-xl-flash-gen-3": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/review/dell-pro-precision-with-gb10-review-64gb-vs-128gb": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/proxmox-ve-9-3-cluster-wide-san-management-lvm-snapshots": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/podcast/podcast-158-dapustor-roger-peene-512tb-ssd-scm-pcie-gen6-sc26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/aws-reinvent-2026-intel-xeon-inference-local-cloud-workspaces-sessions": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/highpoint-pae-bundles-external-rtx-pro-blackwell-gpu-pcie-gen5-x16-copprlink": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/renda-nova8-eight-600w-rtx-pro-6000-gpus-4u-self-contained-liquid-cooling": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/podcast/podcast-157-quantum-skip-levens-scalar-i7-raptor-lto-10-sc26": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/dell-powerrack-for-networking-nscale-ir9148-sn6600-ld-liquid-cooled": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/graid-vroc-amd-epyc-february-2027-linux-raid-1-boot": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/highpoint-rocket-9500a-intel-e810-100gbe-25gbe-nics": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/amd-rocm-10-2-hipfile-pytorch-lvm-mdraid-aiter-ryzen": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/sc26-roundup-top500-aic-msi-marvell-compal": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/hammerspace-data-system-open-flash-platform-ofp-dpu-flash-xsight-e1": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/microchip-flashtec-nvme-4016-controller-features-16-nand-channels-and-over-14-gb-s": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/dell-powermaxos-10-5-powerpath-cyber-detect-opentelemetry-nvme-tcp": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/ddn-exascaler-7-software-defined-lustre-ai2200-qualified-servers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/review/asus-proart-gr1x-review": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/minio-announces-aistor-memory-is-ga-and-datadog-byoc-lakehouse-certification": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/ssstc-pq2-industrial-qlc-ssd-bics-flash-8-pcie-gen4-m2-2280-2230": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/qnap-es1686adc-3u-16-bay-sas-u3-nvme-dual-controller-zfs-array": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/ibm-fermilab-nvidia-quantum-co-design-platform-slurm-qrmi-fe4s4-79x": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/hpe-lux-ai-cluster-top500-no-14-220-79-petaflops-ornl-genesis-mission": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/nvidia-sc26-rubin-hpc-gpu-vera-cpu-hpc-rack-nemotron-for-science-quantum": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "storagereview.com/news/cornelis-cn6000-800g-omni-path-supernic-switch": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/828.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/827.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/825.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/823.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/800.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/822.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/821.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/820.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/819.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/816.htm": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/815.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/813.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/808.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/807.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/803.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/802.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/801.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/799.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/798.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/794.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/754.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/791.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/789.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/787.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/786.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/782.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/776.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/774.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/773.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/772.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/771.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/770.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/769.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/768.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/765.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ithome.com/1/034/763.htm": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/11/new-cold-plates-cool-amd-socket-sp5-ai-and-hpc-processors": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/11/araymond-introduces-next-generation-uqds-for-data-center-liquid-cooling": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/11/thermal-management-of-high-bandwidth-memory-stacks-in-ai-accelerators-under-direct-liquid-cooling": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/11/accelerating-innovation-a-formula-student-racing-success-story": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/10/sensata-technologies-introduces-ultrasonic-flow-sensors-designed-for-ai-driven-data-center-cooling-systems": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "electronics-cooling.com/2026/10/latent-thermal-energy-storage-for-pulsed-power-electronics-cooling": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "teconnectivity.mediaroom.com/2026-11-12-TE-Connectivity-invests-in-New-York-State-R-D-and-manufacturing-facility-to-develop-next-generation-optical-connectivity-products": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "teconnectivity.mediaroom.com/2026-10-28-TE-Connectivity-delivers-12-sales-increase-and-over-20-EPS-growth-in-fiscal-fourth-quarter": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "teconnectivity.mediaroom.com/2026-10-21-TE-Connectivity-CEO-to-present-at-the-Baird-2026-Global-Industrials-Conference": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/29I70479499C109.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/30I70479644C101.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/30I70479643C501.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/30I70479654C108.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/30I70479589C1202.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "se.com/ww/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-Nestl%C3%A9-collaborate-to-cut-factory-climatecontrol-energy-use-6b09575143f93fbc9402b913": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "ebg.inventec.com/en/news/Press%20Release/2026/126": {
+      "firstDiscoveredAt": "2026-12-01T02:49:00.000Z",
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/orange-secures-800m-financing-for-belgian-fiber-deployment": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/microchip-technology-to-spin-out-data-center-unit-into-standalone-company-dubbed-pmcs": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/granite-attracts-16-million-backing-from-danish-sovereign-investment-fund": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/sns-telecom-it-private-4g5g-networks-hit-9600-worldwide": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/opinions/from-servers-to-racks-how-agentic-ai-is-reshaping-data-centers": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/analysis/cool-britannia-chatting-chips-with-uk-semiconductor-centre-ceo-andy-mclean": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/latos-proposes-120m-ai-data-center-in-cumbria-uk": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/core-scientific-closes-1-billion-credit-agreement": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/arks-2bn-data-center-scheme-in-watford-uk-rejected-by-planners": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/viettel-singtel-begin-construction-of-2500km-vts-subsea-cable": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/300mw-data-center-and-energy-campus-proposed-outside-newcastle-australia": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/ai-data-centers-force-network-operators-to-wait-up-to-18-months-for-equipment": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/orange-suffers-data-center-fire-in-france-no-reported-impact-to-operations": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/iron-mountain-breaks-ground-on-second-data-center-at-chennai-campus-india": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/keppel-breaks-ground-on-60mw-data-center-outside-seoul-south-korea": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/eia-opens-consultation-on-mandatory-data-center-energy-reporting-in-us-market": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/verizon-in-talks-over-6bn-acquisition-of-fiber-provider-fidium-report": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/south-koreas": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/uk-national-supercomputer-archer2-shutdown-despite-replacement-system-not-expected-until-2028": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "datacenterdynamics.com/en/news/gpx-global-systems-to-sell-egyptian-data-center-portfolio-for-145m": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
+    },
+    "auto.gasgoo.com/news/202611/30I70479327C1207.shtml": {
+      "firstDiscoveredAt": null,
+      "lastSeenAt": "2026-12-01T02:49:00.000Z"
     }
   }
 }
