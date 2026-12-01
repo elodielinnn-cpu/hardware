@@ -40,13 +40,13 @@ const review = (extra = {}) => ({
 
 const prepared = makeFullPacket(a, [launch], profile, new Set());
 assert.equal(validateFullDecision(a, prepared, outputFor(launch), profile).state, 'eligible');
-assert.equal(validateFullDecision(a, prepared, outputFor(launch, {citations:[citation('action','A fabricated quote about shipping')]}), profile).reason, 'missing_bound_action');
+assert.equal(validateFullDecision(a, prepared, outputFor(launch, {citations:[citation('action','A fabricated quote about shipping')]}), profile).reason, 'missing_action_evidence');
 assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).proof.businessId, 'coolant_distribution_unit');
 const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'shipped',
   citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);
 assert.equal(independent.event.stage,'published');
 assert.equal(independent.proof.citations.length,1);
-assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','announced')]}),profile).reason,'missing_bound_action');
+assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','announced')]}),profile).reason,'missing_action_evidence');
 assert.equal(validateFullDecision(a, makeFullPacket(a,[planned],profile,new Set()), outputFor(planned,{kind:'capacity_change'}), profile).event.stage, 'planned');
 const opinion = {...a,sourceUrl:'https://example.com/opinions/connections'};
 assert.equal(validateFullDecision(opinion, makeFullPacket(opinion,[guidance],profile,new Set()), outputFor(guidance,{subject:'The author',object:'coolant distribution units',kind:'engineering_result'}), profile).reason, 'technical_reference_without_new_milestone');
@@ -111,4 +111,39 @@ const coolingRun = await runFullReview(review({fresh:[filing],bodies:{filing:{re
 assert.equal(coolingRun.store.fullIntake.filing.httpStatus,429);
 assert.equal(coolingRun.sourceStats.sec_edgar.request_failed,1);
 await runFullReview(review({fresh:[filing],store:coolingRun.store,resolveFiling:()=>assert.fail('Unexpected early retry')}));
+const marked = launch.replace('Delta','Delta™');
+assert.equal(validateFullDecision(a,makeFullPacket(a,[marked],profile,new Set()),outputFor(marked),profile).state,'eligible');
+const cross = 'The maintenance team said routine checks continued.';
+const wrongLink = validateFullDecision(a,makeFullPacket(a,[cross,launch],profile,new Set()),outputFor(cross,{
+  citations:[citation('action',cross),citation('object',launch,'p2')]
+}),profile);
+assert.notEqual(wrongLink.state,'eligible');
+
+const newRun = await runFullReview(review({fresh:[a,c],previous:[c],store:{fullIntake:{
+  c:{state:'retry',url:'example.com/c',firstSeen:'2026-11-29T10:00:00Z',publishedAt:c.publishedAt,article:c}
+}},limit:2,bodies:{a:{paragraphs:[launch],reason:'extraction_failed'},c:[ship]},
+request:async(packet,_budget,_attempt,supplement)=>{
+  assert.equal(packet.candidateId,'a');
+  const response = supplement ? outputFor(launch) : outputFor(launch,{citations:[citation('action','not in the article')]});
+  return {finishReason:'STOP',rawContent:JSON.stringify(response)};
+}}));
+assert.deepEqual(newRun.selected.map(x=>x.attemptKind),['initial','supplement']);
+assert.equal(newRun.sourceStats.specialist.extraction_failed,0);
+assert.equal(newRun.sourceStats.specialist.firstDiscovered,1);
+assert.equal(newRun.sourceStats.specialist.newAdmitted,1);
+assert.equal(newRun.sourceStats.specialist.firstDiscoveredApproved,1);
+assert.equal(newRun.sourceStats.specialist.reviewDeferred,1);
+assert.equal(newRun.summary.supplements,1);
+assert.equal(newRun.usage.requests,2);
+
+const issuer = {...a,companies:['Acme'],sourceId:'sec_edgar'};
+const disclosure = ['Acme reports financial results for the quarter ended September 30.',
+  'AI server revenue increased 29% year over year, with confirmed orders reaching $1 billion.'];
+const disclosed = outputFor(disclosure[1],{recommendation:'observation',subject:'Acme',
+  object:'AI server revenue',object_type:'server revenue',kind:'market_shift',business_id:'',
+  citations:[citation('action',disclosure[1],'p2')]});
+assert.equal(validateFullDecision(issuer,makeFullPacket(issuer,disclosure,profile,new Set(['sec_edgar']),
+  {kind:'filing',url:'https://www.sec.gov/Archives/test'}),disclosed,profile).state,'eligible');
+assert.equal(validateFullDecision(issuer,makeFullPacket(issuer,disclosure,profile,new Set(['sec_edgar'])),
+  disclosed,profile).reason,'missing_subject_evidence');
 console.log('Full-text review regression checks passed.');

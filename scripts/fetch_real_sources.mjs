@@ -157,6 +157,7 @@ const watchlist = [
   { ticker: "DELL", cik: "0001571996", company: "Dell", industry: "数据中心硬件" },
   { ticker: "HPE", cik: "0001645590", company: "HPE", industry: "数据中心硬件" },
   { ticker: "SMCI", cik: "0001375365", company: "Supermicro", industry: "数据中心硬件" },
+  { ticker: "APH", cik: "0000820313", company: "Amphenol", industry: "核心零部件" },
   { ticker: "MU", cik: "0000723125", company: "Micron", industry: "核心零部件" }
 ];
 
@@ -443,6 +444,18 @@ const editorialRssSources = [
     fallbackIndustry: "汽车电子", limit: 8
   },
   {
+    sourceId: "inventec_server_news", sourceName: "Inventec Enterprise Business Group",
+    feedUrls: ["https://ebg.inventec.com/en/news"], discoveryType: "html",
+    articleUrlPattern: /^https:\/\/ebg\.inventec\.com\/en\/news\/Press%20Release\/20\d{2}\/\d+$/i,
+    cardListing: true, fallbackIndustry: "数据中心硬件", limit: 8
+  },
+  {
+    sourceId: "ase_press", sourceName: "ASE Press Room",
+    feedUrls: ["https://ase.aseglobal.com/"], discoveryType: "html",
+    articleUrlPattern: /^https:\/\/ase\.aseglobal\.com\/press-room\/[\w-]+\/?$/i,
+    fallbackIndustry: "核心零部件", limit: 6
+  },
+  {
     sourceId: "lear_news", sourceName: "Lear",
     feedUrls: ["https://www.lear.com/newsroom"], discoveryType: "html",
     articleUrlPattern: /lear\.com\/newsroom\/[^?#]+/i,
@@ -499,6 +512,8 @@ const sourceWeights = {
 };
 
 const sourceCategories = {
+  inventec_server_news: "official",
+  ase_press: "official",
   nvidia_newsroom: "official",
   supermicro_newsroom: "official",
   lenovo_press: "official",
@@ -2349,6 +2364,16 @@ function normalizeListingTitle(value) {
 }
 
 function parseHtmlListingLinks(html, sourceConfig) {
+  if (sourceConfig.cardListing) {
+    return html.split(/<div class="news-list">/iu).slice(1).flatMap(card=>{
+      const href = card.match(/<a[^>]+href="([^"]+)"/iu)?.[1];
+      const date = decodeHtml(card.match(/<div class="date[^"]*">([^<]+)</iu)?.[1] || "");
+      const title = normalizeListingTitle(card.match(/<div class="news-title[^"]*">([^<]+)</iu)?.[1] || "");
+      const link = href ? new URL(href,sourceConfig.feedUrls[0]).href : "";
+      if (!title || !sourceConfig.articleUrlPattern.test(link)) return [];
+      return [{title,link,publishedAt:toDateString(date.replace(/\./gu,"")),description:""}];
+    }).slice(0,sourceConfig.discoveryLimit || 8);
+  }
   const candidates = [];
   for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     let link;
@@ -2668,7 +2693,7 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
 
   if (v3Enabled && process.env.NEWS_FULL_REVIEW_BODIES) {
     article._reviewSourceSummary = publicSummary(item.title,item.description);
-    article._reviewBodyFailure = inputFailure(article._v3DetailError,detailAttempted);
+    article._reviewBodyFailure = bodyEvidence.length ? "" : inputFailure(article._v3DetailError,detailAttempted);
   }
   if (v3Enabled && bodyEvidence.length) article.bodyEvidence = bodyEvidence;
   if (v3Enabled) article.evidenceAvailability = bodyStatus === "full_text" ? "full_text" : "summary_only";
@@ -2685,6 +2710,10 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
 }
 
 function normalizeArticleBodyHtml(html, sourceId) {
+  if (sourceId === "inventec_server_news") {
+    const body = html.match(/<div\b[^>]*class=["']txt-editor pt-3[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+    if (body) return `<article>${body}</article>`;
+  }
   const articleHtml = sourceId === "cfol_news"
     ? html.match(/<div\b[^>]*class=["']news_text["'][^>]*>([\s\S]*?)<div\b[^>]*class=["']news_kw\b/i)?.[1]
     : null;
@@ -4883,7 +4912,7 @@ async function main() {
     const relatedSources = ["light_reading","lightwave_data_center","data_center_dynamics","datacenter_dynamics",
       "electronics_cooling","storagereview","gasgoo","wiring_harness_news","semiconductor_engineering",
       "data_center_frontier","cabling_installation","cfol_news","trendforce_news","supermicro_newsroom",
-      "vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news","sec_edgar"];
+      "inventec_server_news","ase_press","vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news","sec_edgar"];
     const reviewBodies = Object.fromEntries(dedupedArticles.map(article=>[
       article._candidateId || createCandidateId(article), {
         paragraphs:article.evidenceAvailability==="full_text" ? article.bodyEvidence || [] : [],
@@ -4897,7 +4926,9 @@ async function main() {
         title,publishedAt,sourceId,sourceUrl,bodyEvidence
       }));
     await fs.writeFile(process.env.NEWS_FULL_REVIEW_BODIES,JSON.stringify({
-      generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies, alternatives
+      generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies, alternatives,
+      discovery:observedArticles.map(a=>({candidateId:a._candidateId || createCandidateId(a),
+        sourceId:a.sourceId,url:a.sourceUrl,publishedAt:a.publishedAt}))
     }),"utf8");
   }
   await fs.writeFile(outputPath, file, "utf8");

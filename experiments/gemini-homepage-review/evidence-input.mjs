@@ -27,10 +27,25 @@ function filingLink(value) {
   } catch { return null; }
 }
 
+function filingTableRows(html) {
+  return [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/giu)].flatMap(([,table])=>{
+    const cells = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/giu)].map(([,row])=>
+      [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/giu)].map(([,cell])=>clean(cell)).filter(Boolean));
+    const headerIndex = cells.findIndex(row=>row.some(cell=>/quarter|year ended|months ended|guidance|fiscal/iu.test(cell)));
+    if (headerIndex<0) return [];
+    const header = cells[headerIndex].join(' | ');
+    return cells.slice(headerIndex+1).filter(row=>row.some(cell=>/\d/u.test(cell))
+      && /server|data center|infrastructure|backlog|capital expenditure|order|guidance/iu.test(row[0] || ''))
+      .map(row=>header+' || '+row.join(' | ')).slice(0,12);
+  });
+}
+
 function filingParagraphs(html) {
   const prose = html.replace(/<(?:script|style|ix:header|table)\b[^>]*>[\s\S]*?<\/(?:script|style|ix:header|table)>/giu,' ');
-  return [...new Set(prose.split(/<\/(?:div|p|li)>/iu).map(clean).filter(p=>p.length>=65))]
+  const paragraphs = prose.split(/<\/(?:div|p|li)>/iu).map(clean).filter(p=>p.length>=65)
     .filter(p=>!/^\s*(?:check the appropriate box|securities registered pursuant|indicate by check mark)\b/iu.test(p));
+  const tables = filingTableRows(html);
+  return [...new Set([...paragraphs.slice(0,5),...tables,...paragraphs.slice(5)])];
 }
 
 export async function fetchFilingEvidence(article,fetchImpl,now) {

@@ -1,6 +1,6 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
 import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
-  validateFullDecision, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
+  validateFullDecision, canSupplement, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
 import { addAlternative, matchingAlternative } from './evidence-input.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
@@ -8,10 +8,28 @@ const pending = new Set(['pending','needs_evidence','retry','budget']);
 const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
 
-export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], resolveFiling, profile, relatedSources,
+export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
   request, now, limit = 12, inputBudget = 50000, outputBudget = 3000}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
+  const capturedAt = new Date(collectionAt || now).toISOString();
+  const knownOld = new Set([...previous.map(slug),...byUrl.keys()]);
+  const firstDiscovery = new Map(Object.entries(store?.firstDiscovery || {}));
+  const discoveryRows = discovery.length ? discovery : fresh.map(a=>({...a,url:a.sourceUrl,candidateId:candidateIdentity(a)}));
+  const queueIndex = new Map(queue.items.map(q=>[q.candidateId,q]));
+  const newlyObserved = new Set();
+  for (const row of discoveryRows) {
+    const url = canonicalUrl(row.url) || row.candidateId;
+    if (!url || firstDiscovery.has(url)) continue;
+    const queuedAt = queueIndex.get(row.candidateId)?.firstDeferredAt;
+    const firstDiscoveredAt = knownOld.has(url) ? null : queuedAt && queuedAt<capturedAt ? null : capturedAt;
+    firstDiscovery.set(url,{firstDiscoveredAt,lastSeenAt:capturedAt});
+    if (firstDiscoveredAt) newlyObserved.add(url);
+  }
+  for (const row of discoveryRows) {
+    const saved = firstDiscovery.get(canonicalUrl(row.url) || row.candidateId);
+    if (saved) saved.lastSeenAt=capturedAt;
+  }
   const output = new Map(fresh.map(a=>[candidateIdentity(a),{...a,showByDefault:false}]));
   const pinned = new Map();
   const previousFinal = new Set((store?.reviews || []).filter(record=>record.status==='completed'
@@ -48,7 +66,6 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     if (article.showByDefault && article.v3Audit?.retainedReviewedSnapshot && articleInWindow(article,now)
       && !pinned.has(candidateIdentity(article)) && ![...pinned.values()].some(old=>slug(old)===slug(article))) pin(article);
   }
-  const queueIndex = new Map(queue.items.map(q=>[q.candidateId,q]));
   const comparisonQueue = new Map(queueIndex);
   const batch = new Map(fresh.map(a=>[candidateIdentity(a),a]));
   for (const [id,state] of ledger) {
@@ -59,7 +76,11 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   let filingRequests=0;
   const sourceStats = {};
   const counter = id => sourceStats[id] ||= {candidates:0,fullBody:0,sufficientSummary:0,summaryAvailable:0,alternateSource:0,
-    sent:0,newApproved:0,filingIndexesSeen:0,index_only:0,request_failed:0,extraction_failed:0,evidence_insufficient:0};
+    sent:0,newApproved:0,filingIndexesSeen:0,index_only:0,filingDeferred:0,request_failed:0,extraction_failed:0,
+    evidence_insufficient:0,reviewDeferred:0,supplementRequests:0,firstDiscovered:0,newWithEvidence:0,newSent:0,
+    newAdmitted:0,newHistoricalDuplicates:0,firstDiscoveredApproved:0};
+  const discoverySources = new Map(discoveryRows.map(row=>[canonicalUrl(row.url) || row.candidateId,row.sourceId]));
+  for (const url of newlyObserved) counter(discoverySources.get(url)).firstDiscovered++;
   const ready = [];
   const diagnostics = [];
   const update = (id,entry,state,reason,extra={}) => {
@@ -77,23 +98,26 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     if (!id || !articleInWindow(article,now) || pinned.has(id)) continue;
     const previousEntry = ledger.get(id) || byUrl.get(slug(article));
     const q = queueIndex.get(id);
+    const isNew = newlyObserved.has(slug(article));
+    const stats = counter(article.sourceId);
     const entry = {url:slug(article),publishedAt:article.publishedAt,
-      firstSeen:previousEntry?.firstSeen || q?.firstDeferredAt || now.toISOString(),article};
+      firstSeen:previousEntry?.firstSeen || q?.firstDeferredAt || capturedAt,
+      firstDiscoveredAt:firstDiscovery.get(slug(article))?.firstDiscoveredAt ?? null,isNew,article};
     const publishedUrl = [...pinned.values()].find(old=>slug(old)===entry.url);
     if (publishedUrl && !ledger.has(id)) {
+      if (isNew) stats.newHistoricalDuplicates++;
       update(id,entry,'duplicate','matched_published_url',{duplicateOf:publishedUrl.sourceUrl});
       continue;
     }
     if ((previousEntry && !pending.has(previousEntry.state)) || (!store?.fullIntake && previousFinal.has(id))) continue;
     if (hardExcluded(article)) { update(id,entry,'archive','excluded_content'); continue; }
-    const stats = counter(article.sourceId);
     stats.candidates++;
     const snapshot = q?.articleSnapshot;
     const cached = snapshot?.id===article.id && slug(snapshot)===slug(article) ? snapshot : null;
     const supplied = Array.isArray(bodies[id]) ? {paragraphs:bodies[id]} : bodies[id] || {};
     let body = supplied.paragraphs?.length ? supplied.paragraphs : cached?.bodyEvidence || [];
     let input = {kind:'body',url:article.sourceUrl};
-    let reason = supplied.reason || (q?.lastError?'request_failed':cached?'extraction_failed':'evidence_insufficient');
+    let reason = body.length ? '' : q?.lastError ? 'request_failed' : supplied.reason || (cached?'extraction_failed':'evidence_insufficient');
     let nextAttemptAt = previousEntry?.nextAttemptAt;
     let httpStatus = previousEntry?.httpStatus;
     if (!body.length && retryCooling(previousEntry,now)) reason = previousEntry.reason;
@@ -109,7 +133,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
         reason = document.reason;
         nextAttemptAt = document.nextAttemptAt;
         httpStatus = document.httpStatus;
-      }
+      } else { stats.filingDeferred++; }
     }
     if (!body.length && reason==='request_failed') {
       const alternate = matchingAlternative(article,aliases);
@@ -137,6 +161,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if (input.kind!=='summary') {
       stats.fullBody++;
+      if (isNew) stats.newWithEvidence++;
       if (input.kind==='alternate') stats.alternateSource++;
     }
     const prepared = makeFullPacket(article,body,profile,relatedSources,input);
@@ -148,26 +173,35 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     if (input.kind!=='summary') {
       comparisonQueue.set(id,{candidateId:id,articleSnapshot:{...article,bodyEvidence:body}});
     }
-    ready.push({id,article,entry,prepared,stats,input});
+    ready.push({id,article,entry,prepared,stats,input,isNew});
   }
-  ready.sort((a,b)=>a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
+  ready.sort((a,b)=>Number(b.isNew)-Number(a.isNew) || a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
 
   const results = [];
   const selected = [];
   let requests=0,inputTokens=0,outputTokens=0,completed=0,providerStopped=false;
-  for (const c of ready) {
+  const supplementQueue = [];
+  const historicalUrls = new Set([...pinned.values()].map(article=>article.sourceUrl));
+  let supplements=0;
+  while (ready.length || supplementQueue.length) {
+    const c = supplementQueue.length && (requests>=Math.max(0,limit-2) || !ready[0]?.isNew)
+      ? supplementQueue.shift() : ready.shift();
     const decided = byUrl.get(c.entry.url);
     if (decided && !pending.has(decided.state)) continue;
     const estimated = JSON.stringify(c.prepared.packet).length + 2400;
     if (providerStopped || requests>=limit || inputTokens+estimated>inputBudget || outputBudget-outputTokens<320) {
+      if (c.supplement) continue;
+      c.stats.reviewDeferred++;
       update(c.id,c.entry,'budget',providerStopped ? 'provider_stopped' : 'run_budget');
       continue;
     }
     requests++;
-    c.stats.sent++;
+    if (c.supplement) { supplements++; c.stats.supplementRequests++; }
+    else { c.stats.sent++; if (c.isNew) c.stats.newSent++; }
     selected.push({candidateId:c.id,title:c.article.title,url:c.article.sourceUrl,firstSeen:c.entry.firstSeen,
+      firstDiscoveredAt:c.entry.firstDiscoveredAt,isNew:c.isNew,attemptKind:c.supplement?'supplement':'initial',
       bodyHash:c.prepared.hash,evidenceSource:c.input,paragraphs:c.prepared.packet.paragraphs.length,range:c.prepared.range});
-    const response = await request(c.prepared.packet,Math.min(1100,outputBudget-outputTokens),requests);
+    const response = await request(c.prepared.packet,Math.min(1100,outputBudget-outputTokens),requests,c.supplement);
     inputTokens += response.usage?.inputTokens || 0;
     outputTokens += response.usage?.outputTokens || 0;
     let modelOutput;
@@ -176,30 +210,39 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if (!modelOutput) {
       const reason = response.error?.type || (response.finishReason==='STOP' ? 'invalid_json' : response.finishReason) || 'empty_response';
-      update(c.id,c.entry,'retry',reason);
+      if (!c.supplement) update(c.id,c.entry,'retry',reason);
       results.push({candidateId:c.id,status:'failed',reason,httpStatus:response.error?.status || null});
       if ([400,401,403,404,429].includes(response.error?.status)) providerStopped=true;
       continue;
     }
     const decision = validateFullDecision(c.article,c.prepared,modelOutput,profile);
     if (decision.state==='invalid_response') {
-      update(c.id,c.entry,'retry',decision.reason);
+      if (!c.supplement) update(c.id,c.entry,'retry',decision.reason);
       results.push({candidateId:c.id,status:'failed',reason:decision.reason});
       continue;
     }
     completed++;
-    const result = {candidateId:c.id,status:'completed',modelOutput,decision:decision.reason || decision.state,verified:decision.verified};
+    const result = {candidateId:c.id,status:'completed',attemptKind:c.supplement?'supplement':'initial',modelOutput,decision:decision.reason || decision.state,verified:decision.verified};
     results.push(result);
     if (decision.state!=='eligible') {
+      if (!c.supplement && c.isNew && supplements+supplementQueue.length<2
+        && ['focus','observation'].includes(modelOutput.recommendation) && modelOutput.facts?.length
+        && canSupplement(decision.reason)) {
+        supplementQueue.push({...c,supplement:{reason:decision.reason,output:modelOutput}});
+      }
+      if (c.supplement) continue; // Keep the first verified outcome if a supplement cannot repair it.
       if (decision.state==='needs_evidence') c.stats.evidence_insufficient++;
       update(c.id,c.entry,decision.state,decision.reason,{inputKind:c.input.kind});
       continue;
     }
-    if (c.input.kind==='summary') c.stats.sufficientSummary++;
+    if (c.supplement) c.stats.evidence_insufficient--;
+    if (c.input.kind==='summary') { c.stats.sufficientSummary++; if (c.isNew) c.stats.newWithEvidence++; }
+    if (c.isNew) c.stats.newAdmitted++;
     const approved = approveArticle(c.article,decision,now);
     if (!approved) { update(c.id,c.entry,'needs_evidence','no_publishable_summary'); continue; }
     const deduped = compareNewAdmission(approved,[...pinned.values()],{items:[...comparisonQueue.values()]});
     if (deduped.state!=='approved') {
+      if (c.isNew && deduped.state==='duplicate' && historicalUrls.has(deduped.duplicateOf)) c.stats.newHistoricalDuplicates++;
       update(c.id,c.entry,deduped.state,'matched_existing_event',{duplicateOf:deduped.duplicateOf});
       const original = output.get(c.id);
       if (original) output.set(c.id,{...original,v3Audit:{...original.v3Audit,homepageDuplicateOf:deduped.duplicateOf}});
@@ -210,12 +253,14 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     update(c.id,c.entry,'approved',decision.proof.tier,{eventKey:decision.proof.key});
     c.stats.newApproved++;
+    if (c.isNew) c.stats.firstDiscoveredApproved++;
     pin(approved);
   }
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
-  return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake},
+  return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake,
+      firstDiscovery:Object.fromEntries([...firstDiscovery].filter(([,entry])=>Date.parse(entry.lastSeenAt)>=now.getTime()-60*86400000))},
     selected,results,diagnostics,sourceStats,
-    summary:{selected:requests,completed,failed:requests-completed,deferred:diagnostics.filter(x=>x.state==='budget').length,
+    summary:{selected:selected.filter(x=>x.attemptKind==='initial').length,completed,failed:requests-completed,supplements,deferred:diagnostics.filter(x=>x.state==='budget').length,
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,
       hideRecommendations:results.filter(x=>x.modelOutput?.recommendation==='archive').length,
       providerStopped,approved:diagnostics.filter(x=>x.state==='approved').length,

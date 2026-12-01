@@ -4,14 +4,15 @@ import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 import { hideDuplicateHomepageEvents } from '../news-filter-v3/news-filter-v3.mjs';
 import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
 import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
+import { citationSentence, entityText, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
-export const FULL_REVIEW_VERSION = 'full-article-review-v2';
-export const isFullApprovalVersion = version => ['full-article-review-v1',FULL_REVIEW_VERSION].includes(version);
+export const FULL_REVIEW_VERSION = 'full-article-review-v3';
+export const isFullApprovalVersion = version => ['full-article-review-v1','full-article-review-v2',FULL_REVIEW_VERSION].includes(version);
 export const reviewTiers = ['focus','observation','archive','needs_evidence'];
 const factKinds = ['product_change','engineering_result','adoption_or_delivery','capacity_change','procurement',
   'collaboration','operating_change','market_shift','policy_or_supply_risk'];
-const evidenceRoles = ['action','object','status','downstream'];
+const evidenceRoles = ['action','subject','object','value','status','downstream'];
 const strings = ['subject','object','object_type','change','business_id','status','event_date','kind'];
 const citationSchema = {type:'object',properties:{
   paragraph_id:{type:'string'},quote:{type:'string'},role:{type:'string',enum:evidenceRoles}
@@ -26,7 +27,7 @@ export const fullSchema = {type:'object',properties:{
 
 const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const normalize = value => String(value || '').normalize('NFKC').replace(/\s+/gu,' ').trim();
-const includes = (text,value) => Boolean(normalizeText(value)) && normalizeText(text).includes(normalizeText(value));
+const includes = hasEntity;
 const stageMap = {announced:'published',shipped:'initial_use',in_use:'initial_use',
   in_production:'initial_use',validated:'validation',planned:'planned',contracted:'published'};
 const typeMap = {product_change:'product',engineering_result:'technology',adoption_or_delivery:'order',
@@ -36,12 +37,12 @@ const comparison = /\b(?:measur\w+|benchmark\w*|compared|versus|reduced?|increas
 const signed = /\b(?:signed|secured|awarded)\b[^.!?]{0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|获得订单|正式定点|中标/iu;
 const impact = /\b(?:requires?|changes?|replaces?|reduces?|raises?|constrains?|improves?|increases?|drives?)\b|要求|改用|改变|替代|降低|推高|提升|影响/iu;
 const opinion = /\/opinions?\/|\/industry-views\//iu;
-const observations = /\b(?:procurement|orders?|purchases?|lead times?|capital expenditure|capex|contract prices?|supply|alternative)\b|采购|订单|交期|资本开支|合同价|供应|供需|替代/iu;
+const observations = /\b(?:procurement|orders?|purchases?|lead times?|capital expenditure|capex|backlog|revenue|guidance|contract prices?|supply|alternative)\b|采购|订单|交期|资本开支|合同价|供应|供需|替代/iu;
 const capacity = /\b(?:capacity|production lines?|factory|manufacturing plant|output|production)\b|产能|产量|产线|工厂|扩产|量产|投产/iu;
 const cooperation = /\b(?:collaborat\w+|partner\w*|jointly develop|co-develop)\b|合作|共同开发|联合开发/iu;
 const availability = /\b(?:available (?:now|today)|now (?:available|orderable)|orderable today)\b|现已上市|现已可订购|已可购买/iu;
-const application = /\b(?:data[ -]?centers?|AI servers?|server racks?|hyperscalers?|cloud (?:service providers?|customers?)|optical modules?|automotive|vehicles?|telecom|network switches?)\b|数据中心|服务器|机柜|车载|汽车|光模块|光通信|通信网络|云厂商/iu;
-const concrete = /\b(?:doubled?|increased?|reduced?|revised?|launched|introduced|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|宣布|设计|供应|成本|价格/iu;
+const application = /\b(?:data[ -]?centers?|AI[ -](?:optimized[ -])?servers?|server racks?|hyperscalers?|cloud (?:service providers?|customers?)|optical modules?|automotive|vehicles?|telecom|network switches?)\b|数据中心|服务器|机柜|车载|汽车|光模块|光通信|通信网络|云厂商/iu;
+const concrete = /\b(?:doubled?|increased?|reduced?|revised?|reported|book(?:ed|ing)|backlog|revenue|guidance|launched|introduced|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|宣布|设计|供应|成本|价格/iu;
 const rumor = /\b(?:unconfirmed|rumou?red|anonymous sources?)\b|传闻|未经证实|匿名消息/iu;
 const placeholder = /来源未提供足够|source did not provide enough/i;
 
@@ -88,36 +89,59 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   if (!fact.subject.trim() || !fact.object.trim() || !fact.change.trim()) return reject('missing_fact_fields');
   const located = locateEvidence(packet,fact);
   const actions = located.filter(c=>c.role==='action');
-  const objects = located.filter(c=>c.role==='object');
-  const core = [...actions,...objects];
-  const namedObject = normalizeText(fact.object);
-  const claimedType = normalizeText(fact.object_type);
-  const groundedType = claimedType && (namedObject.includes(claimedType) || core.some(c=>{
-    const tail = normalizeText(c.context).split(namedObject).slice(1);
+  const actionText = actions.map(c=>c.quote).join(' ');
+  const hasAction = actions.some(c=>(includes(c.quote,fact.subject) || includes(c.quote,fact.object)
+    || (/\d/u.test(c.quote) && citationSentence(c)!==c.quote.trim()) || (/\d/u.test(c.quote) && /\bwe\b/iu.test(c.quote)))
+    && (concrete.test(c.quote) || cooperation.test(c.quote) || signed.test(c.quote)));
+  if (!hasAction) {
+    return reject('missing_action_evidence');
+  }
+  if (actions.some(c=>rumor.test(c.quote))) return reject('unconfirmed_event');
+  const actionContext = actions.map(citationSentence).join(' ');
+  const inAction = value => includes(actionContext,value);
+  const linked = c=>actions.some(action=>referencesAction(action,c)
+    || (inAction(fact.object) && includes(c.quote,fact.object)));
+  const attribution = issuerAttribution(packet,article,fact.subject);
+  const subject = located.find(c=>c.role==='subject' && includes(c.quote,fact.subject)
+    && actions.some(action=>referencesAction(action,c) || signedAttribution(action,c)));
+  if (!inAction(fact.subject) && !subject && !attribution) return reject('missing_subject_evidence');
+
+  const explicitObjects = located.filter(c=>c.role==='object' && linked(c)
+    && (includes(c.quote,fact.object) || includes(c.quote,fact.object_type)));
+  const bridges = packet.paragraphs.flatMap(p=>{
+    const reference = {role:'object',paragraph_id:p.paragraph_id,quote:p.text,context:p.text};
+    return !actions.some(c=>c.paragraph_id===p.paragraph_id) && linked(reference) ? [reference] : [];
+  });
+  if (!inAction(fact.object) && !explicitObjects.some(c=>includes(c.quote,fact.object))) return reject('missing_object_evidence');
+
+  // Only a named product, its type in an apposition, or a clearly linked continuation supplies a business ID.
+  const named = entityText(fact.object);
+  const type = entityText(fact.object_type);
+  const declaredType = type && (named.includes(type) || [actionContext,...explicitObjects.map(c=>c.quote)].some(value=>{
+    const tail = entityText(value).split(named).slice(1);
     return tail.some(part=>{
-      const boundary = part.indexOf(claimedType);
+      const boundary = part.indexOf(type);
       return boundary>=0 && boundary<=36
         && !/\b(?:for|on|in|used|with|connects?|feeds?|requires?)\b|用于|搭载|应用于|接入/u.test(part.slice(0,boundary));
     });
   })) ? fact.object_type : '';
-  const objectWords = [fact.object,groundedType].filter(Boolean);
-  const bindsObject = value => objectWords.some(term=>includes(value,term));
-  if (!actions.some(c=>(includes(c.quote,fact.subject) || bindsObject(c.quote))
-    && (concrete.test(c.quote) || cooperation.test(c.quote) || signed.test(c.quote)))
-    || !includes(core.map(c=>c.quote).join(' '),fact.subject) || !bindsObject(core.map(c=>c.quote).join(' '))) return reject('missing_bound_action');
-  if (actions.some(c=>rumor.test(c.quote))) return reject('unconfirmed_event');
-
-  // The object establishes product classification. Downstream systems provide impact evidence only.
-  const products = matchProducts([fact.object,groundedType].filter(Boolean).join(' '),profile,['datacom','automotive'])
-    .filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
-      && packet.products.some(option=>option.id===p.productId));
+  const directMatches = matchProducts([fact.object,declaredType].join(' '),profile,['datacom','automotive']);
+  const linkedMatches = bridges.flatMap(c=>matchProducts(c.quote,profile,['datacom','automotive'])
+    .filter(p=>p.productId===fact.business_id));
+  const products = (directMatches.length?directMatches:linkedMatches).filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
+    && packet.products.some(option=>option.id===p.productId));
   const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0] : null);
-  const actionIds = new Set(actions.map(c=>c.paragraph_id));
-  const boundContext = citation => actionIds.has(citation.paragraph_id) || bindsObject(citation.context);
-  const downstream = located.find(c=>c.role==='downstream' && boundContext(c) && application.test(c.quote));
-  const status = located.filter(c=>c.role==='status' && boundContext(c) && !rumor.test(c.quote));
+  const reportedIndustry = attribution && ['market_shift','operating_change'].includes(fact.kind)
+    && application.test(fact.object) && actions.find(c=>application.test(c.quote) && /\d/u.test(c.quote)
+      && /\b(?:revenue|orders?|backlog|guidance|capex)\b/iu.test(c.quote));
+  const downstream = located.find(c=>c.role==='downstream' && linked(c) && application.test(c.quote))
+    || (reportedIndustry ? {...reportedIndustry,role:'downstream'} : null);
+  const status = located.filter(c=>c.role==='status' && actions.some(action=>referencesAction(action,c)) && !rumor.test(c.quote));
+  const numeric = located.filter(c=>c.role==='value' && linked(c) && /\d/u.test(c.quote));
+  const core = [...actions,...explicitObjects,...(product && !directMatches.length?bridges:[]),...numeric];
+  if (subject) core.push(subject);
+  else if (attribution && !inAction(fact.subject)) core.push({role:'subject',paragraph_id:attribution.paragraph_id,quote:attribution.text});
   let kind = fact.kind;
-  const actionText = actions.map(c=>c.quote).join(' ');
   if (kind==='capacity_change' && !capacity.test(actionText)) {
     if (!signed.test(actionText)) return reject('capacity_change_not_supported');
     kind='procurement';
@@ -173,6 +197,9 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   return {state:'eligible',event,proof,verified};
 }
 
+export const canSupplement = reason => ['missing_action_evidence','missing_subject_evidence','missing_object_evidence',
+  'object_business_unmapped','observation_conditions_not_met'].includes(reason);
+
 export function validateFullDecision(article,prepared,output,profile) {
   if (!output || !reviewTiers.includes(output.recommendation) || !Array.isArray(output.facts) || output.facts.length>3) {
     return {state:'invalid_response',reason:'invalid_fields'};
@@ -182,7 +209,8 @@ export function validateFullDecision(article,prepared,output,profile) {
   if (output.recommendation==='archive') return {state:'archive',reason:'model_archive'};
   const {packet,hash} = prepared;
   const decisions = output.facts.map(fact=>validateFact(packet,hash,fact,output.recommendation,article,profile));
-  const selected = decisions.find(result=>result.state==='eligible') || decisions[0];
+  const selected = decisions.find(result=>result.state==='eligible')
+    || decisions.find(result=>canSupplement(result.reason)) || decisions[0];
   return selected || {state:'needs_evidence',reason:'no_supported_fact'};
 }
 
@@ -219,7 +247,7 @@ export function approveArticle(article, decision, now) {
 export function validFullApproval(article) {
   const approval = article.homepageQualityReview;
   if (!isFullApprovalVersion(approval?.version) || approval.verdict!=='SHOW'
-    || !['focus','observation'].includes(approval.tier) || (!approval.businessId && (approval.version!==FULL_REVIEW_VERSION || approval.tier!=='observation'
+    || !['focus','observation'].includes(approval.tier) || (!approval.businessId && (approval.version==='full-article-review-v1' || approval.tier!=='observation'
       || !approval.citations?.some(c=>c.role==='downstream')))
     || !approval.articleEvidence || !approval.bodyHash) return false;
   const {publicationHash:expected,...review} = approval;

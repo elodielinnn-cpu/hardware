@@ -109,10 +109,10 @@ jobs:
           }
           const report = JSON.parse(fs.readFileSync(path, "utf8"));
           console.log(`- Review status: ${report.manifestStatus}`);
-          console.log(`- Selected/completed/failed/deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
+          console.log(`- Articles selected / calls completed / calls failed / articles deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
           console.log(`- Model recommendations (focus or observation / archive): ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
           console.log(`- New approvals / retained published articles: ${report.summary.approved}/${report.summary.pinned}`);
-          console.log(`- API requests: ${report.usage.requests}`);
+          console.log(`- API requests: ${report.usage.requests} (supplements: ${report.summary.supplements})`);
           console.log("- Publication occurs only after valid cloud decisions; a failed job leaves the last published homepage in place.");
           NODE
 

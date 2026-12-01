@@ -467,6 +467,14 @@ const radarSources = [
     type: "official_news", fetchType: "html_listing", industries: ["汽车电子"], signalCategories: ["产品", "供应链"], priority: 1, active: true
   },
   {
+    id: "inventec_server_news", name: "Inventec Enterprise Business Group", url: "https://ebg.inventec.com/en/news",
+    type: "official_news", fetchType: "html_listing", industries: ["数据中心硬件"], signalCategories: ["产品", "供应链"], priority: 1, active: true
+  },
+  {
+    id: "ase_press", name: "ASE Press Room", url: "https://ase.aseglobal.com/",
+    type: "official_news", fetchType: "html_listing", industries: ["核心零部件"], signalCategories: ["产品", "供应链"], priority: 2, active: true
+  },
+  {
     id: "lear_news", name: "Lear", url: "https://www.lear.com/newsroom",
     type: "official_news", fetchType: "html_listing", industries: ["汽车电子"], signalCategories: ["产品", "供应链"], priority: 2, active: true
   },

@@ -32,15 +32,15 @@ if (previous.metadata.homepageReviewMode!=='required' || bodies.generatedAt!==fr
 const apiKey = process.env.GEMINI_API_KEY;
 const now = new Date();
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
-  bodies:bodies.articles,alternatives:bodies.alternatives,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
+  bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
   limit:Number(process.env.MAX_REVIEW_CANDIDATES || 12),
   inputBudget:Number(process.env.GEMINI_RUN_INPUT_TOKEN_BUDGET || 50000),
   outputBudget:Number(process.env.GEMINI_RUN_OUTPUT_TOKEN_BUDGET || 3000),
-  request:async (candidate,maxOutputTokens,attempt)=>{
+  request:async (candidate,maxOutputTokens,attempt,supplement)=>{
     if (!apiKey) return {error:{type:'missing_api_key',status:401}};
     if (attempt>1) await new Promise(resolve=>setTimeout(resolve,6100));
     return requestProvider({provider:'gemini',providerConfig:providers.gemini,schema:fullSchema,systemPrompt:prompt,
-      candidate,apiKey,fetchImpl:fetch,timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000),
+      candidate:supplement?{...candidate,supplement}:candidate,apiKey,fetchImpl:fetch,timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000),
       maxRetries:0,maxOutputTokens});
   }
 });
@@ -50,6 +50,8 @@ const funnelPath = process.env.NEWS_FUNNEL_OUTPUT_PATH || 'outputs/news-source-f
 const funnel = await readJson(funnelPath);
 const sourceReview = Object.fromEntries(funnel.sourceMetrics.map(m=>[m.sourceId,{
   discovered:m.rawParsed ?? 0,fullBody:0,sufficientSummary:0,sent:0,newApproved:0,
+  firstDiscovered:0,newWithEvidence:0,newSent:0,newAdmitted:0,newHistoricalDuplicates:0,firstDiscoveredApproved:0,
+  filingDeferred:0,reviewDeferred:0,supplementRequests:0,
   index_only:0,request_failed:0,extraction_failed:0,evidence_insufficient:0,...outcome.sourceStats[m.sourceId]
 }]));
 const report = {version:FULL_REVIEW_VERSION,manifestStatus:'ready',sourceGeneration:fresh.metadata,
