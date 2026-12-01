@@ -10,10 +10,13 @@ export const hasEntity = (text,value) => {
 };
 
 const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});
+const maskAbbreviations = text=>text.replace(/\b(?:co|inc|corp|ltd|plc|mr|mrs|ms|dr)\.(?=\s)/giu,value=>value.slice(0,-1)+'·');
+export function evidenceSentences(text) {
+  return [...segmenter.segment(maskAbbreviations(text))]
+    .map(part=>text.slice(part.index,part.index+part.segment.length).trim()).filter(Boolean);
+}
 export function citationSentence({context,quote}) {
-  const mask = text=>text.replace(/\b(?:co|inc|corp|ltd|plc|mr|mrs|ms|dr)\.(?=\s)/giu,value=>value.slice(0,-1)+'·');
-  const segment = [...segmenter.segment(mask(context))].find(({segment})=>segment.includes(mask(quote)));
-  return segment ? context.slice(segment.index,segment.index+segment.segment.length).trim() : quote;
+  return evidenceSentences(context).find(sentence=>sentence.includes(quote)) || quote;
 }
 
 const bridges = [

@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadBusinessProfile } from '../experiments/news-filter-v3/business-profile.mjs';
-import { requestProvider } from '../experiments/cloud-homepage-review-ab/providers.mjs';
-import { fullSchema, FULL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
+import { createReviewRelay, reviewProviders } from '../experiments/gemini-homepage-review/review-relay.mjs';
+import { FULL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
 import { fetchFilingEvidence } from '../experiments/gemini-homepage-review/evidence-input.mjs';
 import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mjs';
 
@@ -25,24 +25,19 @@ const [fresh,previous,bodies,queue,store,profile,providers,prompt] = await Promi
   readJson(process.env.NEWS_V3_QUEUE_PATH || 'outputs/news-filter-v3/deferred-queue.json'),readJson(storePath),
   loadBusinessProfile(new URL('../config/luxshare-business-profile.json',import.meta.url)),
   readJson(new URL('../experiments/cloud-homepage-review-ab/providers.json',import.meta.url)),
-  read(new URL('../experiments/gemini-homepage-review/full-review-prompt.txt',import.meta.url))
+  read(new URL('../experiments/gemini-homepage-review/compact-review-prompt.txt',import.meta.url))
 ]);
 if (previous.metadata.homepageReviewMode!=='required' || bodies.generatedAt!==fresh.metadata.generatedAt
   || !Array.isArray(queue.items)) throw new Error('Review inputs do not match the collection run');
-const apiKey = process.env.GEMINI_API_KEY;
+
 const now = new Date();
+const requestedArticles = Number(process.env.MAX_REVIEW_CANDIDATES ?? 12);
+if (!Number.isSafeInteger(requestedArticles) || requestedArticles<0) throw new Error('Invalid MAX_REVIEW_CANDIDATES');
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
-  limit:Number(process.env.MAX_REVIEW_CANDIDATES || 12),
-  inputBudget:Number(process.env.GEMINI_RUN_INPUT_TOKEN_BUDGET || 50000),
-  outputBudget:Number(process.env.GEMINI_RUN_OUTPUT_TOKEN_BUDGET || 3000),
-  request:async (candidate,maxOutputTokens,attempt,supplement)=>{
-    if (!apiKey) return {error:{type:'missing_api_key',status:401}};
-    if (attempt>1) await new Promise(resolve=>setTimeout(resolve,6100));
-    return requestProvider({provider:'gemini',providerConfig:providers.gemini,schema:fullSchema,systemPrompt:prompt,
-      candidate:supplement?{...candidate,supplement}:candidate,apiKey,fetchImpl:fetch,timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000),
-      maxRetries:0,maxOutputTokens});
-  }
+  limit:Math.min(12,requestedArticles),
+  relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,
+    timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000)})
 });
 await fs.mkdir(outputDir,{recursive:true});
 const save = (file,value)=>fs.writeFile(file,JSON.stringify(value,null,2)+'\n');
@@ -67,20 +62,23 @@ const sourceReviewNotes = {
   providedEventEvidence:'Events admitted using evidence from this source in place of a different, unavailable source; counted before deduplication.',
   newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
 };
-const report = {version:FULL_REVIEW_VERSION,manifestStatus:'ready',sourceGeneration:fresh.metadata,
-  reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,results:outcome.results,
+const checkpointOnly = !outcome.summary.completed && (outcome.summary.deferred || outcome.summary.failed);
+const report = {version:FULL_REVIEW_VERSION,reviewProtocol:'compact-sentence-relay-v1',
+  manifestStatus:checkpointOnly?'checkpoint':'ready',sourceGeneration:fresh.metadata,
+  reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,providers:outcome.relay,results:outcome.results,
   decisions:outcome.diagnostics,sourceReview,sourceReviewNotes};
 await save(path.join(outputDir,'candidates.json'),{sourceGeneration:fresh.metadata,selected:outcome.selected});
 await save(path.join(outputDir,'run-result.json'),report);
-if (outcome.summary.providerStopped || (outcome.usage.requests && !outcome.summary.completed)) {
-  throw new Error('Cloud review cannot complete. The last published data is retained.');
+await save(storePath,outcome.store);
+if (report.manifestStatus==='checkpoint') {
+  console.log('Review unavailable; saved queue checkpoint. Published homepage remains unchanged.');
+  process.exit(0);
 }
 const metadata = {...fresh.metadata,articleCount:outcome.articles.length,homepageReviewMode:'required',
   homepageReviewedAt:report.reviewedAt,homepageReviewedCount:outcome.articles.filter(a=>a.showByDefault).length};
 const source = `// Generated by scripts/review_full_news.mjs\nconst radarGenerationMetadata = ${JSON.stringify(metadata,null,2)};\nconst radarGeneratedArticles = ${JSON.stringify(outcome.articles,null,2)};\n`;
 await fs.writeFile('real-data.js',source);
 await fs.writeFile('site/real-data.js',source);
-await save(storePath,outcome.store);
 if (funnel.generatedAt===metadata.generatedAt) {
   for (const m of funnel.sourceMetrics) {
     m.reviewCoverage = sourceReview[m.sourceId];

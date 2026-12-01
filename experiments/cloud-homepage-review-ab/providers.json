@@ -6,7 +6,12 @@
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
     "freeTier": {
       "available": true,
-      "limits": { "requestsPerMinute": 30, "requestsPerDay": 1000, "tokensPerMinute": 8000, "tokensPerDay": 200000 },
+      "limits": {
+        "requestsPerMinute": 30,
+        "requestsPerDay": 1000,
+        "tokensPerMinute": 8000,
+        "tokensPerDay": 200000
+      },
       "note": "Free Plan limits published for this model; availability and limits may change."
     },
     "structuredOutput": "Strict JSON Schema constrained decoding",
@@ -31,6 +36,27 @@
       "https://ai.google.dev/gemini-api/docs/rate-limits",
       "https://ai.google.dev/gemini-api/docs/structured-output",
       "https://ai.google.dev/gemini-api/docs/pricing"
+    ]
+  },
+  "groqRelay": {
+    "modelId": "openai/gpt-oss-120b",
+    "apiKeyEnvironmentVariable": "GROQ_API_KEY",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "freeTier": {
+      "available": true,
+      "limits": {
+        "requestsPerMinute": 30,
+        "requestsPerDay": 1000,
+        "tokensPerMinute": 8000,
+        "tokensPerDay": 200000
+      },
+      "note": "Free Plan limits published for this model; availability and limits may change."
+    },
+    "structuredOutput": "Strict JSON Schema constrained decoding",
+    "documentation": [
+      "https://console.groq.com/docs/models",
+      "https://console.groq.com/docs/rate-limits",
+      "https://console.groq.com/docs/structured-outputs"
     ]
   }
 }

@@ -1,0 +1,69 @@
+name: Compare Gemini and Groq on 12 news articles
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Update reviewed news run ID with new articles
+        required: true
+        type: string
+      publication_sha:
+        description: Full SHA of the data publication commit for that run
+        required: true
+        type: string
+      manual_reference:
+        description: Optional JSON object mapping candidate IDs to manually verified tiers
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: news-model-shadow
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+          name: reviewed-news-${{ inputs.source_run }}
+          path: shadow-input
+      - name: Freeze articles and compare independently
+        env:
+          PUBLICATION_SHA: ${{ inputs.publication_sha }}
+          MANUAL_REFERENCE: ${{ inputs.manual_reference }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$PUBLICATION_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git show "$PUBLICATION_SHA:real-data.js" > shadow-input/published.js
+          git show "$PUBLICATION_SHA^:real-data.js" > shadow-input/previous.js
+          git show "$PUBLICATION_SHA:outputs/gemini-homepage-review/latest.json" > shadow-input/ledger.json
+          if [[ -n "$MANUAL_REFERENCE" ]]; then
+            printf '%s\n' "$MANUAL_REFERENCE" > "$RUNNER_TEMP/shadow-reference.json"
+            node scripts/compare_full_review_models.mjs shadow-input shadow-output compare "$RUNNER_TEMP/shadow-reference.json"
+          else
+            node scripts/compare_full_review_models.mjs shadow-input shadow-output
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-model-shadow
+          path: shadow-output/
+          if-no-files-found: warn
+          retention-days: 14

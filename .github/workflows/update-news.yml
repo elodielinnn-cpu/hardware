@@ -75,22 +75,28 @@ jobs:
           node experiments/gemini-homepage-review/test-apply-script.mjs
           node experiments/gemini-homepage-review/test-full-review.mjs
           node experiments/gemini-homepage-review/test-evidence-input.mjs
+          node experiments/gemini-homepage-review/test-relay.mjs
 
       - name: Review before publication
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NEWS_GROQ_FAILOVER: ${{ vars.NEWS_GROQ_FAILOVER || 'false' }}
         run: node scripts/review_full_news.mjs "$RUNNER_TEMP/previous-reviewed-news.js" "$RUNNER_TEMP/full-review-bodies.json"
 
       - name: Publish only reviewed decisions
         run: |
           set -euo pipefail
-          cp real-data.js taxonomy.js site/
-          node scripts/update_asset_versions.mjs
-          node scripts/sync_site_assets.mjs --check
-          node scripts/validate_generated_data.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add real-data.js taxonomy.js index.html site/real-data.js site/taxonomy.js site/index.html outputs/gemini-homepage-review/latest.json
+          git add outputs/gemini-homepage-review/latest.json
+          if node -e 'process.exit(require("./outputs/gemini-homepage-review/run-result.json").manifestStatus === "ready" ? 0 : 1)'; then
+            cp real-data.js taxonomy.js site/
+            node scripts/update_asset_versions.mjs
+            node scripts/sync_site_assets.mjs --check
+            node scripts/validate_generated_data.mjs
+            git add real-data.js taxonomy.js index.html site/real-data.js site/taxonomy.js site/index.html
+          fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update reviewed news data"
           git push origin "HEAD:${GITHUB_REF_NAME}"
@@ -112,6 +118,9 @@ jobs:
           console.log(`- Articles selected / calls completed / calls failed / articles deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
           console.log(`- Model recommendations (focus or observation / archive): ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
           console.log(`- New approvals / retained published articles: ${report.summary.approved}/${report.summary.pinned}`);
+          for (const [provider, usage] of Object.entries(report.providers?.providers || {})) {
+            console.log(`- ${provider} (${usage.modelId}): ${usage.calls} calls, ${usage.inputTokens}/${usage.outputTokens} input/output tokens, ${usage.stopReason || "available"}`);
+          }
           console.log(`- API requests: ${report.usage.requests} (supplements: ${report.summary.supplements})`);
           console.log("- Publication occurs only after valid cloud decisions; a failed job leaves the last published homepage in place.");
           NODE
