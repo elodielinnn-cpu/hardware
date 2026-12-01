@@ -467,6 +467,26 @@ const radarSources = [
     type: "official_news", fetchType: "html_listing", industries: ["汽车电子"], signalCategories: ["产品", "供应链"], priority: 1, active: true
   },
   {
+    id: "eet_china", name: "电子工程专辑", url: "https://www.eet-china.com/news/",
+    type: "editorial_media", fetchType: "html_listing", industries: ["数据中心硬件", "汽车电子"], signalCategories: ["产品", "供应链", "公司动态"], priority: 2, active: true
+  },
+  {
+    id: "ijiwei", name: "爱集微", url: "https://www.laoyaoba.com/",
+    type: "editorial_media", fetchType: "html_listing", industries: ["数据中心硬件", "汽车电子"], signalCategories: ["产品", "供应链", "公司动态"], priority: 2, active: true
+  },
+  {
+    id: "technews_tw", name: "科技新报 TechNews", url: "https://technews.tw/category/pcnotebook/%E4%BC%BA%E6%9C%8D%E5%99%A8/",
+    type: "editorial_media", fetchType: "rss", industries: ["数据中心硬件", "汽车电子"], signalCategories: ["产品", "供应链", "公司动态"], priority: 2, active: true
+  },
+  {
+    id: "yicai_news", name: "第一财经", url: "https://www.yicai.com/news/",
+    type: "editorial_media", fetchType: "html_listing", industries: ["数据中心硬件", "汽车电子"], signalCategories: ["产品", "供应链", "公司动态"], priority: 2, active: true
+  },
+  {
+    id: "kr36_news", name: "36氪", url: "https://www.36kr.com/rss-center",
+    type: "editorial_media", fetchType: "rss", industries: ["数据中心硬件", "汽车电子"], signalCategories: ["产品", "供应链", "公司动态"], priority: 2, active: true
+  },
+  {
     id: "inventec_server_news", name: "Inventec Enterprise Business Group", url: "https://ebg.inventec.com/en/news",
     type: "official_news", fetchType: "html_listing", industries: ["数据中心硬件"], signalCategories: ["产品", "供应链"], priority: 1, active: true
   },

@@ -1,6 +1,7 @@
 import { clean } from '../news-screening/extract.mjs';
 import { canonicalNewsTitle } from '../news-filter-v3/news-filter-v3.mjs';
-import { normalizeText } from '../news-filter-v3/business-profile.mjs';
+import { canonicalUrl } from '../news-event-shadow/replay.mjs';
+import { containsAlias, normalizeText } from '../news-filter-v3/business-profile.mjs';
 
 export function publicSummary(title,text) {
   const summary = clean(text || '');
@@ -84,16 +85,57 @@ export async function fetchFilingEvidence(article,fetchImpl,now) {
   return {kind:'filing',url:primary.href,paragraphs:meaningful.length?meaningful:paragraphs};
 }
 
+export function originalDisclosureUrl(html,pageUrl) {
+  const links = new Set();
+  for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/giu)) {
+    const label = clean(match[2]).trim();
+    const before = clean(html.slice(Math.max(0,match.index-65),match.index));
+    const explicit = /^(?:原文(?:連結|链接)?|原始(?:報告|报告)|source(?: report)?|original (?:report|release)|official release)$/iu.test(label)
+      || /(?:原文(?:連結|链接)?|原始(?:報告|报告)|資料來源|来源原文)\s*[:：]?$/u.test(before);
+    if (!explicit) continue;
+    try {
+      const target = new URL(clean(match[1]),pageUrl);
+      if (target.protocol!=='https:' || target.hostname===new URL(pageUrl).hostname
+        || target.pathname.replaceAll('/','').length<8) continue;
+      links.add(target.href);
+    } catch { /* Ignore malformed attribution links. */ }
+  }
+  return links.size===1 ? [...links][0] : '';
+}
+
+const exactTitle = article=>normalizeText(canonicalNewsTitle(article.title));
+const isRecentMatch = (article,other)=>Math.abs(Date.parse(other.publishedAt)-Date.parse(article.publishedAt))<=2*86400000;
+
+export function matchingFilingRelease(article,filing,available) {
+  if (!filing?.accessionNumber) return null;
+  const accession = filing.accessionNumber.replaceAll('-','');
+  const official = [...new Set([...available.values()].flat())].filter(other=>other.sourceCategory==='official');
+  const direct = official.filter(other=>[other.sourceUrl,other.originalDisclosureUrl].some(url=>url?.replaceAll('-','').includes(accession)));
+  if (direct.length===1) return direct[0];
+  if (!/(?:^|[,;\s])2\.02(?:$|[,;\s])/u.test(filing.items || '') || !filing.reportDate) return null;
+  const [issuer] = article.companies || [];
+  if (!issuer || filing.reportDate!==article.publishedAt) return null;
+  const issuerKey = normalizeText(issuer);
+  const matches = official.filter(other=>other.publishedAt===filing.reportDate
+    && containsAlias(exactTitle(other),issuerKey)
+    && /financial results|quarterly results|earnings results/iu.test(other.title)
+    && /(?:quarter|quarterly).{0,55}(?:fiscal|20\d{2})|quarter ended/iu.test(other.bodyEvidence.slice(0,5).join(' ')));
+  return matches.length===1 ? matches[0] : null;
+}
+
 export function matchingAlternative(article,available) {
-  const title = normalizeText(canonicalNewsTitle(article.title));
+  const original = canonicalUrl(article.originalDisclosureUrl || article.sourceUrl);
+  const linked = (available.get('original:'+original)||[]).filter(other=>other.sourceId!==article.sourceId && isRecentMatch(article,other));
+  if (linked.length) return linked[0];
+  const title = exactTitle(article);
   if (title.length<30) return null;
-  return (available.get(title)||[]).find(other=>other.sourceId!==article.sourceId
-    && Math.abs(Date.parse(other.publishedAt)-Date.parse(article.publishedAt))<=2*86400000) || null;
+  return (available.get(title)||[]).find(other=>other.sourceId!==article.sourceId && isRecentMatch(article,other)) || null;
 }
 
 export function addAlternative(index,article) {
-  const title = normalizeText(canonicalNewsTitle(article.title));
-  const entries = index.get(title)||[];
-  entries.push(article);
-  index.set(title,entries);
+  for (const key of [exactTitle(article),article.originalDisclosureUrl && 'original:'+canonicalUrl(article.originalDisclosureUrl)].filter(Boolean)) {
+    const entries = index.get(key)||[];
+    entries.push(article);
+    index.set(key,entries);
+  }
 }

@@ -40,7 +40,7 @@ export function signedAttribution(action,citation) {
 }
 
 export function issuerAttribution(packet,article,subject) {
-  if (packet.evidenceSource.kind!=='filing'
+  if (!['filing','filing_ir'].includes(packet.evidenceSource.kind)
     || !article.companies?.some(company=>hasEntity(subject,company))) return null;
   return packet.paragraphs.find(p=>hasEntity(p.text,subject)
     && /financial results|results of operations|registrant|quarter ended|\breports?\b/iu.test(p.text)) || null;

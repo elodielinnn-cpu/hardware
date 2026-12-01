@@ -40,9 +40,22 @@ const presentationProducts = [
   evidenceStatus: 'provided_company_overview', scopeEvidence: `Company overview English Oct 2026, slide ${page}`
 }));
 
+const businessCharacters = new Map(Object.entries({
+  資:'资',據:'据',務:'务',機:'机',櫃:'柜',連:'连',線:'线',組:'组',電:'电',車:'车',
+  聯:'联',網:'网',製:'制',產:'产',擴:'扩',訂:'订',單:'单',購:'购',應:'应',
+  發:'发',佈:'布',驗:'验',證:'证',測:'测',試:'试',計:'计',劃:'划',預:'预',
+  鏈:'链',導:'导',儲:'储',憶:'忆',體:'体',標:'标',準:'准',長:'长',
+  顯:'显',遊:'游',戲:'戏',筆:'笔',記:'记',腦:'脑',攜:'携',聲:'声',傳:'传',稱:'称',
+  鐵:'铁',構:'构',與:'与',採:'采',確:'确',續:'续',關:'关',憑:'凭'
+}));
+export function businessLanguage(text) {
+  return String(text || '').replace(/\p{Script=Han}/gu,character=>businessCharacters.get(character) || character)
+    .replaceAll('伺服器','服务器').replaceAll('资料中心','数据中心').replaceAll('光模组','光模块');
+}
+
 export function isConsumerStory(article) {
-  const title = String(article.title || '');
-  const lead = String(article.summary || article.originalSummary || article.description || '').slice(0, 300);
+  const title = businessLanguage(article.title);
+  const lead = businessLanguage(article.summary || article.originalSummary || article.description).slice(0, 300);
   if (/\b(?:Qualcomm filed|Siren Halo)\b/iu.test(title)) return true;
   if (/\bApple\b|苹果/iu.test(title) && !datacom.test(`${title} ${lead}`) && !automotive.test(`${title} ${lead}`)) return true;
   return article.industry === '3C 产品' || consumer.test(title)
@@ -51,9 +64,10 @@ export function isConsumerStory(article) {
 
 export function articleDomains(article) {
   if (isConsumerStory(article)) return [];
-  const titleDomains = [datacom.test(article.title) && 'datacom', automotive.test(article.title) && 'automotive'].filter(Boolean);
+  const title = businessLanguage(article.title);
+  const titleDomains = [datacom.test(title) && 'datacom', automotive.test(title) && 'automotive'].filter(Boolean);
   if (titleDomains.length) return titleDomains;
-  const text = [article.summary, ...(article.bodyEvidence || []).slice(0, 3)].filter(Boolean).join(' ');
+  const text = businessLanguage([article.summary, ...(article.bodyEvidence || []).slice(0, 3)].filter(Boolean).join(' '));
   const domains = [datacom.test(text) && 'datacom', automotive.test(text) && 'automotive'].filter(Boolean);
   if (domains.length) return domains;
   return ['datacom', 'automotive'].includes(article.sourceDomain) ? [article.sourceDomain] : [];
@@ -72,13 +86,14 @@ export function activeProducts(profile, domains = ['datacom', 'automotive']) {
 }
 
 export function matchProducts(text, profile, domains) {
-  const matches = matchBusinessProfile({ title: text }, profile).articleSubjects;
+  const normalized = businessLanguage(text);
+  const matches = matchBusinessProfile({ title: normalized }, profile).articleSubjects;
   const matchedIds = new Set(matches.map(product => product.productId));
   return activeProducts(profile, domains).filter(product => matchedIds.has(product.productId)
-    || [...(aliases[product.productId] || []), ...(product.aliases || [])].some(alias => containsAlias(text, alias)));
+    || [...(aliases[product.productId] || []), ...(product.aliases || [])].some(alias => containsAlias(businessLanguage(text), alias)));
 }
 
 export function productMention(text, product) {
   return [product.productName, ...(product.aliases || []), ...(product.aliasesEn || []), ...(product.aliasesZh || []), ...(aliases[product.productId] || [])]
-    .some(alias => containsAlias(text, alias));
+    .some(alias => containsAlias(businessLanguage(text), alias));
 }

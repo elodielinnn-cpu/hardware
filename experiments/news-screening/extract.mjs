@@ -41,8 +41,11 @@ function stripCommentSections(html) {
 }
 
 // Track matching container ends so nested divs do not truncate the article.
-export function extractBody(html) {
+export function extractBody(html,{includeMarkup=false}={}) {
   const sanitized = stripCommentSections(html.replace(/<!--[^]*?-->|<(script|style)\b[^>]*>[^]*?<\/\1>/gi, ''));
+  const contentIds = new Set(['paragraph','ArticleContent','multi-text']);
+  const contentClasses = new Set(['news_body','post-content','elementor-widget-theme-post-content','post_cnt',
+    'entry-content','article-body','article_text','kr-rich-text-wrapper','media-article-content']);
   const containers = [];
   const stack = [];
   const tags = /<\/?([a-z][\w:-]*)\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
@@ -61,15 +64,9 @@ export function extractBody(html) {
     const attributes = Object.fromEntries([...match[0].matchAll(/\b(id|class)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
       .map(attribute => [attribute[1].toLowerCase(), attribute[2] ?? attribute[3]]));
     const classes = (attributes.class || '').split(/\s+/);
-    const selector = attributes.id === 'paragraph' ? '#paragraph'
-      : attributes.id === 'ArticleContent' ? '#ArticleContent'
-        : classes.includes('news_body') ? '.news_body'
-      : classes.includes('post-content') ? '.post-content'
-      : classes.includes('elementor-widget-theme-post-content') ? '.elementor-widget-theme-post-content'
-      : classes.includes('post_cnt') ? '.post_cnt'
-        : classes.includes('entry-content') ? '.entry-content'
-          : classes.includes('article-body') ? '.article-body'
-          : ['article', 'main'].includes(tag) ? tag : '';
+    const contentClass = classes.find(value=>contentClasses.has(value));
+    const selector = contentIds.has(attributes.id) ? '#'+attributes.id
+      : contentClass ? '.'+contentClass : ['article','main'].includes(tag) ? tag : '';
     stack.push({ tag, selector, start: match.index + match[0].length });
   }
   const candidates = containers.map(container => {
@@ -77,15 +74,16 @@ export function extractBody(html) {
       .map(match => clean(match[2])).filter(text => text.length >= 20
         && !isRelatedLinkLine(text)
         && !/^(?:Previous post|Next post|Related articles?|You may also like|Continue reading)\s*[:：]?/iu.test(text));
-    return { selector: container.selector, paragraphs, characters: paragraphs.join(' ').length };
+    return {selector:container.selector,paragraphs,characters:paragraphs.join(' ').length,html:container.html};
   });
-  const preferred = candidates.filter(candidate => ['#paragraph', '#ArticleContent', '.news_body', '.post-content', '.elementor-widget-theme-post-content', '.post_cnt', '.entry-content', '.article-body'].includes(candidate.selector));
+  const preferred = candidates.filter(candidate=>candidate.selector!=='article' && candidate.selector!=='main');
   const selected = (preferred.length ? preferred : candidates).sort((a, b) => b.characters - a.characters)[0];
   const blocked = /<title[^>]*>[^<]*(?:just a moment|access denied|captcha)|cf-chl-|challenge-platform/iu.test(html);
   return {
     bodyEvidence: selected?.paragraphs || [],
     bodyStatus: selected?.characters >= 250 ? 'ok' : blocked ? 'blocked' : 'insufficient',
     bodySelector: selected?.selector || '',
-    bodyCharacters: selected?.characters || 0
+    bodyCharacters: selected?.characters || 0,
+    ...(includeMarkup ? {bodyHtml:selected?.html || ''} : {})
   };
 }

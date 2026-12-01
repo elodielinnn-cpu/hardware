@@ -51,12 +51,25 @@ const funnel = await readJson(funnelPath);
 const sourceReview = Object.fromEntries(funnel.sourceMetrics.map(m=>[m.sourceId,{
   discovered:m.rawParsed ?? 0,fullBody:0,sufficientSummary:0,sent:0,newApproved:0,
   firstDiscovered:0,newWithEvidence:0,newSent:0,newAdmitted:0,newHistoricalDuplicates:0,firstDiscoveredApproved:0,
-  filingDeferred:0,reviewDeferred:0,supplementRequests:0,
+  filingDeferred:0,reviewDeferred:0,supplementRequests:0,newInWindow:0,newEvidenceMissing:0,newReviewDeferred:0,
+  providedEventEvidence:0,admitted:0,duplicateHistorical:0,duplicateSameRun:0,duplicatePending:0,
   index_only:0,request_failed:0,extraction_failed:0,evidence_insufficient:0,...outcome.sourceStats[m.sourceId]
 }]));
+const sourceReviewNotes = {
+  firstDiscovered:'Newly recorded URL irrespective of the original publication date.',
+  newInWindow:'First-discovered records whose original publication date is in the current 30-day window.',
+  newWithEvidence:'First-discovered candidates with article/filing text or a summary that passed evidence validation.',
+  newEvidenceMissing:'First-discovered review candidates without a usable input; scope exclusions and budget deferrals are separate.',
+  newSent:'First-discovered candidates sent to the model, counted once irrespective of supplements.',
+  newAdmitted:'First-discovered candidates that passed evidence and admission rules, before publication deduplication.',
+  newHistoricalDuplicates:'First-discovered candidates matched to cards already published before this run.',
+  firstDiscoveredApproved:'First-discovered candidates added to the homepage after deduplication.',
+  providedEventEvidence:'Events admitted using evidence from this source in place of a different, unavailable source; counted before deduplication.',
+  newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
+};
 const report = {version:FULL_REVIEW_VERSION,manifestStatus:'ready',sourceGeneration:fresh.metadata,
   reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,results:outcome.results,
-  decisions:outcome.diagnostics,sourceReview};
+  decisions:outcome.diagnostics,sourceReview,sourceReviewNotes};
 await save(path.join(outputDir,'candidates.json'),{sourceGeneration:fresh.metadata,selected:outcome.selected});
 await save(path.join(outputDir,'run-result.json'),report);
 if (outcome.summary.providerStopped || (outcome.usage.requests && !outcome.summary.completed)) {

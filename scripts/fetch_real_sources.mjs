@@ -12,7 +12,7 @@ import { retainReviewedArticles } from "../experiments/gemini-homepage-review/re
 import { mergeGeminiReviewStore } from "../experiments/gemini-homepage-review/cache.mjs";
 import { SCREENING_RULE_VERSION } from "../config/news-screening-rules-v2.mjs";
 import { isConsumerStory } from "../experiments/news-screening/scope.mjs";
-import { inputFailure, publicSummary } from "../experiments/gemini-homepage-review/evidence-input.mjs";
+import { inputFailure, originalDisclosureUrl, publicSummary } from "../experiments/gemini-homepage-review/evidence-input.mjs";
 import { extractBody } from "../experiments/news-screening/extract.mjs";
 
 function configuredFileUrl(environmentName, fallbackUrl) {
@@ -70,6 +70,7 @@ function createSourceMetric({ sourceId, sourceName, processType, feedUrls = [], 
     latestArticleDate: null,
     bodyFetchAttempted: 0,
     bodyFetchSuccess: 0,
+    bodyFeedFullText: 0,
     bodyCachedFullText: 0,
     bodyFetchFailure: 0,
     bodyExtractInsufficient: 0,
@@ -160,6 +161,8 @@ const watchlist = [
   { ticker: "APH", cik: "0000820313", company: "Amphenol", industry: "核心零部件" },
   { ticker: "MU", cik: "0000723125", company: "Micron", industry: "核心零部件" }
 ];
+
+const chineseTrialSources = new Set(["eet_china","ijiwei","technews_tw","yicai_news","kr36_news"]);
 
 const editorialRssSources = [
   {
@@ -442,6 +445,40 @@ const editorialRssSources = [
     feedUrls: ["https://www.aptiv.com/en/newsroom"], discoveryType: "html",
     articleUrlPattern: /aptiv\.com\/en\/(?:newsroom|news)\/[^?#]+/i,
     fallbackIndustry: "汽车电子", limit: 8
+  },
+  {
+    sourceId: "eet_china", sourceName: "电子工程专辑",
+    feedUrls: ["https://www.eet-china.com/news/"], discoveryType: "html",
+    articleUrlPattern: /^https:\/\/(?:www\.)?eet-china\.com\/news\/20\d{8,}\.html$/i,
+    originalLanguage: "zh", fallbackIndustry: "核心零部件", discoveryLimit: 20, limit: 6
+  },
+  {
+    sourceId: "ijiwei", sourceName: "爱集微",
+    feedUrls: ["https://www.laoyaoba.com/"], discoveryType: "html",
+    articleUrlPattern: /^https:\/\/(?:www\.)?laoyaoba\.com\/n\/\d+$/i,
+    originalLanguage: "zh", fallbackIndustry: "核心零部件", discoveryLimit: 16, limit: 6
+  },
+  {
+    sourceId: "technews_tw", sourceName: "科技新报 TechNews",
+    feedUrls: ["https://technews.tw/category/pcnotebook/%E4%BC%BA%E6%9C%8D%E5%99%A8/feed/"],
+    fallbackFeedUrls: ["https://technews.tw/category/pcnotebook/%E4%BC%BA%E6%9C%8D%E5%99%A8/"],
+    articleUrlPattern: /^https:\/\/(?:[\w-]+\.)?technews\.tw\/20\d{2}\/\d{2}\/\d{2}\/[^/?#]+\/?$/i,
+    originalLanguage: "zh", fallbackIndustry: "数据中心硬件", discoveryLimit: 12, limit: 6
+  },
+  {
+    sourceId: "yicai_news", sourceName: "第一财经",
+    feedUrls: ["https://www.yicai.com/news/"], discoveryType: "html",
+    articleUrlPattern: /^https:\/\/(?:www\.)?yicai\.com\/news\/\d+\.html$/i,
+    originalLanguage: "zh", fallbackIndustry: "核心零部件", discoveryLimit: 18, limit: 6,
+    include: /数据中心|算力|服务器|电网|光通信|光芯片|光模块|散热|液冷|连接器|线束|汽车电子|半导体|晶圆|封装|供应链/i
+  },
+  {
+    sourceId: "kr36_news", sourceName: "36氪",
+    feedUrls: ["https://www.36kr.com/feed-article", "https://www.36kr.com/feed-newsflash"],
+    fallbackFeedUrls: ["https://www.36kr.com/newsflashes/catalog/0"],
+    articleUrlPattern: /^https:\/\/(?:www\.)?36kr\.com\/(?:newsflashes|p)\/\d+$/i,
+    originalLanguage: "zh", fallbackIndustry: "核心零部件", discoveryLimit: 12, limit: 6,
+    include: /数据中心|算力|服务器|光通信|光模块|散热|液冷|连接器|线束|汽车电子|半导体|晶圆|封装|供应链/i
   },
   {
     sourceId: "inventec_server_news", sourceName: "Inventec Enterprise Business Group",
@@ -2270,7 +2307,15 @@ async function fetchJson(url, headers = {}) {
   return response.json();
 }
 
-function parseRssItems(xml) {
+function parseRssItems(xml, sourceId = "") {
+  const usePublisherDate = ["kr36_news","technews_tw"].includes(sourceId);
+  const publicationDate = value => {
+    if (!usePublisherDate) return toDateString(value);
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("en-CA",{
+      timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"
+    }).format(date);
+  };
   const normalizeItemUrl = (value = "") => {
     const decoded = decodeHtml(value).trim();
     try {
@@ -2293,12 +2338,18 @@ function parseRssItems(xml) {
       return decodeHtml(result?.[1] || "");
     };
 
-    return {
-      title: get("title"),
-      link: normalizeItemUrl(get("link")),
-      publishedAt: toDateString(get("pubDate")),
-      description: get("description")
-    };
+    const link = normalizeItemUrl(get("link"));
+    const entry = {title:get("title"),link,publishedAt:publicationDate(get("pubDate")),description:get("description")};
+    if (sourceId==="kr36_news" && /^https:\/\/(?:www\.)?36kr\.com\/p\/\d+/iu.test(link)) {
+      const html = item.match(/<description>\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*<\/description>/iu)?.[1] || "";
+      const body = extractBody(`<article>${html}</article>`);
+      if (body.bodyStatus==="ok" && body.bodyEvidence.length>=3
+        && !/全文(?:见|查看)|继续阅读|点击阅读全文/u.test(body.bodyEvidence.at(-1))) {
+        entry.feedBody = body.bodyEvidence;
+        entry.originalDisclosureUrl = originalDisclosureUrl(html,link);
+      }
+    }
+    return entry;
   });
 
   const atomItems = Array.from(xml.matchAll(/<entry\b[\s\S]*?<\/entry>/gi)).map((match) => {
@@ -2342,7 +2393,7 @@ function parseListingDate(value) {
   return gasgoo ? `${gasgoo[1]}-${gasgoo[2]}-${gasgoo[3]}` : "";
 }
 
-function extractHtmlMetadata(html, url) {
+function extractHtmlMetadata(html, url, sourceId) {
   const getMeta = (name) => {
     const tag = Array.from(html.matchAll(/<meta\b[^>]*>/gi)).map((match) => match[0])
       .find((entry) => new RegExp(`(?:property|name)=["']${name}["']`, "i").test(entry));
@@ -2352,7 +2403,11 @@ function extractHtmlMetadata(html, url) {
   const published = getMeta("article:published_time") || getMeta("datePublished")
     || html.match(/"datePublished"\s*:\s*"([^"]+)"/i)?.[1]
     || html.match(/<time\b[^>]*datetime=["']([^"']+)/i)?.[1] || "";
-  return { title: normalizeListingTitle(title), publishedAt: toDateString(published) || parseListingDate(url) };
+  const sourceDate = sourceId==="ijiwei" ? html.match(/"published_time"\s*:\s*"?(20\d{2})(\d{2})(\d{2})\d{6}/u)?.slice(1,4).join("-")
+    : sourceId==="yicai_news" ? html.match(/\['actime',\s*'(20\d{2}-\d{2}-\d{2})T/u)?.[1]
+      : sourceId==="eet_china" ? url.match(/\/news\/(20\d{2})(\d{2})(\d{2})\d+\.html/u)?.slice(1,4).join("-") : "";
+  return {title:normalizeListingTitle(title),publishedAt:sourceDate || toDateString(published) || parseListingDate(url),
+    description:getMeta("description") || getMeta("og:description")};
 }
 
 function normalizeListingTitle(value) {
@@ -2379,11 +2434,16 @@ function parseHtmlListingLinks(html, sourceConfig) {
     let link;
     try { link = new URL(decodeHtml(match[1]), sourceConfig.feedUrls[0]).href; } catch { continue; }
     if (!sourceConfig.articleUrlPattern.test(link) || sourceConfig.feedUrls.includes(link)) continue;
+    if (sourceConfig.sourceId==="kr36_news") link=link.replace("https://36kr.com/","https://www.36kr.com/");
     const title = normalizeListingTitle(match[2]);
-    if (title.length < 12 || title.length > 250) continue;
+    if (title.length < (sourceConfig.originalLanguage==="zh" ? 6 : 12) || title.length > 250) continue;
     candidates.push({ title, link, publishedAt: parseListingDate(link), description: "" });
   }
-  return dedupeArticles(candidates).slice(0, sourceConfig.discoveryLimit || 8);
+  const unique = dedupeArticles(candidates);
+  if (sourceConfig.include && sourceConfig.originalLanguage==="zh") {
+    unique.sort((a,b)=>Number(sourceConfig.include.test(b.title))-Number(sourceConfig.include.test(a.title)));
+  }
+  return unique.slice(0, sourceConfig.discoveryLimit || 8);
 }
 
 async function parseHtmlListingItems(sourceConfig, feeds) {
@@ -2392,9 +2452,13 @@ async function parseHtmlListingItems(sourceConfig, feeds) {
   if (metric) metric.rawParsed = links.length;
   const settled = await mapWithConcurrency(links, 4, async (item) => {
     if (item.publishedAt) return item;
+    if (sourceConfig.sourceId==="eet_china") {
+      const date = item.link.match(/\/news\/(20\d{2})(\d{2})(\d{2})\d+\.html/u);
+      if (date) return {...item,publishedAt:date.slice(1,4).join("-")};
+    }
     const detail = await fetchText(item.link, {}, { timeoutMs: 10000 });
-    const metadata = extractHtmlMetadata(detail, item.link);
-    return { ...item, title: metadata.title || item.title, publishedAt: metadata.publishedAt };
+    const metadata = extractHtmlMetadata(detail, item.link, sourceConfig.sourceId);
+    return { ...item, title: metadata.title || item.title, publishedAt: metadata.publishedAt, description: metadata.description || item.description };
   });
   const items = settled.flatMap((result, index) => {
     if (result.status === "fulfilled") return [result.value];
@@ -2473,7 +2537,7 @@ function parseFeedItems(sourceId, feeds = []) {
   const items = [];
   for (const feed of feeds) {
     try {
-      const parsedItems = sourceId === "supermicro_newsroom" ? parseSupermicroListing(feed.text) : parseRssItems(feed.text);
+      const parsedItems = sourceId === "supermicro_newsroom" ? parseSupermicroListing(feed.text) : parseRssItems(feed.text,sourceId);
       items.push(...parsedItems);
       if (metric) {
         metric.rawParsed += parsedItems.length;
@@ -2631,26 +2695,41 @@ async function fetchEditorialRssCandidates(sourceConfig) {
     sourceId: sourceConfig.sourceId,
     sourceName: sourceConfig.sourceName,
     processType: sourceConfig.discoveryType === "html" ? "html" : "rss",
-    feedUrls: sourceConfig.feedUrls,
+    feedUrls: [...sourceConfig.feedUrls,...(sourceConfig.fallbackFeedUrls || [])],
     limit: sourceConfig.limit
   });
   const feeds = await fetchFeedTexts(sourceConfig.sourceId, sourceConfig.feedUrls, sourceConfig.feedEncoding);
-  const items = sourceConfig.discoveryType === "html"
+  let items = sourceConfig.discoveryType === "html"
     ? await parseHtmlListingItems(sourceConfig, feeds)
     : parseFeedItems(sourceConfig.sourceId, feeds);
+  if (!items.length && sourceConfig.fallbackFeedUrls?.length) {
+    const backup = await fetchFeedTexts(sourceConfig.sourceId,sourceConfig.fallbackFeedUrls,sourceConfig.feedEncoding);
+    items = await parseHtmlListingItems(sourceConfig,backup);
+    if (items.length) getSourceMetric(sourceConfig.sourceId).status = "executed";
+  }
+  if (sourceConfig.sourceId==="kr36_news") items = items.flatMap(item=>{
+    try {
+      const url=new URL(item.link);
+      if (url.hostname==="36kr.com") url.hostname="www.36kr.com";
+      if (url.searchParams.get("f")==="rss") url.searchParams.delete("f");
+      url.hash="";
+      return sourceConfig.articleUrlPattern.test(url.href) ? [{...item,link:url.href}] : [];
+    } catch { return []; }
+  });
   const metric = getSourceMetric(sourceConfig.sourceId);
   if (metric) metric.latestArticleDate = items.map((item) => item.publishedAt).filter(Boolean).sort().at(-1) || null;
   return collectEditorialCandidates(sourceConfig, items);
 }
 
 async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, detailFetcher = fetchArticleText } = {}) {
-  let pageText = "";
-  let bodyEvidence = [];
+  let bodyEvidence = v3Enabled ? item.feedBody || [] : [];
+  let pageText = bodyEvidence.join(" ").slice(0,6000);
   let detailFetchError = null;
+  let disclosedUrl = item.originalDisclosureUrl || "";
   // V3 evaluates events across the article body. The source's legacy detail
   // flag must not silently turn a selected V3 candidate into an RSS-only one.
-  const detailAttempted = Boolean(fetchDetail && (v3Enabled || sourceConfig.fetchArticlePage));
-  let bodyStatus = detailAttempted ? "unavailable" : "not_requested";
+  const detailAttempted = Boolean(fetchDetail && !bodyEvidence.length && (v3Enabled || sourceConfig.fetchArticlePage));
+  let bodyStatus = bodyEvidence.length ? "full_text" : detailAttempted ? "unavailable" : "not_requested";
   if (detailAttempted) {
     const metric = getSourceMetric(sourceConfig.sourceId);
     if (metric) metric.bodyFetchAttempted += 1;
@@ -2658,6 +2737,7 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
       const detail = await detailFetcher(item.link, sourceConfig.sourceId);
       pageText = typeof detail === 'string' ? detail : detail.text;
       bodyEvidence = Array.isArray(detail.bodyEvidence) ? detail.bodyEvidence : [];
+      disclosedUrl = detail.originalDisclosureUrl || "";
       bodyStatus = bodyEvidence.length ? "full_text" : "unavailable";
       if (metric && !bodyEvidence.length) metric.bodyExtractInsufficient += 1;
     } catch (error) {
@@ -2692,6 +2772,7 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
       }, analysisEvidence, sourceConfig.sourceName, summaryEvidence);
 
   if (v3Enabled && process.env.NEWS_FULL_REVIEW_BODIES) {
+    article._reviewOriginalUrls = disclosedUrl;
     article._reviewSourceSummary = publicSummary(item.title,item.description);
     article._reviewBodyFailure = bodyEvidence.length ? "" : inputFailure(article._v3DetailError,detailAttempted);
   }
@@ -2729,10 +2810,11 @@ async function fetchArticleText(url, sourceId) {
     Accept: "text/html,application/xhtml+xml"
   }, { timeoutMs: 12000 });
   const readableHtml = normalizeArticleBodyHtml(html, sourceId);
-  const body = v3Enabled ? extractBody(readableHtml) : null;
+  const body = v3Enabled ? extractBody(readableHtml,{includeMarkup:chineseTrialSources.has(sourceId)}) : null;
   return { text: body?.bodyStatus === 'ok' ? body.bodyEvidence.join(' ').slice(0, 6000)
     : v3Enabled ? "" : extractArticleText(html, sourceId),
-    bodyEvidence: body?.bodyStatus === 'ok' ? body.bodyEvidence : [] };
+    bodyEvidence: body?.bodyStatus === 'ok' ? body.bodyEvidence : [],
+    originalDisclosureUrl: body?.bodyStatus === 'ok' && chineseTrialSources.has(sourceId) ? originalDisclosureUrl(body.bodyHtml, url) : "" };
 }
 
 function htmlFragmentToText(value = "") {
@@ -2907,6 +2989,8 @@ async function fetchSecArticles() {
             dataSourceType: "真实采集",
             evidenceAvailability: v3Enabled ? "summary_only" : undefined
           }, `${text} filing`, "SEC EDGAR");
+          if (v3Enabled) article._reviewFiling = {accessionNumber, reportDate:recent.reportDate?.[index],
+            items:recent.items?.[index] || ""};
           results.push(article);
           metric.articleTransformSucceeded += 1;
         } catch (error) {
@@ -3580,6 +3664,7 @@ async function writeSourceFunnelDiagnostics({ dedupedArticles, safetyResult, art
         rawParsed: "RSS entries or HTML article links parsed across successful discovery requests; SEC counts inspected recent filing rows.",
         latestArticleDate: "Latest dated item discovered by this source; null if no dated items were found.",
         bodyFetchSuccess: "Article page requests in this run that yielded usable body evidence.",
+        bodyFeedFullText: "Candidate articles supplied with full text by the publisher's RSS feed.",
         bodyCachedFullText: "Previously completed article snapshots reused with full body evidence; not fetched in this run.",
         bodyFetchAttempted: "Selected article pages requested for full-text extraction.",
         bodyFetchFailure: "Selected article page requests that failed before extraction.",
@@ -3636,6 +3721,7 @@ async function writeSourceFunnelDiagnostics({ dedupedArticles, safetyResult, art
           globalDuplicateDropped: sumMetric(executedMetrics, "globalDuplicateDropped"),
           bodyFetchAttempted: sumMetric(executedMetrics, "bodyFetchAttempted"),
           bodyFetchSuccess: sumMetric(executedMetrics, "bodyFetchSuccess"),
+          bodyFeedFullText: sumMetric(executedMetrics, "bodyFeedFullText"),
           bodyCachedFullText: sumMetric(executedMetrics, "bodyCachedFullText"),
           bodyFetchFailure: sumMetric(executedMetrics, "bodyFetchFailure"),
           bodyExtractInsufficient: sumMetric(executedMetrics, "bodyExtractInsufficient"),
@@ -4088,7 +4174,7 @@ async function probeNewsSources() {
     const bodyErrors = [];
     if (bodyLimit && result.status === "fulfilled") {
       const inspected = await Promise.allSettled(result.value.slice(0, bodyLimit).map((item) =>
-        fetchArticleText(item.link, configs[index].sourceId)
+        item.feedBody?.length ? Promise.resolve({bodyEvidence:item.feedBody}) : fetchArticleText(item.link, configs[index].sourceId)
       ));
       for (const entry of inspected) {
         if (entry.status === "fulfilled" && entry.value.bodyEvidence?.length) bodyFetched += 1;
@@ -4425,6 +4511,7 @@ async function collectV3EditorialArticles() {
       if (metric) metric.articleTransformSucceeded += 1;
       if (metric && result.value.article.evidenceAvailability === "full_text") {
         if (cachedArticle) metric.bodyCachedFullText += 1;
+        else if (item.feedBody?.length) metric.bodyFeedFullText += 1;
         else metric.bodyFetchSuccess += 1;
       }
       if (fetchDetail && result.value.detailOutcome.status === "failed") {
@@ -4536,7 +4623,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
         droppedArticles.push({ id: repairedArticle.id, title: repairedArticle.title, reason: result.exclusionReason });
         continue;
       }
-      const { _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure, businessDropReason, lowValueReason, safetyReason,
+      const { _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure, _reviewFiling, _reviewOriginalUrls, businessDropReason, lowValueReason, safetyReason,
         bodyEvidence: _bodyEvidence, ...publicArticle } = repairedArticle;
       const attributableEvidence = result.unifiedTagging?.mainEvent?.evidence
         || result.unifiedTagging?.engineeringConclusion || "";
@@ -4623,7 +4710,7 @@ async function classifyWithV3(dedupedArticles, legacyPipeline, options = {}) {
     } catch (error) {
       const reason = sanitizeDiagnosticError(error);
       articleWarnings.push({ id: sourceArticle.id, title: sourceArticle.title, reason: `V3 classification needs review: ${reason}` });
-      const { bodyEvidence: _bodyEvidence, _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure,
+      const { bodyEvidence: _bodyEvidence, _candidateId, _v3DetailDeferred, _v3DetailError, _reviewSourceSummary, _reviewBodyFailure, _reviewFiling, _reviewOriginalUrls,
         ...publicArticle } = sourceArticle;
       articles.push({ ...publicArticle, tags: [], searchTags: publicArticle.tags || [],
         relevance: "未知", importance: "未知", showByDefault: false,
@@ -4912,18 +4999,20 @@ async function main() {
     const relatedSources = ["light_reading","lightwave_data_center","data_center_dynamics","datacenter_dynamics",
       "electronics_cooling","storagereview","gasgoo","wiring_harness_news","semiconductor_engineering",
       "data_center_frontier","cabling_installation","cfol_news","trendforce_news","supermicro_newsroom",
-      "inventec_server_news","ase_press","vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news","sec_edgar"];
+      "eet_china","ijiwei","technews_tw","inventec_server_news","ase_press","vertiv_news","coolit_news","wiwynn_news","aptiv_news","leoni_news","sec_edgar"];
     const reviewBodies = Object.fromEntries(dedupedArticles.map(article=>[
       article._candidateId || createCandidateId(article), {
         paragraphs:article.evidenceAvailability==="full_text" ? article.bodyEvidence || [] : [],
         summary:article._reviewSourceSummary || "",
+        originalDisclosureUrl:article._reviewOriginalUrls || "",
+        filing:article._reviewFiling,
         reason:article.sourceId==="sec_edgar" ? "index_only" : article._reviewBodyFailure
       }
     ]));
     const alternatives = observedArticles.filter(article=>article.evidenceAvailability==="full_text"
-      && (article.sourceCategory==="official" || relatedSources.includes(article.sourceId))
-      && !isConsumerStory(article)).map(({title,publishedAt,sourceId,sourceUrl,bodyEvidence})=>({
-        title,publishedAt,sourceId,sourceUrl,bodyEvidence
+      && (article.sourceCategory==="official" || relatedSources.includes(article.sourceId) || chineseTrialSources.has(article.sourceId))
+      && !isConsumerStory(article)).map(({title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,_reviewOriginalUrls})=>({
+        title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,originalDisclosureUrl:_reviewOriginalUrls
       }));
     await fs.writeFile(process.env.NEWS_FULL_REVIEW_BODIES,JSON.stringify({
       generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies, alternatives,

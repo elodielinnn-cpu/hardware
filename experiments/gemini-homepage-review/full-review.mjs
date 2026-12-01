@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { activeProducts, isConsumerStory, matchProducts } from '../news-screening/scope.mjs';
+import { activeProducts, businessLanguage, isConsumerStory, matchProducts } from '../news-screening/scope.mjs';
 import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 import { hideDuplicateHomepageEvents } from '../news-filter-v3/news-filter-v3.mjs';
 import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
@@ -7,8 +7,8 @@ import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
 import { citationSentence, entityText, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
-export const FULL_REVIEW_VERSION = 'full-article-review-v3';
-export const isFullApprovalVersion = version => ['full-article-review-v1','full-article-review-v2',FULL_REVIEW_VERSION].includes(version);
+export const FULL_REVIEW_VERSION = 'full-article-review-v4';
+export const isFullApprovalVersion = version => ['full-article-review-v1','full-article-review-v2','full-article-review-v3',FULL_REVIEW_VERSION].includes(version);
 export const reviewTiers = ['focus','observation','archive','needs_evidence'];
 const factKinds = ['product_change','engineering_result','adoption_or_delivery','capacity_change','procurement',
   'collaboration','operating_change','market_shift','policy_or_supply_risk'];
@@ -82,6 +82,9 @@ function locateEvidence(packet,fact) {
   });
 }
 
+const primaryObjectTerms = value => businessLanguage(value)
+  .split(/\b(?:for|designed for|compatible with|connects? to|works? with|integrates? (?:with|into)|used (?:in|with)|serves?)\b|适用(?:于)?|用于|面向|接入|服务于|兼容|配套/u,1)[0];
+
 function validateFact(packet,hash,fact,tier,article,profile) {
   const reject = reason => ({state:'needs_evidence',reason});
   if (!fact || !factKinds.includes(fact.kind) || !Array.isArray(fact.citations)
@@ -89,10 +92,10 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   if (!fact.subject.trim() || !fact.object.trim() || !fact.change.trim()) return reject('missing_fact_fields');
   const located = locateEvidence(packet,fact);
   const actions = located.filter(c=>c.role==='action');
-  const actionText = actions.map(c=>c.quote).join(' ');
+  const actionText = businessLanguage(actions.map(c=>c.quote).join(' '));
   const hasAction = actions.some(c=>(includes(c.quote,fact.subject) || includes(c.quote,fact.object)
     || (/\d/u.test(c.quote) && citationSentence(c)!==c.quote.trim()) || (/\d/u.test(c.quote) && /\bwe\b/iu.test(c.quote)))
-    && (concrete.test(c.quote) || cooperation.test(c.quote) || signed.test(c.quote)));
+    && (concrete.test(businessLanguage(c.quote)) || cooperation.test(businessLanguage(c.quote)) || signed.test(businessLanguage(c.quote))));
   if (!hasAction) {
     return reject('missing_action_evidence');
   }
@@ -125,20 +128,23 @@ function validateFact(packet,hash,fact,tier,article,profile) {
         && !/\b(?:for|on|in|used|with|connects?|feeds?|requires?)\b|用于|搭载|应用于|接入/u.test(part.slice(0,boundary));
     });
   })) ? fact.object_type : '';
-  const directMatches = matchProducts([fact.object,declaredType].join(' '),profile,['datacom','automotive']);
-  const linkedMatches = bridges.flatMap(c=>matchProducts(c.quote,profile,['datacom','automotive'])
+  const directMatches = matchProducts([primaryObjectTerms(fact.object),primaryObjectTerms(declaredType)].join(' '),profile,['datacom','automotive']);
+  const collaborationScope = /(?:合作|协议).{0,16}(?:聚焦|共同开发|联合开发|旨在|围绕)|^(?:the|this) (?:partnership|collaboration|agreement).{0,55}(?:to develop|focus(?:es|ed)? on|will develop)/iu;
+  const collaborationEvidence = fact.kind==='collaboration' ? bridges.filter(c=>collaborationScope.test(businessLanguage(c.quote))
+    && actions.some(action=>referencesAction(action,c))) : [];
+  const linkedMatches = collaborationEvidence.flatMap(c=>matchProducts(primaryObjectTerms(c.quote.split(/[.!?。！？]/u)[0]),profile,['datacom','automotive'])
     .filter(p=>p.productId===fact.business_id));
   const products = (directMatches.length?directMatches:linkedMatches).filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
     && packet.products.some(option=>option.id===p.productId));
   const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0] : null);
   const reportedIndustry = attribution && ['market_shift','operating_change'].includes(fact.kind)
-    && application.test(fact.object) && actions.find(c=>application.test(c.quote) && /\d/u.test(c.quote)
+    && application.test(businessLanguage(fact.object)) && actions.find(c=>application.test(businessLanguage(c.quote)) && /\d/u.test(c.quote)
       && /\b(?:revenue|orders?|backlog|guidance|capex)\b/iu.test(c.quote));
-  const downstream = located.find(c=>c.role==='downstream' && linked(c) && application.test(c.quote))
+  const downstream = located.find(c=>c.role==='downstream' && linked(c) && application.test(businessLanguage(c.quote)))
     || (reportedIndustry ? {...reportedIndustry,role:'downstream'} : null);
   const status = located.filter(c=>c.role==='status' && actions.some(action=>referencesAction(action,c)) && !rumor.test(c.quote));
   const numeric = located.filter(c=>c.role==='value' && linked(c) && /\d/u.test(c.quote));
-  const core = [...actions,...explicitObjects,...(product && !directMatches.length?bridges:[]),...numeric];
+  const core = [...actions,...explicitObjects,...(product && !directMatches.length?collaborationEvidence:[]),...numeric];
   if (subject) core.push(subject);
   else if (attribution && !inAction(fact.subject)) core.push({role:'subject',paragraph_id:attribution.paragraph_id,quote:attribution.text});
   let kind = fact.kind;
@@ -149,7 +155,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   if (kind==='collaboration' && !cooperation.test(actionText)) return reject('collaboration_not_supported');
   if (kind==='procurement' && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
 
-  const phaseFor = (text) => {
+  const phaseFor = (source) => {
+    const text = businessLanguage(source);
     if (/\b(?:not yet|has not|have not|no longer|never)\b|尚未|并未|未曾/iu.test(text)) return 'unknown';
     const stage = factStage({type:kind,quote:text});
     if (signed.test(text) && !['planned','shipped','in_use','in_production'].includes(stage)) return 'contracted';
@@ -170,7 +177,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
       return {state:'archive',reason:'technical_reference_without_new_milestone'};
     }
     if (!product) return {...reject('object_business_unmapped'),verified};
-    if (product.relationshipLevel!=='direct' && !impact.test(downstream?.quote || '')) {
+    if (product.relationshipLevel!=='direct' && !impact.test(businessLanguage(downstream?.quote))) {
       return {...reject('business_impact_unverified'),verified};
     }
     if (['capacity_change','adoption_or_delivery','product_change','collaboration','procurement'].includes(kind) && !stageMap[phase]) {
@@ -236,7 +243,7 @@ export function approveArticle(article, decision, now) {
     defaultFeedAudit:{...article.defaultFeedAudit,defaultHideReason:'',eventType:event.eventType,
       eventEvidenceText:event.evidence,eventStage:event.stage==='planned'?'confirmed_future':
         event.stage==='validation'?'preparation_validation':'occurred',
-      evidenceConfidence:article.sourceCategory==='official'?'official':'attributed_report'},
+      evidenceConfidence:(article.sourceCategory==='official' || ['filing','filing_ir'].includes(proof.evidenceSource?.kind))?'official':'attributed_report'},
     unifiedTagging:{...article.unifiedTagging,mainEvent:event,homepageEvent:event},
     v3Audit:{...article.v3Audit,eventStage:event.stage,evidenceSufficiency:'sufficient'}};
   const review = {...proof,verdict:'SHOW',reviewedAt:now.toISOString(),articleEvidence:event.evidence};
@@ -259,21 +266,30 @@ export function compareNewAdmission(candidate, existing, queue) {
   const event = candidate.unifiedTagging?.mainEvent;
   const sameObject = previous => normalizeText(event?.actor) && normalizeText(event.actor)===normalizeText(previous?.actor)
     && normalizeText(event?.object) && normalizeText(event.object)===normalizeText(previous?.object);
+  const disclosure = canonicalUrl(current?.evidenceSource?.originalDisclosureUrl);
+  const resourceUrls = [candidate.sourceUrl,current?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
+  const origins = new Set();
+  const milestones = new Set(['contracted','validated','shipped','in_use','in_production']);
+  const comparable = [];
   for (const old of existing) {
     const prior = old.homepageQualityReview;
-    const newUrls = [candidate.sourceUrl,current?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
-    if ([old.sourceUrl,prior?.evidenceSource?.url].map(canonicalUrl).some(url=>url && newUrls.includes(url))) {
-      return {state:'duplicate',duplicateOf:old.sourceUrl};
-    }
+    const previous = old.unifiedTagging?.mainEvent;
+    const priorResources = [old.sourceUrl,prior?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
+    if (priorResources.some(url=>resourceUrls.includes(url))) return {state:'duplicate',duplicateOf:old.sourceUrl};
     if (current?.key && current.key===prior?.key) return {state:'duplicate',duplicateOf:old.sourceUrl};
+    if (sameObject(previous) && milestones.has(current?.phase) && milestones.has(prior?.phase)
+      && current.phase!==prior.phase) continue;
+    const priorDisclosure = canonicalUrl(prior?.evidenceSource?.originalDisclosureUrl);
+    if ((disclosure && [...priorResources,priorDisclosure].includes(disclosure))
+      || (priorDisclosure && resourceUrls.includes(priorDisclosure))) {
+      if (sameObject(previous) && event.eventType===previous?.eventType && event.stage===previous?.stage) {
+        return {state:'duplicate',duplicateOf:old.sourceUrl};
+      }
+      // One source document can disclose several developments; ambiguous translations need review.
+      origins.add(old.id);
+    }
+    comparable.push(old);
   }
-  // Public stages group distinct milestones such as first shipment and start of production.
-  const milestones = new Set(['contracted','validated','shipped','in_use','in_production']);
-  const comparable = existing.filter(old=>{
-    const prior = old.homepageQualityReview;
-    return !(sameObject(old.unifiedTagging?.mainEvent) && milestones.has(current?.phase)
-      && milestones.has(prior?.phase) && current.phase!==prior.phase);
-  });
   const pair = [...comparable,candidate];
   const protectedIds = new Set(comparable.map(a=>a.id));
   const options = {protectedIds};
@@ -282,7 +298,7 @@ export function compareNewAdmission(candidate, existing, queue) {
   if (hidden?.showByDefault===false) return {state:'duplicate',duplicateOf:hidden.v3Audit?.homepageDuplicateOf};
   const suspect = comparable.find(old=>{
     const before = old.unifiedTagging?.mainEvent;
-    return sameObject(before)
+    return origins.has(old.id) || sameObject(before)
       && (event.stage===before?.stage || ['unknown','not_applicable'].includes(event.stage)
         || ['unknown','not_applicable',undefined].includes(before?.stage));
   });

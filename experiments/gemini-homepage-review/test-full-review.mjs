@@ -146,4 +146,29 @@ assert.equal(validateFullDecision(issuer,makeFullPacket(issuer,disclosure,profil
   {kind:'filing',url:'https://www.sec.gov/Archives/test'}),disclosed,profile).state,'eligible');
 assert.equal(validateFullDecision(issuer,makeFullPacket(issuer,disclosure,profile,new Set(['sec_edgar'])),
   disclosed,profile).reason,'missing_subject_evidence');
+const panel = 'Acme announced the Alpha remote power panel for rack-scale systems used in large data centers.';
+const panelContext = 'The Alpha remote power panel is compatible with the rack-scale system, and can be installed upstream.';
+const panelFact = outputFor(panel,{object:'Alpha remote power panel for rack-scale systems',
+  object_type:'remote power panel',kind:'product_change',business_id:'ai_rack_scale_integration',
+  citations:[citation('action',panel),citation('downstream',panelContext,'p2')]});
+assert.equal(validateFullDecision(a,makeFullPacket(a,[panel,panelContext],profile,new Set(['specialist'])),
+  panelFact,profile).reason,'object_business_unmapped');
+
+const alternativeBody = {...a,sourceId:'reporting',sourceUrl:'https://example.org/translated',
+  originalDisclosureUrl:a.sourceUrl,bodyEvidence:[launch]};
+const referenced = await runFullReview(review({fresh:[a],alternatives:[alternativeBody],
+  bodies:{a:{reason:'request_failed'}}}));
+assert.equal(referenced.sourceStats.reporting.providedEventEvidence,1);
+assert.equal(referenced.articles.find(item=>item.id==='a').homepageQualityReview.evidenceSource.url,alternativeBody.sourceUrl);
+const secondAttribution = await runFullReview(review({fresh:[b],previous:referenced.articles,store:referenced.store,
+  bodies:{b:{paragraphs:[launch],originalDisclosureUrl:a.sourceUrl}}}));
+assert.equal(secondAttribution.sourceStats.specialist.newHistoricalDuplicates,1);
+assert.equal(secondAttribution.store.fullIntake.b.state,'duplicate');
+assert.deepEqual(secondAttribution.articles.find(item=>item.id==='a'),referenced.articles.find(item=>item.id==='a'));
+
+const traditional = '甲公司今日宣布新款液冷冷板，面向高密度資料中心的機櫃。';
+const traditionalArticle = {...a,title:'甲公司發布資料中心液冷冷板',originalLanguage:'zh'};
+const traditionalReply = outputFor(traditional,{subject:'甲公司',object:'液冷冷板',object_type:'冷板',business_id:'cold_plate'});
+assert.equal(validateFullDecision(traditionalArticle,makeFullPacket(traditionalArticle,[traditional],profile,new Set()),
+  traditionalReply,profile).state,'eligible');
 console.log('Full-text review regression checks passed.');
