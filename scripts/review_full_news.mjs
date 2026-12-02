@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadBusinessProfile } from '../experiments/news-filter-v3/business-profile.mjs';
 import { createReviewRelay, reviewProviders } from '../experiments/gemini-homepage-review/review-relay.mjs';
+import { openReviewQuota, reviewTimeBudget } from '../experiments/gemini-homepage-review/daily-quota.mjs';
 import { FULL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
 import { fetchFilingEvidence } from '../experiments/gemini-homepage-review/evidence-input.mjs';
 import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mjs';
@@ -31,12 +32,10 @@ if (previous.metadata.homepageReviewMode!=='required' || bodies.generatedAt!==fr
   || !Array.isArray(queue.items)) throw new Error('Review inputs do not match the collection run');
 
 const now = new Date();
-const requestedArticles = Number(process.env.MAX_REVIEW_CANDIDATES ?? 12);
-if (!Number.isSafeInteger(requestedArticles) || requestedArticles<0) throw new Error('Invalid MAX_REVIEW_CANDIDATES');
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
-  limit:Math.min(12,requestedArticles),
-  relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,
+  relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
+    timeBudgetMs:reviewTimeBudget(process.env),
     timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000)})
 });
 await fs.mkdir(outputDir,{recursive:true});

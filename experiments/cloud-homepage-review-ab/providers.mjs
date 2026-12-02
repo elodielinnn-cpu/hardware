@@ -74,7 +74,14 @@ function limitDetails(provider,headers,payload) {
   const daily = quotaNames.some(name=>/per[_ -]?day|daily/iu.test(name))
     || /(?:per day|daily (?:request|token|limit)|\b[RT]PD\b)/iu.test(payload.error?.message || "")
     || (provider==="groq" && headers?.get?.("x-ratelimit-remaining-requests")==="0");
-  return {kind:daily?"daily_or_account":"temporary",retryAfterMs:Number.isFinite(retryAfterMs)?retryAfterMs:null};
+  const reset = provider==="groq" && daily && headers?.get?.("x-ratelimit-remaining-requests")==="0"
+    ? headers.get("x-ratelimit-reset-requests") : "";
+  const units={h:3600000,m:60000,s:1000,ms:1};
+  const dailyResetMs=/^(?:\d+(?:\.\d+)?(?:ms|h|m|s))+$/u.test(reset || "")
+    ? [...reset.matchAll(/(\d+(?:\.\d+)?)(ms|h|m|s)/gu)].reduce((sum,[,n,unit])=>sum+Number(n)*units[unit],0)
+    : null;
+  return {kind:daily?"daily_or_account":"temporary",retryAfterMs:Number.isFinite(retryAfterMs)?retryAfterMs:null,
+    ...(dailyResetMs?{dailyResetMs}:{})};
 }
 
 export async function requestProvider({ provider, providerConfig, schema, systemPrompt, candidate, apiKey, fetchImpl, timeoutMs, maxRetries, maxOutputTokens, sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {

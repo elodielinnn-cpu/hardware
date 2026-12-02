@@ -12,7 +12,7 @@ on:
     - cron: "17 * * * *"
 
 concurrency:
-  group: update-reviewed-news-${{ github.ref }}
+  group: news-review-cloud-quota
   cancel-in-progress: false
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
   update-news:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     env:
       NEWS_FILTER_MODE: v3
       NEWS_KEEP_REVIEWED: "1"
@@ -31,13 +31,12 @@ jobs:
       GEMINI_REVIEW_CANDIDATES_PATH: outputs/gemini-homepage-review/candidates.json
       GEMINI_REVIEW_STORE_PATH: outputs/gemini-homepage-review/latest.json
       GEMINI_RUN_REPORT_PATH: outputs/gemini-homepage-review/run-result.json
-      MAX_REVIEW_CANDIDATES: "12"
       GEMINI_ARTICLE_TIMEOUT_MS: "45000"
-      GEMINI_RUN_INPUT_TOKEN_BUDGET: "50000"
-      GEMINI_RUN_OUTPUT_TOKEN_BUDGET: "3000"
     steps:
       - name: Check out latest published data
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -54,6 +53,7 @@ jobs:
             news-v3-deferred-${{ runner.os }}-
 
       - name: Collect and screen unpublished candidates
+        timeout-minutes: 15
         env:
           RECOVERY_COMMIT: ${{ inputs.restore_reviewed_commit }}
         run: |
@@ -76,13 +76,29 @@ jobs:
           node experiments/gemini-homepage-review/test-full-review.mjs
           node experiments/gemini-homepage-review/test-evidence-input.mjs
           node experiments/gemini-homepage-review/test-relay.mjs
+          node experiments/gemini-homepage-review/test-daily-quota.mjs
 
       - name: Review before publication
+        id: review
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NEWS_GROQ_FAILOVER: ${{ vars.NEWS_GROQ_FAILOVER || 'false' }}
+          NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}
+          GEMINI_FREE_PLAN_CONFIRMED: ${{ vars.GEMINI_FREE_PLAN_CONFIRMED }}
+          GEMINI_FREE_RPD: ${{ vars.GEMINI_FREE_RPD }}
+          GEMINI_FREE_RPM: ${{ vars.GEMINI_FREE_RPM }}
+          GEMINI_FREE_INPUT_TPM: ${{ vars.GEMINI_FREE_INPUT_TPM }}
+          GROQ_FREE_PLAN_CONFIRMED: ${{ vars.GROQ_FREE_PLAN_CONFIRMED }}
+          GROQ_FREE_RPD: ${{ vars.GROQ_FREE_RPD }}
+          GROQ_FREE_RPM: ${{ vars.GROQ_FREE_RPM }}
+          GROQ_FREE_TPD: ${{ vars.GROQ_FREE_TPD }}
+          GROQ_FREE_TPM: ${{ vars.GROQ_FREE_TPM }}
         run: node scripts/review_full_news.mjs "$RUNNER_TEMP/previous-reviewed-news.js" "$RUNNER_TEMP/full-review-bodies.json"
+
+      - name: Save model quota usage
+        if: always() && steps.review.outcome != 'skipped'
+        run: bash scripts/save_review_quota.sh
 
       - name: Publish only reviewed decisions
         run: |
@@ -115,11 +131,12 @@ jobs:
           }
           const report = JSON.parse(fs.readFileSync(path, "utf8"));
           console.log(`- Review status: ${report.manifestStatus}`);
-          console.log(`- Articles selected / calls completed / calls failed / articles deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
+          console.log(`- Articles selected / completed / failed / deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
           console.log(`- Model recommendations (focus or observation / archive): ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
           console.log(`- New approvals / retained published articles: ${report.summary.approved}/${report.summary.pinned}`);
           for (const [provider, usage] of Object.entries(report.providers?.providers || {})) {
             console.log(`- ${provider} (${usage.modelId}): ${usage.calls} calls, ${usage.inputTokens}/${usage.outputTokens} input/output tokens, ${usage.stopReason || "available"}`);
+            if (usage.dailyUsage) console.log(`  - Quota window: ${usage.dailyUsage.calls}/${usage.dailyLimits.calls} requests, ${usage.dailyUsage.inputTokens}/${usage.dailyUsage.outputTokens} input/output tokens`);
           }
           console.log(`- API requests: ${report.usage.requests} (supplements: ${report.summary.supplements})`);
           console.log("- Publication occurs only after valid cloud decisions; a failed job leaves the last published homepage in place.");

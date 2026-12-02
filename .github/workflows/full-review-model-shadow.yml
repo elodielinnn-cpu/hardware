@@ -1,10 +1,10 @@
-name: Compare Gemini and Groq on 12 news articles
+name: Test Gemini and Groq review
 
 on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: Real 7 + 5 relay or independent comparison
+        description: Free-quota relay on all eligible news, or a fixed 12-article comparison
         type: choice
         default: relay
         options:
@@ -25,21 +25,22 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 concurrency:
-  group: news-model-shadow
+  group: news-review-cloud-quota
   cancel-in-progress: false
 
 jobs:
   compare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -50,12 +51,23 @@ jobs:
           name: reviewed-news-${{ inputs.source_run }}
           path: shadow-input
       - name: Freeze articles and run shadow review
+        id: review
         env:
           PUBLICATION_SHA: ${{ inputs.publication_sha }}
           MANUAL_REFERENCE: ${{ inputs.manual_reference }}
           TEST_MODE: ${{ inputs.test_mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}
+          GEMINI_FREE_PLAN_CONFIRMED: ${{ vars.GEMINI_FREE_PLAN_CONFIRMED }}
+          GEMINI_FREE_RPD: ${{ vars.GEMINI_FREE_RPD }}
+          GEMINI_FREE_RPM: ${{ vars.GEMINI_FREE_RPM }}
+          GEMINI_FREE_INPUT_TPM: ${{ vars.GEMINI_FREE_INPUT_TPM }}
+          GROQ_FREE_PLAN_CONFIRMED: ${{ vars.GROQ_FREE_PLAN_CONFIRMED }}
+          GROQ_FREE_RPD: ${{ vars.GROQ_FREE_RPD }}
+          GROQ_FREE_RPM: ${{ vars.GROQ_FREE_RPM }}
+          GROQ_FREE_TPD: ${{ vars.GROQ_FREE_TPD }}
+          GROQ_FREE_TPM: ${{ vars.GROQ_FREE_TPM }}
         run: |
           set -euo pipefail
           [[ "$PUBLICATION_SHA" =~ ^[0-9a-f]{40}$ ]]
@@ -68,6 +80,9 @@ jobs:
           else
             node scripts/compare_full_review_models.mjs shadow-input shadow-output "$TEST_MODE"
           fi
+      - name: Save model quota usage only
+        if: always() && steps.review.outcome != 'skipped'
+        run: bash scripts/save_review_quota.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

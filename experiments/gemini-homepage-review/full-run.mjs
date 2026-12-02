@@ -9,7 +9,7 @@ const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  request, relay, allowSupplements = true, now, limit = 12, inputBudget = 50000, outputBudget = 3000}) {
+  request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -206,7 +206,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
 
   const results = [];
   const selected = [];
-  let requests=0,inputTokens=0,outputTokens=0,completed=0,providerStopped=false;
+  let requests=0,inputTokens=0,outputTokens=0,providerStopped=false;
   const supplementQueue = [];
   const historicalUrls = new Set([...pinned.values()].map(article=>article.sourceUrl));
   let supplements=0,initialRequests=0;
@@ -257,7 +257,6 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       results.push({candidateId:c.id,status:'failed',reason:decision.reason});
       continue;
     }
-    completed++;
     const result = {candidateId:c.id,status:'completed',attemptKind:c.supplement?'supplement':'initial',provider:response.provider,modelId:response.actualModelId,modelOutput,decision:decision.reason || decision.state,verified:decision.verified,factChecks:decision.factChecks};
     if (!relay || !c.supplement || decision.state==='eligible') results.push(result);
     if (decision.state!=='eligible') {
@@ -314,7 +313,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake,
       firstDiscovery:Object.fromEntries([...firstDiscovery].filter(([,entry])=>Date.parse(entry.lastSeenAt)>=now.getTime()-60*86400000))},
     selected,results:finalResults,diagnostics,sourceStats,relay:relayReport,
-    summary:{selected:selected.filter(x=>x.attemptKind==='initial').length,completed,failed:requests-completed,supplements,deferred:diagnostics.filter(x=>x.state==='budget').length,
+    summary:{selected:selected.filter(x=>x.attemptKind==='initial').length,completed:finalResults.filter(x=>x.status==='completed').length,
+      failed:finalResults.filter(x=>x.status==='failed').length,supplements,deferred:diagnostics.filter(x=>x.state==='budget').length,
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,
       hideRecommendations:results.filter(x=>x.modelOutput?.recommendation==='archive').length,
       providerStopped,approved:diagnostics.filter(x=>x.state==='approved').length,

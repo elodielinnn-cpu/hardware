@@ -14,7 +14,8 @@ const bodies=Object.fromEntries(fresh.map(a=>[a.id,body]));
 const queue={items:fresh.map(a=>({candidateId:a.id,articleSnapshot:{...a,bodyEvidence:body}}))};
 const profileArgs={now,fresh,bodies,queue,profile,relatedSources:new Set(['fixture']),store:{},previous:[],allowSupplements:false,limit:12};
 const config={gemini:{modelId:'gemini-fake'},groqRelay:{modelId:'openai/gpt-oss-120b',endpoint:'https://api.groq.com/openai/v1/chat/completions'}};
-const env={GEMINI_API_KEY:'test-gemini',GROQ_API_KEY:'test-groq'};
+const env={GEMINI_API_KEY:'test-gemini',GROQ_API_KEY:'test-groq',GEMINI_FREE_PLAN_CONFIRMED:'true',
+  GEMINI_FREE_RPD:'100',GEMINI_FREE_RPM:'30',GEMINI_FREE_INPUT_TPM:'100000',GROQ_FREE_PLAN_CONFIRMED:'true'};
 assert.deepEqual(reviewProviders(env,config).map(p=>p.name),['gemini']);
 assert.deepEqual(reviewProviders({...env,GROQ_API_KEY:'',NEWS_GROQ_FAILOVER:'true'},config).map(p=>p.name),['gemini']);
 const both=reviewProviders({...env,NEWS_GROQ_FAILOVER:'true'},config).map(p=>({...p,minimumIntervalMs:0}));
