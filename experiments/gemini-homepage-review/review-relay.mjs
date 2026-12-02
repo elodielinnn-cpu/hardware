@@ -8,6 +8,8 @@ const tokenEstimate = value=>{
 };
 const stopStatuses = new Set([400,401,403,404,429]);
 const transientStatuses = new Set([408,500,502,503,504]);
+const truncated = new Set(['MAX_TOKENS','LENGTH']);
+const shortReply = '\nPrevious output was truncated. Return only the single strongest fact, with a short change (at most 100 characters) and at most three citations. Keep every field of the schema.';
 
 export function createReviewRelay({providers,prompt,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
   timeBudgetMs=600000,rateWaitMs=30000,timeoutMs=45000,invoke=requestProvider}) {
@@ -22,7 +24,7 @@ export function createReviewRelay({providers,prompt,fetchImpl=fetch,sleepImpl=sl
   let activeProvider=0;
   const budgetFits = (e,s,estimate)=>s.calls<e.maxCalls && s.inputTokens+estimate<=e.inputBudget
     && e.outputBudget-s.outputTokens>=e.minCompletion;
-  const hasCapacity = (e,s)=>s.calls<e.maxCalls && s.inputTokens<e.inputBudget
+  const hasCapacity = (e,s)=>s.calls<e.maxCalls && (e.maxCompleted===undefined || s.completed<e.maxCompleted) && s.inputTokens<e.inputBudget
     && e.outputBudget-s.outputTokens>=e.minCompletion;
   const exhaust = (e,s,reason,candidateId)=>{
     s.stopReason=reason;
@@ -62,20 +64,29 @@ export function createReviewRelay({providers,prompt,fetchImpl=fetch,sleepImpl=sl
         else failure={type:'input_exceeds_provider_budget'};
         continue;
       }
-      const estimatedUse=estimate+Math.min(e.completionCap,e.outputBudget-s.outputTokens);
-      if (e.tokensPerMinute && estimatedUse>e.tokensPerMinute) {
-        failure={type:'input_exceeds_free_token_rate'};
-        continue;
-      }
+      let compactRetry = false;
       for (;;) {
+        const promptEstimate = estimate+(compactRetry?tokenEstimate(shortReply):0);
+        const estimatedUse=promptEstimate+Math.min(e.completionCap,e.outputBudget-s.outputTokens);
+        if (e.tokensPerMinute && estimatedUse>e.tokensPerMinute) {
+          if (compactRetry) return {error:{type:'output_truncated_retry_budget'},provider:e.name};
+          failure={type:'input_exceeds_free_token_rate'};
+          break;
+        }
         const cadence = s.lastStarted===null ? 0 : Math.max(0,(e.minimumIntervalMs ?? adapters[e.name].minimumIntervalMs)-(now()-s.lastStarted));
         const spacing = Math.max(cadence,tokenSpacing(e,estimatedUse));
-        if (elapsed()+spacing+1000>=timeBudgetMs) return {deferred:true,reason:'run_time_budget'};
-        if (!budgetFits(e,s,estimate)) { exhaust(e,s,'provider_budget',packet.candidateId); break; }
+        if (elapsed()+spacing+1000>=timeBudgetMs) {
+          return compactRetry ? {error:{type:'output_truncated_retry_budget'},provider:e.name} : {deferred:true,reason:'run_time_budget'};
+        }
+        if (!budgetFits(e,s,promptEstimate)) {
+          exhaust(e,s,'provider_budget',packet.candidateId);
+          if (compactRetry) return {error:{type:'output_truncated_retry_budget'},provider:e.name};
+          break;
+        }
         await wait(s,spacing);
         s.lastStarted=now();
         s.calls++;
-        const response=await invoke({provider:e.name,providerConfig:e.config,schema:compactReviewSchema,systemPrompt:prompt,
+        const response=await invoke({provider:e.name,providerConfig:e.config,schema:compactReviewSchema,systemPrompt:compactRetry?prompt+shortReply:prompt,
           candidate:input,apiKey:e.apiKey,fetchImpl,timeoutMs:Math.min(timeoutMs,timeBudgetMs-elapsed()),maxRetries:0,
           maxOutputTokens:Math.min(e.completionCap,e.outputBudget-s.outputTokens)});
         s.inputTokens+=response.usage?.inputTokens || 0;
@@ -87,31 +98,38 @@ export function createReviewRelay({providers,prompt,fetchImpl=fetch,sleepImpl=sl
           tokenWindows.set(e.name,entries);
         }
         const error=response.error;
-        attempts.push({provider:e.name,candidateId:packet.candidateId,kind:supplement?'supplement':'initial',
+        attempts.push({provider:e.name,candidateId:packet.candidateId,kind:compactRetry?'truncation_retry':supplement?'supplement':'initial',
           httpStatus:error?.status || null,finishReason:response.finishReason || null,
           inputTokens:response.usage?.inputTokens || 0,outputTokens:response.usage?.outputTokens || 0,
           latencyMs:response.requestLatencyMs || 0});
         if (error?.status===429) {
           s.rateLimits++;
           const time=error.rateLimit?.retryAfterMs ?? 0;
-          if (error.rateLimit?.kind!=='daily_or_account' && time>0 && time<=rateWaitLeft
+          if (!compactRetry && error.rateLimit?.kind!=='daily_or_account' && time>0 && time<=rateWaitLeft
             && elapsed()+time+1000<timeBudgetMs && s.calls<e.maxCalls) {
             rateWaitLeft-=time;
             await wait(s,time);
             continue;
           }
           exhaust(e,s,error.rateLimit?.kind==='daily_or_account'?'daily_or_account_quota':'rate_limit_wait_exceeded',packet.candidateId);
+          if (compactRetry) return {error:{type:'output_truncated_retry_budget'},provider:e.name};
           break;
         }
         if (error) {
           failure={type:error.type || 'provider_error',status:error.status || null};
           if (stopStatuses.has(error.status)) exhaust(e,s,error.type==='missing_api_key'?'missing_api_key':'provider_configuration',packet.candidateId);
+          if (compactRetry) return {error:failure,provider:e.name};
           if (!supplement && choices.length===1 && !s.stopReason && !transientStatuses.has(error.status) && error.type!=='timeout') {
             return {error:failure,provider:e.name};
           }
           break;
         }
         let parsed;
+        if (truncated.has(response.finishReason?.toUpperCase())) {
+          if (compactRetry) return {error:{type:'output_truncated_after_retry'},provider:e.name};
+          compactRetry=true;
+          continue;
+        }
         if (response.finishReason?.toUpperCase()==='STOP') {
           try { parsed=JSON.parse(response.rawContent); } catch { /* Preserve invalid response diagnostics. */ }
         }
@@ -121,6 +139,7 @@ export function createReviewRelay({providers,prompt,fetchImpl=fetch,sleepImpl=sl
           break;
         }
         s.completed++;
+        attempts.at(-1).completed=true;
         if (!supplement) activeProvider=providers.indexOf(e);
         return {...response,provider:e.name,modelOutput,compactOutput:parsed};
       }

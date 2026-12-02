@@ -3,6 +3,13 @@ name: Compare Gemini and Groq on 12 news articles
 on:
   workflow_dispatch:
     inputs:
+      test_mode:
+        description: Real 7 + 5 relay or independent comparison
+        type: choice
+        default: relay
+        options:
+          - relay
+          - compare
       source_run:
         description: Update reviewed news run ID with new articles
         required: true
@@ -42,10 +49,11 @@ jobs:
           run-id: ${{ inputs.source_run }}
           name: reviewed-news-${{ inputs.source_run }}
           path: shadow-input
-      - name: Freeze articles and compare independently
+      - name: Freeze articles and run shadow review
         env:
           PUBLICATION_SHA: ${{ inputs.publication_sha }}
           MANUAL_REFERENCE: ${{ inputs.manual_reference }}
+          TEST_MODE: ${{ inputs.test_mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
@@ -56,9 +64,9 @@ jobs:
           git show "$PUBLICATION_SHA:outputs/gemini-homepage-review/latest.json" > shadow-input/ledger.json
           if [[ -n "$MANUAL_REFERENCE" ]]; then
             printf '%s\n' "$MANUAL_REFERENCE" > "$RUNNER_TEMP/shadow-reference.json"
-            node scripts/compare_full_review_models.mjs shadow-input shadow-output compare "$RUNNER_TEMP/shadow-reference.json"
+            node scripts/compare_full_review_models.mjs shadow-input shadow-output "$TEST_MODE" "$RUNNER_TEMP/shadow-reference.json"
           else
-            node scripts/compare_full_review_models.mjs shadow-input shadow-output
+            node scripts/compare_full_review_models.mjs shadow-input shadow-output "$TEST_MODE"
           fi
       - uses: actions/upload-artifact@v4
         if: always()

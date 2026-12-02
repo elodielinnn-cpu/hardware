@@ -64,6 +64,25 @@ const retry=createReviewRelay({providers:both,prompt:'fixture',now:()=>time,
   sleepImpl:async ms=>{waits.push(ms); time+=ms;},
   invoke:async()=>round++===0?{error:{status:429,rateLimit:{kind:'temporary',retryAfterMs:1200}}}:archive});
 const packet={candidateId:'rate-fixture',paragraphs:[{paragraph_id:'p1',text:body[0]}]};
+const attempts=[];
+const compact = createReviewRelay({providers:both.map(p=>p.name==='gemini'?{...p,maxCompleted:7}:p),prompt:'fixture',
+  invoke:async call=>{
+    attempts.push(call);
+    return attempts.length===1?{finishReason:'MAX_TOKENS',usage:{inputTokens:100,outputTokens:450}}:archive;
+  }});
+const handoff = await runFullReview({...profileArgs,relay:compact});
+assert.equal(handoff.relay.providers.gemini.calls,8);
+assert.equal(handoff.relay.providers.gemini.completed,7);
+assert.equal(handoff.relay.providers.groq.completed,5);
+assert.equal(new Set(handoff.results.map(r=>r.candidateId)).size,12);
+assert.deepEqual(attempts[0].candidate,attempts[1].candidate);
+assert.match(attempts[1].systemPrompt,/single strongest fact/);
+assert.equal(handoff.relay.attempts[1].kind,'truncation_retry');
+const twoTruncations = createReviewRelay({providers:both,prompt:'fixture',invoke:async()=>({finishReason:'length'})});
+assert.equal((await twoTruncations.request(packet)).error.type,'output_truncated_after_retry');
+assert.equal(twoTruncations.snapshot().providers.groq.calls,0);
+const oneCall = createReviewRelay({providers:[{...both[0],maxCalls:1}],prompt:'fixture',invoke:async()=>({finishReason:'length'})});
+assert.equal((await oneCall.request(packet)).error.type,'output_truncated_retry_budget');
 assert.equal((await retry.request(packet)).provider,'gemini');
 assert.deepEqual(waits,[1200]);
 assert.equal(retry.snapshot().providers.groq.calls,0);

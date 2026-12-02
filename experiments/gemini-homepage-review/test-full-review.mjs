@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { loadBusinessProfile } from '../news-filter-v3/business-profile.mjs';
-import { makeFullPacket, validateFullDecision, validFullApproval } from './full-review.mjs';
+import { approveArticle, makeFullPacket, validateFullDecision, validFullApproval } from './full-review.mjs';
 import { runFullReview } from './full-run.mjs';
+import { supportsQuantities } from './quantities.mjs';
 
 const profile = await loadBusinessProfile(new URL('../../config/luxshare-business-profile.json', import.meta.url));
 const now = new Date('2026-11-30T03:00:00Z');
@@ -16,7 +17,7 @@ const launch = 'Acme officially announced the Delta coolant distribution unit fo
 const ship = 'Acme began shipping the Delta coolant distribution unit to its first data center customers this week, reaching the project’s first delivery milestone.';
 const planned = 'Acme will begin production of the Delta coolant distribution unit for its data center customers after final site inspections.';
 const guidance = 'Rated testing for coolant distribution units differs from data center operating conditions. The author recommends checking interfaces where a leak would cause the most damage.';
-const forecast = 'Analysts at Supply Monitor forecast contract prices for server DRAM may decline as new supply reaches cloud customers.';
+const forecast = 'Analysts at Supply Monitor forecast contract prices for server DRAM may decline next quarter as new supply reaches cloud customers.';
 const citation = (role,quote,paragraph_id='p1') => ({role,quote,paragraph_id});
 const outputFor = (quote, overrides = {}) => {
   const {recommendation='focus',...fact} = overrides;
@@ -55,6 +56,31 @@ const observed = validateFullDecision(a, forecastPacket, outputFor(forecast,{rec
   subject:'Supply Monitor',object:'server DRAM',kind:'market_shift',business_id:'dram_memory'}), profile);
 assert.equal(observed.state, 'eligible', JSON.stringify(observed));
 assert.equal(observed.event.stage, 'planned');
+assert.ok(supportsQuantities('More than 100 million yuan and about 20%', ['超亿元，约20％']));
+assert.ok(supportsQuantities('250 million yuan', ['2.5亿元']));
+assert.ok(!supportsQuantities('2.5 billion yuan', ['2.5亿元']));
+assert.ok(!supportsQuantities('100 million yuan', ['超亿元']));
+assert.ok(!supportsQuantities('20%', ['约20%']));
+assert.ok(!supportsQuantities('20 months', ['20%']));
+const study = 'Supply Monitor predicts that the server DRAM supply shortfall will reach approximately 20% in 2027.';
+const finding = outputFor(study,{recommendation:'focus',subject:'Supply Monitor',object:'server DRAM',object_type:'memory',
+  kind:'market_shift',business_id:'dram_memory',citations:[citation('value',study)]});
+const studyPacket = makeFullPacket(a,[study],profile,new Set());
+const checked = validateFullDecision(a,studyPacket,finding,profile);
+assert.equal(checked.proof.tier,'observation');
+assert.equal(checked.proof.change,study);
+const checkedSummary = approveArticle({...a,summary:'Supply Monitor estimates a 200% shortfall.',summaryEn:'Supply Monitor estimates a 200% shortfall.'},checked,now);
+assert.equal(checkedSummary.summary,study);
+assert.equal(checkedSummary.summaryEn,study);
+const noPeriod = study.replace(' in 2027','');
+assert.equal(validateFullDecision(a,makeFullPacket(a,[noPeriod],profile,new Set()),outputFor(noPeriod,{...finding.facts[0],
+  change:noPeriod,citations:[citation('value',noPeriod)]}),profile).reason,'missing_market_time_scope');
+const mixedFacts = validateFullDecision(a,prepared,{recommendation:'focus',facts:[
+  {...outputFor(launch).facts[0],change:'Acme introduced the Delta on an investment of 2.5 billion yuan.'},
+  ...outputFor(launch).facts
+]},profile);
+assert.equal(mixedFacts.state,'eligible');
+assert.deepEqual(mixedFacts.factChecks.map(x=>x.reason),['unverified_fact_quantity',undefined]);
 const unknownText = 'A newly commissioned plant will deliver the specified generation next quarter. The report identifies the opening, location and production schedule.';
 assert.ok(makeFullPacket(a,[unknownText],profile,new Set(['specialist'])).packet);
 assert.equal(makeFullPacket({...a,title:'Plant goes live'},[unknownText],profile,new Set()).reason, 'outside_business_scope');

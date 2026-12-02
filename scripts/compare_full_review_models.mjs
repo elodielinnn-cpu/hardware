@@ -35,7 +35,7 @@ const eligible = published.flatMap(article=>{
     || state?.firstDiscoveredAt!==capture.toISOString() || !snapshot?.bodyEvidence?.length
     || snapshot.sourceUrl!==article.sourceUrl) return [];
   const packet=makeFullPacket(article,snapshot.bodyEvidence,profile,new Set([article.sourceId]));
-  return packet.packet?[{id,article,body:snapshot.bodyEvidence,hash:packet.hash}]:[];
+  return packet.packet?[{id,article,body:snapshot.bodyEvidence,hash:packet.hash,prepared:packet}]:[];
 }).sort((a,b)=>b.article.publishedAt.localeCompare(a.article.publishedAt) || a.id.localeCompare(b.id));
 const sample=[];
 function rotate(rows,until) {
@@ -78,28 +78,73 @@ for (const [id,tier] of Object.entries(human)) {
 }
 const frozen = Object.fromEntries(sample.map(a=>[a.id,a.body]));
 const relatedSources=new Set(sample.map(a=>a.article.sourceId));
-const reviews = [];
-for (const provider of both) {
-  // The shadow pass independently measures each provider with room for 12 compact replies.
-  const relay=createReviewRelay({providers:[{...provider,outputBudget:Math.max(provider.outputBudget,provider.completionCap*12)}],prompt});
-  const outcome=await runFullReview({fresh:sample.map(a=>a.article),previous,store:{fullIntake:{}},queue,
-    bodies:frozen,discovery:sample.map(a=>({candidateId:a.id,sourceId:a.article.sourceId,url:a.article.sourceUrl,publishedAt:a.article.publishedAt})),
-    profile,relatedSources,now:capture,limit:12,relay,allowSupplements:false});
+const run = relay=>runFullReview({fresh:sample.map(a=>a.article),previous,store:{fullIntake:{}},queue,
+  bodies:frozen,discovery:sample.map(a=>({candidateId:a.id,sourceId:a.article.sourceId,url:a.article.sourceUrl,publishedAt:a.article.publishedAt})),
+  profile,relatedSources,now:capture,limit:12,relay,allowSupplements:false});
+const verifyFrozen = outcome=>{
   for (const request of outcome.selected) {
     if (sample.find(a=>a.id===request.candidateId)?.hash!==request.bodyHash) throw new Error('Provider input changed after freezing');
   }
-  const resultMap = new Map(outcome.results.map(entry=>[entry.candidateId,entry]));
-  const decisions = new Map(outcome.diagnostics.map(entry=>[entry.candidateId,entry]));
-  reviews.push({name:provider.name,telemetry:outcome.relay,rows:manifest.map(({id})=>({
-    id,result:resultMap.get(id) || null,decision:decisions.get(id) || null
-  }))});
-}
+};
+const cell = value=>String(value ?? '').replaceAll('|','\\|').replace(/[\r\n]+/gu,' ');
 const quality = (row,reference)=>{
   if (!reference || row.result?.status!=='completed') return null;
   const actual=row.decision?.state==='approved'?row.decision.reason:'not_published';
   const expected=['focus','observation'].includes(reference)?reference:'not_published';
   return actual===expected?'correct':expected==='not_published'?'false_positive':actual==='not_published'?'false_negative':'wrong_tier';
 };
+if (mode==='relay') {
+  const [gemini,groq]=both;
+  const relay=createReviewRelay({providers:[{...gemini,maxCompleted:7,
+    outputBudget:Math.max(gemini.outputBudget,gemini.completionCap*8)},groq],prompt});
+  const outcome=await run(relay);
+  verifyFrozen(outcome);
+  const decisions=new Map(outcome.diagnostics.map(row=>[row.candidateId,row]));
+  const results=new Map(outcome.results.map(row=>[row.candidateId,row]));
+  const articles=manifest.map(a=>{
+    const result=results.get(a.id) || null;
+    const decision=decisions.get(a.id) || null;
+    const attempts=outcome.relay.attempts.filter(row=>row.candidateId===a.id);
+    const reference=human[a.id] || null;
+    return {...a,result,decision,attempts,reference,quality:quality({result,decision},reference)};
+  });
+  const handoff=articles.filter(a=>a.attempts.some(x=>x.provider==='groq'));
+  const processedByBoth=articles.filter(a=>new Set(a.attempts.filter(x=>x.completed).map(x=>x.provider)).size>1).map(a=>a.id);
+  const completedBy = provider=>articles.filter(a=>a.result?.provider===provider && a.result.status==='completed').length;
+  const [geminiCompleted,groqCompleted]=['gemini','groq'].map(completedBy);
+  const complete=geminiCompleted===7 && groqCompleted===5 && handoff.length===5 && !processedByBoth.length;
+  const audit=handoff.map(a=>{
+    const prepared=sample.find(s=>s.id===a.id).prepared;
+    return {...a,originalInput:prepared.packet.paragraphs,inputRange:prepared.range,manual:{expectedTier:a.reference,keyFactsCorrect:null,notes:''}};
+  });
+  const finalPending=articles.filter(a=>a.result?.status!=='completed').map(a=>a.id);
+  await save('relay.json',{status:complete?'complete':'partial',geminiCompleted,groqCompleted,processedByBoth,finalPending,
+    telemetry:outcome.relay,articles});
+  await save('groq-manual-review.json',audit);
+  await save('manual-reference.json',Object.fromEntries(handoff.map(a=>[a.id,a.reference])));
+  await fs.writeFile(path.join(outputDir,'relay.md'),[
+    '# Gemini → Groq shadow handoff','',
+    `Result: ${complete?'complete':'partial'}. Gemini ${geminiCompleted}/7, Groq ${groqCompleted}/5. Homepage data was not written.`,
+    `Articles receiving successful responses from both providers: ${processedByBoth.length}. Incomplete articles: ${finalPending.length}.`,
+    '','| Groq article | Model recommendation | Program result | Evidence / manual check |','|---|---|---|---|',
+    ...audit.map(a=>`| [${cell(a.title)}](${a.url}) | ${a.result?.modelOutput?.recommendation || '—'} | ${a.decision?.reason || '—'} | ${cell(a.result?.modelOutput?.facts.flatMap(f=>f.citations.map(c=>`${c.paragraph_id} ${c.quote}`)).join(' / ') || 'Review the frozen input in groq-manual-review.json')} |`),
+    '','Manual review fields are blank until independently checked. Review all Groq articles, including rejected ones.',''
+  ].join('\n'));
+  console.log(`Shadow relay ${complete?'complete':'partial'}: Gemini ${geminiCompleted}/7, Groq ${groqCompleted}/5`);
+  process.exit(0);
+}
+const reviews = [];
+for (const provider of both) {
+  // The shadow pass independently measures each provider with room for 12 compact replies.
+  const relay=createReviewRelay({providers:[{...provider,outputBudget:Math.max(provider.outputBudget,provider.completionCap*12)}],prompt});
+  const outcome=await run(relay);
+  verifyFrozen(outcome);
+  const resultMap = new Map(outcome.results.map(entry=>[entry.candidateId,entry]));
+  const decisions = new Map(outcome.diagnostics.map(entry=>[entry.candidateId,entry]));
+  reviews.push({name:provider.name,telemetry:outcome.relay,rows:manifest.map(({id})=>({
+    id,result:resultMap.get(id) || null,decision:decisions.get(id) || null
+  }))});
+}
 const differences=manifest.map((a,i)=>{
   const [gemini,groq]=reviews.map(p=>p.rows[i]);
   const reference=human[a.id] || null;

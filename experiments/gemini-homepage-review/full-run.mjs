@@ -258,7 +258,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       continue;
     }
     completed++;
-    const result = {candidateId:c.id,status:'completed',attemptKind:c.supplement?'supplement':'initial',provider:response.provider,modelId:response.actualModelId,modelOutput,decision:decision.reason || decision.state,verified:decision.verified};
+    const result = {candidateId:c.id,status:'completed',attemptKind:c.supplement?'supplement':'initial',provider:response.provider,modelId:response.actualModelId,modelOutput,decision:decision.reason || decision.state,verified:decision.verified,factChecks:decision.factChecks};
     if (!relay || !c.supplement || decision.state==='eligible') results.push(result);
     if (decision.state!=='eligible') {
       if (allowSupplements && !c.supplement && c.isNew && supplements+supplementQueue.length<2
