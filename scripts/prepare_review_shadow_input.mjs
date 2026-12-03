@@ -25,20 +25,25 @@ try {
   const generatedAt=report.sourceGeneration?.generatedAt;
   const reviewedAt=report.reviewedAt;
   if (!Number.isFinite(Date.parse(generatedAt)) || !Number.isFinite(Date.parse(reviewedAt))) fail('source_review_timestamps_invalid');
-  if (report.manifestStatus!=='ready') fail('source_run_has_no_published_snapshot');
+  const checkpoint=report.manifestStatus==='checkpoint';
+  if (!checkpoint && report.manifestStatus!=='ready') fail('source_run_has_no_review_snapshot');
   status.generatedAt=generatedAt;
   status.reviewedAt=reviewedAt;
-  const candidates=supplied?[supplied]:git('log','--format=%H','-S',JSON.stringify(reviewedAt),'HEAD','--','real-data.js').trim().split(/\s+/u).filter(Boolean);
+  const ledgerPath='outputs/gemini-homepage-review/latest.json';
+  const candidates=supplied?[supplied]:git('log','--format=%H','-S',JSON.stringify(reviewedAt),'HEAD','--',
+    checkpoint?ledgerPath:'real-data.js').trim().split(/\s+/u).filter(Boolean);
   let resolved;
   for (const sha of candidates) {
     let published,previous,ledger;
     try {
       published=git('show',`${sha}:real-data.js`);
       const info=metadata(published);
-      if (info?.generatedAt!==generatedAt || info.homepageReviewedAt!==reviewedAt) continue;
       previous=git('show',`${sha}^:real-data.js`);
-      if (metadata(previous)?.homepageReviewedAt===reviewedAt) continue;
-      ledger=git('show',`${sha}:outputs/gemini-homepage-review/latest.json`);
+      ledger=git('show',`${sha}:${ledgerPath}`);
+      if (checkpoint) {
+        if (JSON.parse(ledger).updatedAt!==reviewedAt || published!==previous || !info) continue;
+      } else if (info?.generatedAt!==generatedAt || info.homepageReviewedAt!==reviewedAt
+        || metadata(previous)?.homepageReviewedAt===reviewedAt) continue;
     } catch {
       continue;
     }
@@ -49,6 +54,7 @@ try {
   await Promise.all(Object.entries({'published.js':resolved.published,'previous.js':resolved.previous,'ledger.json':resolved.ledger})
     .map(([file,value])=>fs.writeFile(path.join(inputDir,file),value)));
   status.status='ready';
+  status.sourceKind=checkpoint?'queue_checkpoint':'published_snapshot';
   status.publicationSha=resolved.sha;
   await writeStatus();
   console.log(`Matched source capture to publication ${resolved.sha}.`);

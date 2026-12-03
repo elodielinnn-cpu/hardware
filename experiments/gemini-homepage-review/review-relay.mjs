@@ -160,6 +160,8 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
         const wasTruncated=truncated.has(response.finishReason?.toUpperCase());
         if (batch && (wasTruncated || response.finishReason?.toUpperCase()==='STOP')) {
           const hydrated=parseBatchReview(response.rawContent,input,knownBusinessIds);
+          attempt.requestFormat={mode:attempt.transport,envelope:'results',schemaAttached:!jsonOnly};
+          attempt.replyShape=hydrated.shape;
           attempt.completedIds=[...hydrated.valid.keys()];
           attempt.missingIds=group.map(p=>p.candidateId).filter(id=>!hydrated.valid.has(id) && !hydrated.invalid.has(id));
           attempt.invalidIds=Object.fromEntries(hydrated.invalid);

@@ -12,6 +12,7 @@ if (!inputDir || !outputDir) throw new Error('Expected input and output director
 const adaptive = mode==='relay' || mode==='--prepare-relay';
 const preview = mode==='prepare_batch' || mode==='--prepare-batch';
 const batchComparison = mode==='batch_compare' || preview;
+const comparisonSize = 13;
 const read = file=>fs.readFile(file,'utf8');
 const json = file=>read(file).then(JSON.parse);
 const optionalJson = file=>json(file).catch(error=>{
@@ -32,7 +33,9 @@ if (Number.isNaN(capture.getTime())) throw new Error('Missing valid source captu
 const publishedText = await read(input('published.js'));
 const metadata = JSON.parse(publishedText.split('const radarGenerationMetadata = ')[1]
   .split(';\nconst radarGeneratedArticles = ')[0]);
-if (metadata.generatedAt!==report.sourceGeneration.generatedAt || metadata.homepageReviewedAt!==report.reviewedAt) {
+const checkpoint=report.manifestStatus==='checkpoint';
+if (checkpoint ? ledger.updatedAt!==report.reviewedAt || publishedText!==await read(input('previous.js'))
+  : metadata.generatedAt!==report.sourceGeneration.generatedAt || metadata.homepageReviewedAt!==report.reviewedAt) {
   throw new Error('Publication SHA does not match the supplied Actions artifact');
 }
 const ids = new Map(queue.items.map(q=>[q.candidateId,q]));
@@ -46,17 +49,35 @@ if (process.env.NEWS_SHADOW_EXCLUDE_RUN && !priorSample?.articles?.length) {
   throw new Error('Requested exclusion artifact does not contain an article sample');
 }
 const previouslyTested=[...(priorSample?.articles || []),...[priorComparison?.thirteenth?.article].filter(Boolean)];
+if (batchComparison) {
+  const history=await fs.readdir(input('shadow-history')).catch(error=>{
+    if (error.code==='ENOENT') return [];
+    throw error;
+  });
+  for (const run of history) {
+    const file=name=>input(path.join('shadow-history',run,name));
+    const [manifest,comparison]=await Promise.all([optionalJson(file('sample.json')),optionalJson(file('batch-comparison.json'))]);
+    if (!manifest?.articles || await optionalJson(file('configuration.json'))) continue;
+    const files=await fs.readdir(path.dirname(file('sample.json')));
+    // Preview-only manifests may be used again for the scored run.
+    if (files.includes('sample-review.md') && !comparison && !files.includes('model-run-started.json')) continue;
+    previouslyTested.push(...manifest.articles);
+    if (comparison?.thirteenth?.article) previouslyTested.push(comparison.thirteenth.article);
+  }
+}
 const excludedIds=new Set(previouslyTested.map(a=>a.id));
 const excludedUrls=new Set(previouslyTested.map(a=>canonicalUrl(a.url)).filter(Boolean));
-const eligible = published.flatMap(article=>{
+const capturedArticles=checkpoint?Object.values(ledger.fullIntake).map(entry=>entry.article).filter(Boolean):published;
+const eligible = capturedArticles.flatMap(article=>{
   const id=candidateIdentity(article), item=ids.get(id), state=ledger.fullIntake?.[id];
   const snapshot=item?.articleSnapshot;
   if (oldIds.has(id) || excludedIds.has(id) || excludedUrls.has(canonicalUrl(article.sourceUrl))
     || !articleInWindow(article,capture) || hardExcluded(article)
     || state?.firstDiscoveredAt!==capture.toISOString() || !snapshot?.bodyEvidence?.length
     || snapshot.sourceUrl!==article.sourceUrl) return [];
-  const packet=makeFullPacket(article,snapshot.bodyEvidence,profile,new Set([article.sourceId]));
-  return packet.packet?[{id,article,body:snapshot.bodyEvidence,hash:packet.hash,prepared:packet}]:[];
+  const evidenceSource=snapshot.reviewEvidenceSource;
+  const packet=makeFullPacket(article,snapshot.bodyEvidence,profile,new Set([article.sourceId]),evidenceSource);
+  return packet.packet?[{id,article,body:{paragraphs:snapshot.bodyEvidence,evidenceSource},hash:packet.hash,prepared:packet}]:[];
 }).sort((a,b)=>b.article.publishedAt.localeCompare(a.article.publishedAt) || a.id.localeCompare(b.id));
 const sample=[];
 function rotate(rows,until) {
@@ -94,8 +115,7 @@ if (batchComparison) {
   if (first) add(withNumbers.find(b=>first!==b && first.article.sourceId!==b.article.sourceId
     && first.prepared.packet.products.some(p=>b.prepared.packet.products.some(q=>q.id===p.id))));
   rotate(withNumbers.filter(r=>!sample.includes(r)),8);
-  rotate(scoped.filter(r=>!sample.includes(r)),12);
-  rotate(eligible.filter(r=>!sample.includes(r)),12);
+  rotate(scoped.filter(r=>!sample.includes(r)),comparisonSize);
 } else if (adaptive) sample.push(...scoped);
 else {
   rotate(scoped,9);
@@ -104,21 +124,21 @@ else {
 }
 await fs.mkdir(outputDir,{recursive:true});
 const save=(file,data)=>fs.writeFile(path.join(outputDir,file),JSON.stringify(data,null,2)+'\n');
-if (!sample.length || (!adaptive && sample.length!==12)) {
+const required=adaptive?1:batchComparison?comparisonSize:12;
+if (sample.length<required) {
   await save('selection-status.json',{status:'insufficient_sample',eligible:eligible.length,
-    eligibleInScope:scoped.length,selected:sample.length,required:adaptive?1:12});
+    eligibleInScope:scoped.length,selected:sample.length,required,excludedPreviousArticles:excludedIds.size});
   throw new Error(`Insufficient first-discovered articles with original text: ${sample.length}`);
 }
-const nextCandidate=batchComparison?scoped.find(r=>!sample.includes(r)):null;
 const describe = row=>({id:row.id,sourceId:row.article.sourceId,title:row.article.title,url:row.article.sourceUrl,
   publishedAt:row.article.publishedAt,bodyHash:row.hash,language:language(row),bodyChars:inputSize(row),containsQuantity:numeric(row),
   programGate:row.article.v3Audit?.decisionGate || ''});
 const manifest=sample.map(describe);
-await save('sample.json',{capture:capture.toISOString(),excludedPreviousArticles:excludedIds.size,selection:batchComparison?'12 varied first-discovered articles with original text':
+await save('sample.json',{capture:capture.toISOString(),excludedPreviousArticles:excludedIds.size,selection:batchComparison?`${comparisonSize} varied first-discovered articles with original text`:
   adaptive?'All first-discovered articles with full text in review scope':
   '12 first-discovered articles with full text, stratified by existing program scope and source',articles:manifest});
 await save('manual-reference.json',Object.fromEntries(manifest.map(a=>[a.id,null])));
-if (preview) {
+if (batchComparison) {
   const rows=manifest.map(a=>`| ${a.id} | [${a.title.replaceAll('|','\\|')}](${a.url}) | ${a.programGate || '—'} |`);
   await fs.writeFile(path.join(outputDir,'sample-review.md'),[
     '# Review sample before calling models','',
@@ -129,6 +149,18 @@ if (preview) {
 if (mode==='--prepare-only' || mode==='--prepare-relay' || preview) {
   console.log(`Frozen ${sample.length} real articles; no model calls requested.`);
   process.exit(0);
+}
+const human=auditPath?await json(auditPath):{};
+for (const [id,tier] of Object.entries(human)) {
+  if (!sample.some(a=>a.id===id) || ![null,'focus','observation','archive','needs_evidence'].includes(tier)) throw new Error('Invalid manual reference');
+}
+if (batchComparison) {
+  const tiers=Object.values(human);
+  if (!tiers.some(tier=>['focus','observation'].includes(tier)) || !tiers.includes('archive')
+    || !(tiers.includes('needs_evidence') || (tiers.includes('focus') && tiers.includes('observation')))) {
+    await save('reference-status.json',{status:'need_positive_negative_and_boundary_reference'});
+    throw new Error('Before calling models, enter reference judgments for a homepage article, an archive article and a boundary article.');
+  }
 }
 const configured=reviewProviders(process.env,configs,{shadow:true});
 const both=batchComparison?configured.filter(p=>p.name===(process.env.NEWS_SHADOW_BATCH_PROVIDER || 'gemini')):configured;
@@ -142,15 +174,11 @@ if (unavailable.length) {
 }
 const quota=openReviewQuota();
 const timeBudgetMs=reviewTimeBudget(process.env);
-const human=auditPath?await json(auditPath):{};
-for (const [id,tier] of Object.entries(human)) {
-  if (!sample.some(a=>a.id===id) || ![null,'focus','observation','archive','needs_evidence'].includes(tier)) throw new Error('Invalid manual reference');
-}
 const frozen = Object.fromEntries(sample.map(a=>[a.id,a.body]));
 const relatedSources=new Set(sample.map(a=>a.article.sourceId));
 const run = relay=>runFullReview({fresh:sample.map(a=>a.article),previous,store:{fullIntake:{}},queue,
   bodies:frozen,discovery:sample.map(a=>({candidateId:a.id,sourceId:a.article.sourceId,url:a.article.sourceUrl,publishedAt:a.article.publishedAt})),
-  profile,relatedSources,now:capture,limit:adaptive?Infinity:12,relay,allowSupplements:adaptive,
+  profile,relatedSources,now:capture,limit:adaptive?Infinity:required,relay,allowSupplements:adaptive,
   ...(batchComparison?{reviewOrder:sample.map(a=>a.id)}:{})});
 const verifyFrozen = outcome=>{
   for (const request of outcome.selected) {
@@ -174,6 +202,7 @@ if (batchComparison) {
   const [provider]=both;
   const settings={providers:[provider],prompt,quota,timeBudgetMs,batching:true,batchJsonOnly:true,knownBusinessIds:profile.productsById};
   const caps={single:1,batch:2};
+  await save('model-run-started.json',{mode,articles:sample.length,provider:provider.name});
   const single=await run(createReviewRelay({...settings,batchSize:caps.single}));
   const relay=createReviewRelay({...settings,batchSize:caps.batch});
   const batch=await run(relay);
@@ -216,25 +245,26 @@ if (batchComparison) {
     ...a,originalInput:sample.find(row=>row.id===a.id).prepared.packet.paragraphs,
     manual:{expectedTier:a.reference,singleFactErrors:null,batchFactErrors:null,notes:''}
   }));
-  let thirteenth={status:'no_eligible_extra_article'};
-  if (nextCandidate && batch.summary.selected===sample.length) {
-    const extra=await runFullReview({fresh:[nextCandidate.article],previous:batch.articles,store:{fullIntake:{}},queue,
-      bodies:{[nextCandidate.id]:nextCandidate.body},profile,relatedSources:new Set([nextCandidate.article.sourceId]),
-      now:capture,relay,allowSupplements:false});
-    thirteenth={article:describe(nextCandidate),status:extra.results[0]?.status || 'deferred',
-      decision:extra.diagnostics[0] || null,attempts:extra.relay.attempts.slice(batch.relay.attempts.length)};
-  } else if (nextCandidate) thirteenth={status:'paired_sample_not_fully_attempted'};
+  const capacityCheck=paired[12];
+  const thirteenth={article:manifest[12],status:capacityCheck.batch.result?.status || 'deferred',
+    singleStatus:capacityCheck.single.result?.status || 'deferred',decision:capacityCheck.batch.decision};
   const stats=(outcome,arm)=>{
     const usage=outcome.relay.providers[provider.name];
     const checks=paired.filter(a=>a.comparable).map(a=>a[arm].checks);
+    const firstCompletions=new Set(outcome.relay.attempts.filter(a=>a.kind==='initial').flatMap(a=>a.completedIds || []));
+    const completedOnRetry=new Set(outcome.relay.attempts.filter(a=>a.kind!=='initial')
+      .flatMap(a=>a.completedIds || []).filter(id=>!firstCompletions.has(id)));
     return {calls:usage.calls,completed:outcome.summary.completed,inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,
+      firstCompletions:firstCompletions.size,completedOnRetry:completedOnRetry.size,
       maxArticlesPerRequest:caps[arm],requestSizes:outcome.relay.attempts.map(a=>a.candidateIds.length),
       pairedFacts:checks.reduce((n,c)=>n+c.factCount,0),
       pairedRecommendedWithoutFacts:checks.filter(c=>c.recommendedWithoutFacts).length,
       articlesWithBusinessIdsInObject:[...(arm==='single'?singleObjectIssues:batchObjectIssues)],
       replyIssues:outcome.relay.attempts.flatMap(a=>a.replyIssue?[{
-        kind:a.kind,reason:a.replyIssue,articles:a.candidateIds.length,unknownIds:a.unknownIds
+        kind:a.kind,reason:a.replyIssue,articles:a.candidateIds.length,unknownIds:a.unknownIds,shape:a.replyShape
       }]:[]),
+      crossArticleCitations:outcome.relay.attempts.flatMap(a=>Object.entries(a.invalidIds || {})
+        .filter(([,reason])=>reason==='cross_article_citation').map(([id])=>id)),
       humanScores:Object.fromEntries(['correct','false_positive','false_negative','wrong_tier'].map(label=>[
         label,paired.filter(a=>a[arm].quality===label).length
       ])),
@@ -255,18 +285,24 @@ if (batchComparison) {
   const [singleStats,batchStats]=[stats(single,'single'),stats(batch,'batch')];
   const humanLabels={reviewed:paired.filter(a=>a.reference).length,
     expectedHomepage:paired.filter(a=>['focus','observation'].includes(a.reference)).length};
-  const status=pairedCompleted===12?'complete':pairedCompleted?'partial':
+  const sharedErrors=paired.filter(a=>a.single.quality && a.single.quality===a.batch.quality && a.batch.quality!=='correct')
+    .map(a=>({id:a.id,type:a.batch.quality,title:a.title}));
+  const batchOnlyErrors=paired.filter(a=>a.single.quality==='correct' && a.batch.quality && a.batch.quality!=='correct')
+    .map(a=>({id:a.id,type:a.batch.quality,title:a.title}));
+  const deltas=Object.fromEntries(['calls','inputTokens','outputTokens','visibleOutputTokens','thinkingTokens','elapsedMs']
+    .map(key=>[key,Number.isFinite(batchStats[key]) && Number.isFinite(singleStats[key])?batchStats[key]-singleStats[key]:null]));
+  const status=pairedCompleted===sample.length?'complete':pairedCompleted?'partial':
     !singleStats.calls && !batchStats.calls?'blocked_before_request':'no_paired_results';
   await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,transport,humanLabels,
-    single:singleStats,batch:batchStats,thirteenth,paired});
+    single:singleStats,batch:batchStats,thirteenth,deltas,sharedErrors,batchOnlyErrors,paired});
   await save('batch-manual-review.json',audit);
   const metrics=[['1 per request',singleStats],['Up to 2 per request',batchStats]].map(([name,s])=>{
-    return `| ${name} | ${s.calls} | ${s.completed}/12 | ${s.inputTokens} | ${s.visibleOutputTokens ?? '—'} | ${s.thinkingTokens ?? '—'} | ${s.outputTokens} | ${(s.elapsedMs/1000).toFixed(1)} s | ${s.incomplete.length+s.deferred.length} |`;
+    return `| ${name} | ${s.calls} | ${s.completed}/${sample.length} | ${s.inputTokens} | ${s.visibleOutputTokens ?? '—'} | ${s.thinkingTokens ?? '—'} | ${s.outputTokens} | ${(s.elapsedMs/1000).toFixed(1)} s | ${s.incomplete.length+s.deferred.length} |`;
   });
   await fs.writeFile(path.join(outputDir,'batch-comparison.md'),[
     '# Single vs batched news review','',
-    `Status: ${status}. Paired completions: ${pairedCompleted}/12.`,
-    `Model: ${provider.config.modelId}. JSON transport: ${transport}. Both modes used identical frozen articles, prompts and validation. The extra capacity check is excluded from the paired metrics.`,'',
+    `Status: ${status}. Paired completions: ${pairedCompleted}/${sample.length}.`,
+    `Model: ${provider.config.modelId}. JSON transport: ${transport}. Both modes used identical frozen articles, prompts and validation.`,'',
     '| Mode | Requests | Complete | Input tokens | Visible output | Thinking | Total output | Elapsed | Incomplete |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|',...metrics,'',
     '| Machine checks | 1 per request | Up to 2 per request |','|---|---:|---:|',
@@ -274,9 +310,10 @@ if (batchComparison) {
     `| Recommendations with no facts | ${singleStats.pairedRecommendedWithoutFacts} | ${batchStats.pairedRecommendedWithoutFacts} |`,
     `| Articles rejected for a business ID in the object field (including repaired attempts) | ${singleStats.articlesWithBusinessIdsInObject.length} | ${batchStats.articlesWithBusinessIdsInObject.length} |`,'',
     `Actual articles per request: 1-arm [${singleStats.requestSizes.join(', ')}], 2-arm [${batchStats.requestSizes.join(', ')}].`,
-    `Human reference: ${humanLabels.reviewed}/12 reviewed, ${humanLabels.expectedHomepage} expected on the homepage.`,
+    `Human reference: ${humanLabels.reviewed}/${sample.length} reviewed, ${humanLabels.expectedHomepage} expected on the homepage.`,
     ...[singleStats,batchStats].flatMap((s,i)=>s.replyIssues.map(issue=>`${i?'Batch':'Single'} ${issue.kind}: ${issue.reason} (${issue.articles} requested, ${issue.unknownIds} unmatched results).`)),
-    `Batch first replies: ${batchStats.initialMissingResults} missing, ${batchStats.initialInvalidResults} invalid, ${batchStats.repairedRequests} repair requests.`,
+    `Batch: ${batchStats.firstCompletions} completed on first reply, ${batchStats.completedOnRetry} completed on repair, ${batchStats.repairedRequests} repair requests.`,
+    `Human-scored batch-only errors: ${batchOnlyErrors.length}; shared errors: ${sharedErrors.length}. Cross-article citations blocked in batch: ${batchStats.crossArticleCitations.length}.`,
     ...[singleStats,batchStats].flatMap((s,i)=>{
       const mode=i?'Batch':'Single';
       return [`${mode} configured TPM: ${s.configuredTpm ?? '—'}. Smallest estimated request seen: ${s.smallestEstimatedRequestTokens ?? '—'}.`,

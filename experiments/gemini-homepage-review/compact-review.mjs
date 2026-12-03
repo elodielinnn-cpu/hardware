@@ -1,5 +1,6 @@
 import { fullSchema } from './full-review.mjs';
 import { evidenceSentences } from './evidence-binding.mjs';
+import { createHash } from 'node:crypto';
 
 const fact = fullSchema.properties.facts.items;
 const originalCitation = fact.properties.citations.items;
@@ -61,10 +62,29 @@ export function parseBatchReview(raw,input,knownBusinessIds) {
   const exactKeys=(row,allowed)=>row && typeof row==='object' && !Array.isArray(row)
     && Object.keys(row).length===allowed.length && allowed.every(key=>Object.hasOwn(row,key));
   let data;
+  const shape={sha256:createHash('sha256').update(raw || '').digest('hex'),type:'invalid_json'};
   try { data=JSON.parse(raw); }
-  catch { return {valid,invalid,unknown,replyIssue:'invalid_json'}; }
-  if (!Array.isArray(data?.results)) return {valid,invalid,unknown,replyIssue:'missing_results_array'};
-  for (const row of data.results) {
+  catch { return {valid,invalid,unknown,shape,replyIssue:'invalid_json'}; }
+  const type=value=>value===null?'null':Array.isArray(value)?'array':typeof value;
+  shape.type=type(data);
+  shape.resultsType=type(data?.results);
+  const keys=shape.type==='object'?Object.keys(data):[];
+  const knownKeys=['results','articles','items','reviews','data','article_id','facts','recommendation'];
+  shape.keys=keys.filter(key=>knownKeys.includes(key));
+  shape.otherKeys=keys.length-shape.keys.length;
+  let rows=data?.results;
+  if (!Array.isArray(rows)) {
+    // Accept only an unambiguous alternate envelope with identifiers from this request.
+    const identified=list=>Array.isArray(list) && list.length>0 && list.every(row=>index.has(row?.article_id));
+    const wrappers=keys.filter(key=>identified(data[key]));
+    if (identified(data)) { rows=data; shape.recovered='top_level_array'; }
+    else if (wrappers.length===1) {
+      rows=data[wrappers[0]];
+      shape.recovered=shape.keys.includes(wrappers[0])?wrappers[0]:'other_array';
+    } else if (index.has(data?.article_id)) { rows=[data]; shape.recovered='single_article_object'; }
+    else return {valid,invalid,unknown,shape,replyIssue:'missing_results_array'};
+  }
+  for (const row of rows) {
     const id=row?.article_id;
     const packet=index.get(id);
     if (!packet) { unknown++; continue; }
@@ -81,7 +101,9 @@ export function parseBatchReview(raw,input,knownBusinessIds) {
       continue;
     }
     if (!output.facts.every((fact,i)=>fact.citations.length===row.facts[i].citations.length)) {
-      invalid.set(id,'invalid_article_citation');
+      const foreign=row.facts.some(f=>f.citations.some(c=>[...index.keys()]
+        .some(other=>other!==id && c.paragraph_id.startsWith(other+':'))));
+      invalid.set(id,foreign?'cross_article_citation':'invalid_article_citation');
       continue;
     }
     if (knownBusinessIds && output.facts.some(fact=>knownBusinessIds.has(fact.object.normalize('NFKC').trim().toLowerCase()))) {
@@ -96,6 +118,6 @@ export function parseBatchReview(raw,input,knownBusinessIds) {
     }))};
     valid.set(id,{output,compactOutput});
   }
-  const replyIssue=!data.results.length?'empty_results':!seen.size?'unmatched_article_ids':null;
-  return {valid,invalid,unknown,replyIssue};
+  const replyIssue=!rows.length?'empty_results':!seen.size?'unmatched_article_ids':null;
+  return {valid,invalid,unknown,shape,replyIssue};
 }

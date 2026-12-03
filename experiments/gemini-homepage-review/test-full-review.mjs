@@ -68,6 +68,45 @@ const finding = outputFor(study,{recommendation:'focus',subject:'Supply Monitor'
 const studyPacket = makeFullPacket(a,[study],profile,new Set());
 const checked = validateFullDecision(a,studyPacket,finding,profile);
 assert.equal(checked.proof.tier,'observation');
+const conditions = [
+  ['Cirrus','cloud providers','retain data center server audit records',
+    'Cirrus will require cloud providers to retain data center server audit records starting next quarter.', 'planned'],
+  ['远川','汽车客户','提交车载控制器的可追溯记录',
+    '远川现已生效的新规定要求汽车客户提交车载控制器的可追溯记录。', 'in_use'],
+  ['Meridian','telecom operators','submit network switch audit records',
+    'Meridian announced a new policy: telecom operators must submit network switch audit records.', 'announced'],
+  ['Port Systems','data center customers','appoint a compliance officer',
+    'Port Systems announced it will appoint a compliance officer to support data center customers.', null],
+  ['Ridge','cloud providers','share data center server audit records',
+    'Ridge announced cloud providers may voluntarily share data center server audit records.', null]
+];
+for (const [subject,object,change,quote,phase] of conditions) {
+  const article = {...a,sourceCategory:'official'};
+  const packet = makeFullPacket(article,[quote],profile,new Set(['specialist']));
+  const result = validateFullDecision(article,packet,outputFor(quote,{
+    subject,object,change,kind:'customer_compliance',business_id:'',object_type:'',status:'in_use'
+  }),profile);
+  if (phase) {
+    assert.equal(result.proof?.tier,'observation',JSON.stringify(result));
+    assert.equal(result.verified.phase,phase);
+  } else assert.notEqual(result.state,'eligible');
+}
+const pressTitle='Cirrus introduces new compliance requirements for its cloud business';
+const media=fixture('reported-compliance',pressTitle+' — industry reaction',{sourceCategory:'editorial'});
+const official=fixture('original-disclosure',pressTitle,{
+  sourceId:'issuer-release',sourceCategory:'official',bodyEvidence:[conditions[0][3]]
+});
+const corroborated=await runFullReview(review({
+  fresh:[media],alternatives:[official],bodies:{[media.id]:['The cloud business announcement also discusses compliance hiring.']},
+  request:async packet=>{
+    assert.equal(packet.evidenceSource.url,official.sourceUrl);
+    return {finishReason:'STOP',rawContent:JSON.stringify(outputFor(conditions[0][3],{
+      subject:conditions[0][0],object:conditions[0][1],change:conditions[0][2],kind:'customer_compliance'
+    }))};
+  }
+}));
+assert.equal(corroborated.summary.approved,1);
+assert.equal(corroborated.articles[0].homepageQualityReview.tier,'observation');
 assert.equal(checked.proof.change,study);
 const checkedSummary = approveArticle({...a,summary:'Supply Monitor estimates a 200% shortfall.',summaryEn:'Supply Monitor estimates a 200% shortfall.'},checked,now);
 assert.equal(checkedSummary.summary,study);

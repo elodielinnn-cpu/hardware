@@ -105,6 +105,16 @@ export function originalDisclosureUrl(html,pageUrl) {
 
 const exactTitle = article=>normalizeText(canonicalNewsTitle(article.title));
 const isRecentMatch = (article,other)=>Math.abs(Date.parse(other.publishedAt)-Date.parse(article.publishedAt))<=2*86400000;
+const releaseTitle = article=>exactTitle({...article,title:article.title.split(/\s+[—–]\s+/u,1)[0]});
+
+export function matchingOfficialDisclosure(article,available) {
+  const original = canonicalUrl(article.originalDisclosureUrl);
+  const title=releaseTitle(article);
+  const fromLink=original?available.get('official-url:'+original) || []:[];
+  const fromTitle=title.length>=30?available.get('official-title:'+title) || []:[];
+  const matches=(fromLink.length?fromLink:fromTitle).filter(other=>other.sourceId!==article.sourceId && isRecentMatch(article,other));
+  return new Set(matches.map(other=>canonicalUrl(other.sourceUrl))).size===1?matches[0]:null;
+}
 
 export function matchingFilingRelease(article,filing,available) {
   if (!filing?.accessionNumber) return null;
@@ -133,7 +143,9 @@ export function matchingAlternative(article,available) {
 }
 
 export function addAlternative(index,article) {
-  for (const key of [exactTitle(article),article.originalDisclosureUrl && 'original:'+canonicalUrl(article.originalDisclosureUrl)].filter(Boolean)) {
+  const keys=[exactTitle(article),article.originalDisclosureUrl && 'original:'+canonicalUrl(article.originalDisclosureUrl)];
+  if (article.sourceCategory==='official') keys.push('official-url:'+canonicalUrl(article.sourceUrl),'official-title:'+releaseTitle(article));
+  for (const key of keys.filter(Boolean)) {
     const entries = index.get(key)||[];
     entries.push(article);
     index.set(key,entries);

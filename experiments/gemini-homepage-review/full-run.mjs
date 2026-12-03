@@ -1,7 +1,7 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
 import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, canSupplement, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
-import { addAlternative, matchingAlternative, matchingFilingRelease } from './evidence-input.mjs';
+import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure } from './evidence-input.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 const pending = new Set(['pending','needs_evidence','retry','budget']);
@@ -126,8 +126,18 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     const supplied = Array.isArray(bodies[id]) ? {paragraphs:bodies[id]} : bodies[id] || {};
     let body = supplied.paragraphs?.length ? supplied.paragraphs : cached?.bodyEvidence || [];
     const original = supplied.originalDisclosureUrl || cached?._reviewOriginalUrls;
-    let input = {kind:'body',url:article.sourceUrl,...(original?{originalDisclosureUrl:original}:{})};
+    let input = supplied.evidenceSource || (!supplied.paragraphs?.length && cached?.reviewEvidenceSource) ||
+      {kind:'body',url:article.sourceUrl,...(original?{originalDisclosureUrl:original}:{})};
     let usedFallback = false;
+    if (input.kind==='body' && article.sourceCategory!=='official'
+      && /\b(?:compliance|export controls?|customer (?:policy|requirements?|conditions?))\b|合规|合規|出口管制|客户条件|客戶條件/iu.test(article.title)) {
+      const official=matchingOfficialDisclosure({...article,originalDisclosureUrl:original},aliases);
+      if (official?.bodyEvidence?.length) {
+        body=official.bodyEvidence;
+        input={kind:'official_disclosure',url:official.sourceUrl,sourceId:official.sourceId,originalDisclosureUrl:official.sourceUrl};
+        usedFallback=true;
+      }
+    }
     let reason = body.length ? '' : q?.lastError ? 'request_failed' : supplied.reason || (cached?'extraction_failed':'evidence_insufficient');
     let nextAttemptAt = previousEntry?.nextAttemptAt;
     let httpStatus = previousEntry?.httpStatus;
@@ -198,7 +208,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if (relay && previousEntry?.state==='needs_evidence' && previousEntry.reviewedInputHash===prepared.hash) continue;
     if (input.kind!=='summary') {
-      comparisonQueue.set(id,{candidateId:id,articleSnapshot:{...article,bodyEvidence:body}});
+      comparisonQueue.set(id,{candidateId:id,articleSnapshot:{...article,bodyEvidence:body,reviewEvidenceSource:input}});
     }
     ready.push({id,article,entry,prepared,stats,input,isNew});
   }

@@ -36,9 +36,28 @@ assert.equal(recovered.get('item-2').modelOutput.facts[0].citations[0].paragraph
 const partialUsage=partial.snapshot();
 assert.equal(partialUsage.providers.gemini.completed,5);
 assert.equal(partialUsage.providers.gemini.thinkingTokens,80);
-assert.deepEqual(partialUsage.attempts[0].invalidIds,{'item-0':'duplicate_article_id','item-2':'invalid_article_citation'});
+assert.deepEqual(partialUsage.attempts[0].invalidIds,{'item-0':'duplicate_article_id','item-2':'cross_article_citation'});
 assert.deepEqual(partialUsage.attempts[0].missingIds,['item-3']);
 assert.equal(partialUsage.attempts[0].unknownIds,1);
+
+const recoverySizes=[];
+const alternateEnvelope=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,batchSize:2,batchJsonOnly:true,
+  invoke:async({candidate,schema})=>{
+    assert.equal(schema,null);
+    recoverySizes.push(candidate.articles.map(a=>a.article_id));
+    const rows=candidate.articles.map(archive);
+    return {finishReason:'STOP',rawContent:JSON.stringify(recoverySizes.length===1?{articles:rows.slice(0,1)}:rows)};
+  }});
+assert.equal((await alternateEnvelope.requestBatch(packets.slice(0,2))).size,2);
+assert.deepEqual(recoverySizes,[['item-0','item-1'],['item-1']]);
+const [firstAttempt,repairAttempt]=alternateEnvelope.snapshot().attempts;
+assert.equal(firstAttempt.replyShape.recovered,'articles');
+assert.equal(firstAttempt.replyShape.resultsType,'undefined');
+assert.equal(firstAttempt.requestFormat.schemaAttached,false);
+assert.deepEqual(firstAttempt.completedIds,['item-0']);
+assert.equal(repairAttempt.replyShape.recovered,'top_level_array');
+assert.equal(repairAttempt.kind,'batch_repair');
+assert.deepEqual(repairAttempt.completedIds,['item-1']);
 
 const sizes=[];
 const truncated=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
@@ -135,17 +154,17 @@ assert.equal(genericCalls,1);
 assert.equal(held.get('item-2').error.type,'invalid_request');
 
 const controlledRequests=[];
-for (const batchSize of [1,4]) {
+for (const batchSize of [1,2]) {
   const controlled=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,batchSize,
     batchJsonOnly:true,invoke:async({candidate,schema,systemPrompt})=>{
       assert.equal(schema,null);
       controlledRequests.push({articles:candidate.articles,systemPrompt});
       return reply(candidate.articles.map(archive));
     }});
-  assert.equal((await controlled.requestBatch(packets.slice(0,4))).size,4);
+  assert.equal((await controlled.requestBatch(packets)).size,13);
   assert.ok(controlled.snapshot().attempts.every(a=>a.transport==='json_with_local_validation'));
 }
-assert.deepEqual(controlledRequests.map(r=>r.articles.length),[1,1,1,1,4]);
-assert.deepEqual(controlledRequests.slice(0,4).flatMap(r=>r.articles),controlledRequests[4].articles);
+assert.deepEqual(controlledRequests.map(r=>r.articles.length),[...Array(13).fill(1),2,2,2,2,2,2,1]);
+assert.deepEqual(controlledRequests.slice(0,13).flatMap(r=>r.articles),controlledRequests.slice(13).flatMap(r=>r.articles));
 assert.equal(new Set(controlledRequests.map(r=>r.systemPrompt)).size,1);
 console.log('Batch checks passed: scoped evidence, missing and duplicate IDs, bounded split retry, re-planning and article 13.');
