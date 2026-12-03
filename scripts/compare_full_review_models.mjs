@@ -5,13 +5,19 @@ import { candidateIdentity, articleInWindow, hardExcluded, makeFullPacket } from
 import { createReviewRelay, reviewProviders } from '../experiments/gemini-homepage-review/review-relay.mjs';
 import { openReviewQuota, reviewTimeBudget } from '../experiments/gemini-homepage-review/daily-quota.mjs';
 import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mjs';
+import { canonicalUrl } from '../experiments/news-event-shadow/replay.mjs';
 
 const [inputDir,outputDir,mode,auditPath] = process.argv.slice(2);
 if (!inputDir || !outputDir) throw new Error('Expected input and output directories');
 const adaptive = mode==='relay' || mode==='--prepare-relay';
-const batchComparison = mode==='batch_compare' || mode==='--prepare-batch';
+const preview = mode==='prepare_batch' || mode==='--prepare-batch';
+const batchComparison = mode==='batch_compare' || preview;
 const read = file=>fs.readFile(file,'utf8');
 const json = file=>read(file).then(JSON.parse);
+const optionalJson = file=>json(file).catch(error=>{
+  if (error.code==='ENOENT') return null;
+  throw error;
+});
 const input = file=>path.join(inputDir,file);
 const articles = source=>JSON.parse(source.split('const radarGeneratedArticles = ')[1].trim().replace(/;\s*$/u,''));
 const [report,queue,ledger,published,previous,profile,configs,prompt] = await Promise.all([
@@ -31,10 +37,22 @@ if (metadata.generatedAt!==report.sourceGeneration.generatedAt || metadata.homep
 }
 const ids = new Map(queue.items.map(q=>[q.candidateId,q]));
 const oldIds = new Set(previous.map(candidateIdentity));
+const [priorSample,priorComparison]=await Promise.all([
+  optionalJson(input('previous-shadow/sample.json')),optionalJson(input('previous-shadow/batch-comparison.json'))
+]);
+if (process.env.NEWS_SHADOW_EXCLUDE_RUN && !priorSample?.articles?.length) {
+  await fs.mkdir(outputDir,{recursive:true});
+  await fs.writeFile(path.join(outputDir,'selection-status.json'),'{"status":"previous_sample_missing"}\n');
+  throw new Error('Requested exclusion artifact does not contain an article sample');
+}
+const previouslyTested=[...(priorSample?.articles || []),...[priorComparison?.thirteenth?.article].filter(Boolean)];
+const excludedIds=new Set(previouslyTested.map(a=>a.id));
+const excludedUrls=new Set(previouslyTested.map(a=>canonicalUrl(a.url)).filter(Boolean));
 const eligible = published.flatMap(article=>{
   const id=candidateIdentity(article), item=ids.get(id), state=ledger.fullIntake?.[id];
   const snapshot=item?.articleSnapshot;
-  if (oldIds.has(id) || !articleInWindow(article,capture) || hardExcluded(article)
+  if (oldIds.has(id) || excludedIds.has(id) || excludedUrls.has(canonicalUrl(article.sourceUrl))
+    || !articleInWindow(article,capture) || hardExcluded(article)
     || state?.firstDiscoveredAt!==capture.toISOString() || !snapshot?.bodyEvidence?.length
     || snapshot.sourceUrl!==article.sourceUrl) return [];
   const packet=makeFullPacket(article,snapshot.bodyEvidence,profile,new Set([article.sourceId]));
@@ -67,6 +85,8 @@ if (batchComparison) {
     add(rows[0]);
     add(rows.at(-1));
   }
+  // Include candidates the program considered most relevant so a human can check potential misses.
+  rotate(scoped.filter(r=>rank(r)<=1 && !sample.includes(r)),Math.min(sample.length+3,7));
   const withNumbers=scoped.filter(numeric);
   const first=withNumbers.find(a=>withNumbers.some(b=>a!==b && a.article.sourceId!==b.article.sourceId
     && a.prepared.packet.products.some(p=>b.prepared.packet.products.some(q=>q.id===p.id))));
@@ -91,13 +111,22 @@ if (!sample.length || (!adaptive && sample.length!==12)) {
 }
 const nextCandidate=batchComparison?scoped.find(r=>!sample.includes(r)):null;
 const describe = row=>({id:row.id,sourceId:row.article.sourceId,title:row.article.title,url:row.article.sourceUrl,
-  publishedAt:row.article.publishedAt,bodyHash:row.hash,language:language(row),bodyChars:inputSize(row),containsQuantity:numeric(row)});
+  publishedAt:row.article.publishedAt,bodyHash:row.hash,language:language(row),bodyChars:inputSize(row),containsQuantity:numeric(row),
+  programGate:row.article.v3Audit?.decisionGate || ''});
 const manifest=sample.map(describe);
-await save('sample.json',{capture:capture.toISOString(),selection:batchComparison?'12 varied first-discovered articles with original text':
+await save('sample.json',{capture:capture.toISOString(),excludedPreviousArticles:excludedIds.size,selection:batchComparison?'12 varied first-discovered articles with original text':
   adaptive?'All first-discovered articles with full text in review scope':
   '12 first-discovered articles with full text, stratified by existing program scope and source',articles:manifest});
 await save('manual-reference.json',Object.fromEntries(manifest.map(a=>[a.id,null])));
-if (mode==='--prepare-only' || mode==='--prepare-relay' || mode==='--prepare-batch') {
+if (preview) {
+  const rows=manifest.map(a=>`| ${a.id} | [${a.title.replaceAll('|','\\|')}](${a.url}) | ${a.programGate || '—'} |`);
+  await fs.writeFile(path.join(outputDir,'sample-review.md'),[
+    '# Review sample before calling models','',
+    'Mark each article focus, observation, archive, or needs_evidence using the current homepage rules. The program gate is a sampling aid.',
+    '','','| Article ID | Source article | Program gate |','|---|---|---|',...rows,''
+  ].join('\n'));
+}
+if (mode==='--prepare-only' || mode==='--prepare-relay' || preview) {
   console.log(`Frozen ${sample.length} real articles; no model calls requested.`);
   process.exit(0);
 }
@@ -143,8 +172,8 @@ const reviewRows = outcome=>{
 };
 if (batchComparison) {
   const [provider]=both;
-  const settings={providers:[provider],prompt,quota,timeBudgetMs,batching:true,batchJsonOnly:true};
-  const caps={single:1,batch:4};
+  const settings={providers:[provider],prompt,quota,timeBudgetMs,batching:true,batchJsonOnly:true,knownBusinessIds:profile.productsById};
+  const caps={single:1,batch:2};
   const single=await run(createReviewRelay({...settings,batchSize:caps.single}));
   const relay=createReviewRelay({...settings,batchSize:caps.batch});
   const batch=await run(relay);
@@ -169,14 +198,19 @@ if (batchComparison) {
     const original=manifest[index];
     const byBatch=grouped[index];
     const comparable=row.result?.status==='completed' && byBatch.result?.status==='completed';
-    return {...original,single:{...row,checks:diagnostics(row)},batch:{...byBatch,checks:diagnostics(byBatch)},
+    return {...original,single:{...row,checks:diagnostics(row),quality:quality(row,human[row.id])},
+      batch:{...byBatch,checks:diagnostics(byBatch),quality:quality(byBatch,human[row.id])},
       reference:human[row.id] || null,comparable,
       dispositionDiffers:comparable?(row.decision?.state!==byBatch.decision?.state ||
         (row.decision?.state==='approved' && row.decision.reason!==byBatch.decision?.reason)):null};
   });
   const pairedCompleted=paired.filter(a=>a.comparable).length;
   const needsAudit=paired.filter(a=>a.dispositionDiffers);
-  const flagged=paired.filter(a=>[a.single,a.batch].some(r=>r.checks?.recommendedWithoutFacts || r.checks?.businessIdsInObject.length));
+  const objectIdIssues=outcome=>new Set(outcome.relay.attempts.flatMap(a=>Object.entries(a.invalidIds || {})
+    .filter(([,reason])=>reason==='business_id_in_object').map(([id])=>id)));
+  const [singleObjectIssues,batchObjectIssues]=[objectIdIssues(single),objectIdIssues(batch)];
+  const flagged=paired.filter(a=>singleObjectIssues.has(a.id) || batchObjectIssues.has(a.id)
+    || [a.single,a.batch].some(r=>r.checks?.recommendedWithoutFacts));
   const agreements=paired.filter(a=>a.comparable && !a.dispositionDiffers && !flagged.includes(a));
   const audit=[...new Set([...needsAudit,...flagged,...agreements.slice(0,1),...agreements.slice(-2)])].map(a=>({
     ...a,originalInput:sample.find(row=>row.id===a.id).prepared.packet.paragraphs,
@@ -197,7 +231,13 @@ if (batchComparison) {
       maxArticlesPerRequest:caps[arm],requestSizes:outcome.relay.attempts.map(a=>a.candidateIds.length),
       pairedFacts:checks.reduce((n,c)=>n+c.factCount,0),
       pairedRecommendedWithoutFacts:checks.filter(c=>c.recommendedWithoutFacts).length,
-      pairedArticlesWithBusinessIdsInObject:checks.filter(c=>c.businessIdsInObject.length).length,
+      articlesWithBusinessIdsInObject:[...(arm==='single'?singleObjectIssues:batchObjectIssues)],
+      replyIssues:outcome.relay.attempts.flatMap(a=>a.replyIssue?[{
+        kind:a.kind,reason:a.replyIssue,articles:a.candidateIds.length,unknownIds:a.unknownIds
+      }]:[]),
+      humanScores:Object.fromEntries(['correct','false_positive','false_negative','wrong_tier'].map(label=>[
+        label,paired.filter(a=>a[arm].quality===label).length
+      ])),
       visibleOutputTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.visibleOutputTokens:null,
       thinkingTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.thinkingTokens:null,
       elapsedMs:outcome.relay.elapsedMs,stopReason:usage.stopReason || null,attempts:outcome.relay.attempts,
@@ -213,12 +253,14 @@ if (batchComparison) {
       deferred:outcome.diagnostics.filter(r=>r.state==='budget').map(r=>({id:r.candidateId,reason:r.reason}))};
   };
   const [singleStats,batchStats]=[stats(single,'single'),stats(batch,'batch')];
+  const humanLabels={reviewed:paired.filter(a=>a.reference).length,
+    expectedHomepage:paired.filter(a=>['focus','observation'].includes(a.reference)).length};
   const status=pairedCompleted===12?'complete':pairedCompleted?'partial':
     !singleStats.calls && !batchStats.calls?'blocked_before_request':'no_paired_results';
-  await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,transport,
+  await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,transport,humanLabels,
     single:singleStats,batch:batchStats,thirteenth,paired});
   await save('batch-manual-review.json',audit);
-  const metrics=[['1 per request',singleStats],['Up to 4 per request',batchStats]].map(([name,s])=>{
+  const metrics=[['1 per request',singleStats],['Up to 2 per request',batchStats]].map(([name,s])=>{
     return `| ${name} | ${s.calls} | ${s.completed}/12 | ${s.inputTokens} | ${s.visibleOutputTokens ?? '—'} | ${s.thinkingTokens ?? '—'} | ${s.outputTokens} | ${(s.elapsedMs/1000).toFixed(1)} s | ${s.incomplete.length+s.deferred.length} |`;
   });
   await fs.writeFile(path.join(outputDir,'batch-comparison.md'),[
@@ -227,11 +269,13 @@ if (batchComparison) {
     `Model: ${provider.config.modelId}. JSON transport: ${transport}. Both modes used identical frozen articles, prompts and validation. The extra capacity check is excluded from the paired metrics.`,'',
     '| Mode | Requests | Complete | Input tokens | Visible output | Thinking | Total output | Elapsed | Incomplete |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|',...metrics,'',
-    '| Machine checks on paired articles | 1 per request | Up to 4 per request |','|---|---:|---:|',
+    '| Machine checks | 1 per request | Up to 2 per request |','|---|---:|---:|',
     `| Extracted facts | ${singleStats.pairedFacts} | ${batchStats.pairedFacts} |`,
     `| Recommendations with no facts | ${singleStats.pairedRecommendedWithoutFacts} | ${batchStats.pairedRecommendedWithoutFacts} |`,
-    `| Articles with a business ID in the object field | ${singleStats.pairedArticlesWithBusinessIdsInObject} | ${batchStats.pairedArticlesWithBusinessIdsInObject} |`,'',
-    `Actual articles per request: 1-arm [${singleStats.requestSizes.join(', ')}], 4-arm [${batchStats.requestSizes.join(', ')}].`,
+    `| Articles rejected for a business ID in the object field (including repaired attempts) | ${singleStats.articlesWithBusinessIdsInObject.length} | ${batchStats.articlesWithBusinessIdsInObject.length} |`,'',
+    `Actual articles per request: 1-arm [${singleStats.requestSizes.join(', ')}], 2-arm [${batchStats.requestSizes.join(', ')}].`,
+    `Human reference: ${humanLabels.reviewed}/12 reviewed, ${humanLabels.expectedHomepage} expected on the homepage.`,
+    ...[singleStats,batchStats].flatMap((s,i)=>s.replyIssues.map(issue=>`${i?'Batch':'Single'} ${issue.kind}: ${issue.reason} (${issue.articles} requested, ${issue.unknownIds} unmatched results).`)),
     `Batch first replies: ${batchStats.initialMissingResults} missing, ${batchStats.initialInvalidResults} invalid, ${batchStats.repairedRequests} repair requests.`,
     ...[singleStats,batchStats].flatMap((s,i)=>{
       const mode=i?'Batch':'Single';
@@ -245,7 +289,7 @@ if (batchComparison) {
   process.exit(pairedCompleted?0:1);
 }
 if (adaptive) {
-  const relay=createReviewRelay({providers:both,prompt,quota,timeBudgetMs,batching:true});
+  const relay=createReviewRelay({providers:both,prompt,quota,timeBudgetMs,batching:true,knownBusinessIds:profile.productsById});
   const outcome=await run(relay);
   verifyFrozen(outcome);
   const decisions=new Map(outcome.diagnostics.map(row=>[row.candidateId,row]));

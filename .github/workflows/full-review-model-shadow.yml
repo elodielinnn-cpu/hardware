@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: Compare 1 vs 4 articles with the same JSON format, run relay, or compare providers
+        description: Compare 1 vs 2 articles, preview the sample, run relay, or compare providers
         type: choice
         default: batch_compare
         options:
           - batch_compare
+          - prepare_batch
           - relay
           - compare
       comparison_provider:
@@ -28,6 +29,10 @@ on:
         type: string
       manual_reference:
         description: Optional JSON object mapping candidate IDs to manually verified tiers
+        required: false
+        type: string
+      exclude_shadow_run:
+        description: Optional previous shadow run ID. Its articles will be excluded.
         required: false
         type: string
 
@@ -59,6 +64,14 @@ jobs:
           run-id: ${{ inputs.source_run }}
           name: reviewed-news-${{ inputs.source_run }}
           path: shadow-input
+      - uses: actions/download-artifact@v4
+        id: exclude
+        if: inputs.exclude_shadow_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.exclude_shadow_run }}
+          name: review-model-shadow
+          path: shadow-input/previous-shadow
       - name: Match source run to published snapshot
         id: prepare
         env:
@@ -69,6 +82,7 @@ jobs:
         env:
           MANUAL_REFERENCE: ${{ inputs.manual_reference }}
           TEST_MODE: ${{ inputs.test_mode }}
+          NEWS_SHADOW_EXCLUDE_RUN: ${{ inputs.exclude_shadow_run }}
           NEWS_SHADOW_BATCH_PROVIDER: ${{ inputs.comparison_provider }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -98,13 +112,14 @@ jobs:
         if: always()
         env:
           DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          EXCLUDE_OUTCOME: ${{ steps.exclude.outcome }}
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
           REVIEW_OUTCOME: ${{ steps.review.outcome }}
           QUOTA_OUTCOME: ${{ steps.quota.outcome }}
         run: |
           mkdir -p shadow-output
-          printf '{"download":"%s","prepare":"%s","review":"%s","saveQuota":"%s"}\n' \
-            "$DOWNLOAD_OUTCOME" "$PREPARE_OUTCOME" "$REVIEW_OUTCOME" "$QUOTA_OUTCOME" > shadow-output/workflow-status.json
+          printf '{"download":"%s","exclude":"%s","prepare":"%s","review":"%s","saveQuota":"%s"}\n' \
+            "$DOWNLOAD_OUTCOME" "$EXCLUDE_OUTCOME" "$PREPARE_OUTCOME" "$REVIEW_OUTCOME" "$QUOTA_OUTCOME" > shadow-output/workflow-status.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

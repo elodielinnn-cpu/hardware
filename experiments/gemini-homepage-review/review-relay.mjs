@@ -1,6 +1,6 @@
 import { adapters, requestProvider } from '../cloud-homepage-review-ab/providers.mjs';
 import { compactPacket, compactReviewSchema, hydrateReview,
-  compactBatch, batchReviewSchema, hydrateBatch, maxBatchArticles } from './compact-review.mjs';
+  compactBatch, batchReviewSchema, parseBatchReview, maxBatchArticles } from './compact-review.mjs';
 
 const sleep = ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const tokenEstimate = value=>{
@@ -11,9 +11,10 @@ const stopStatuses = new Set([400,401,403,404,429]);
 const transientStatuses = new Set([408,500,502,503,504]);
 const truncated = new Set(['MAX_TOKENS','LENGTH']);
 const shortReply = '\nPrevious output was truncated. Return only the single strongest fact, with a short change (at most 100 characters) and at most three citations. Keep every field of the schema.';
+const repairBatchReply = '\nThe previous reply missed or invalidated some results. Return exactly one result for each article_id in this request and use only the supplied paragraph IDs.';
 const batchInstructions = '\nReview each article independently. Return one result per supplied article_id. Use only that article’s sentences, scoped paragraph_id values, actors, numbers and allowed product_ids. The shared products list defines those IDs. Never borrow claims or evidence from another article.';
 
-export function createReviewRelay({providers,prompt,quota,batching=false,batchSize=maxBatchArticles,batchJsonOnly=false,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
+export function createReviewRelay({providers,prompt,quota,batching=false,batchSize=maxBatchArticles,batchJsonOnly=false,knownBusinessIds,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
   timeBudgetMs=1800000,rateWaitMs=30000,timeoutMs=45000,invoke=requestProvider}) {
   if (!Number.isInteger(batchSize) || batchSize<1 || batchSize>maxBatchArticles) throw new Error('Invalid review batch size');
   const start = now();
@@ -65,7 +66,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
       for (;;) {
         const cadence = s.lastStarted===null ? 0 : Math.max(0,(e.minimumIntervalMs ?? adapters[e.name].minimumIntervalMs)-(now()-s.lastStarted));
         const jsonOnly=batch && e.name==='gemini' && (batchJsonOnly || jsonOnlyProviders.has(e.name));
-        const systemPrompt=basePrompt+(compactRetry || repair?shortReply:'')
+        const systemPrompt=basePrompt+(compactRetry || repair==='truncated'?shortReply:repair?repairBatchReply:'')
           +(jsonOnly?`\nReturn only JSON matching this contract: ${JSON.stringify(schema)}`:'');
         let plan;
         const availableArticles=batch?Math.min(packets.length,batchSize,(e.maxCompleted ?? Infinity)-s.completed):1;
@@ -158,15 +159,15 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
         let parsed;
         const wasTruncated=truncated.has(response.finishReason?.toUpperCase());
         if (batch && (wasTruncated || response.finishReason?.toUpperCase()==='STOP')) {
-          try { parsed=JSON.parse(response.rawContent); } catch { /* Retry only requests without recoverable results. */ }
-          const hydrated=hydrateBatch(parsed,input);
+          const hydrated=parseBatchReview(response.rawContent,input,knownBusinessIds);
           attempt.completedIds=[...hydrated.valid.keys()];
           attempt.missingIds=group.map(p=>p.candidateId).filter(id=>!hydrated.valid.has(id) && !hydrated.invalid.has(id));
           attempt.invalidIds=Object.fromEntries(hydrated.invalid);
           attempt.unknownIds=hydrated.unknown;
+          attempt.replyIssue=hydrated.replyIssue;
           s.completed+=hydrated.valid.size;
           activeProvider=providers.indexOf(e);
-          return {group,provider:e.name,modelId:response.actualModelId,hydrated,truncated:wasTruncated && !Array.isArray(parsed?.results)};
+          return {group,provider:e.name,modelId:response.actualModelId,hydrated,truncated:wasTruncated && hydrated.replyIssue==='invalid_json'};
         }
         if (wasTruncated) {
           if (compactRetry) return {error:{type:'output_truncated_after_retry'},provider:e.name};
@@ -210,13 +211,14 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
             modelOutput:recovered.output,compactOutput:recovered.compactOutput});
           else if (!response.hydrated) results.set(id,response);
           else if (repair) results.set(id,{provider:response.provider,error:{
-            type:response.hydrated.invalid.get(id) || (response.truncated?'batch_output_truncated':'batch_result_missing')
+            type:response.hydrated.invalid.get(id) ||
+              (response.truncated?'batch_output_truncated':response.hydrated.replyIssue || 'batch_result_missing')
           }});
           else missing.push(packet);
         }
         if (missing.length) {
-          const size=response.truncated?Math.max(1,Math.floor(group.length/2)):missing.length;
-          for (let i=0;i<missing.length;i+=size) await review(missing.slice(i,i+size),true);
+          const size=response.hydrated.valid.size===0?Math.max(1,Math.floor(group.length/2)):missing.length;
+          for (let i=0;i<missing.length;i+=size) await review(missing.slice(i,i+size),response.truncated?'truncated':'invalid_results');
         }
       }
     }

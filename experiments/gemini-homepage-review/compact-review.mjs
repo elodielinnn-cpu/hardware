@@ -52,7 +52,7 @@ export function compactBatch(packets) {
   return {products:[...products.values()],articles};
 }
 
-export function hydrateBatch(data,input) {
+export function parseBatchReview(raw,input,knownBusinessIds) {
   const valid=new Map();
   const invalid=new Map();
   const index=new Map(input.articles.map(a=>[a.article_id,a]));
@@ -60,7 +60,10 @@ export function hydrateBatch(data,input) {
   let unknown=0;
   const exactKeys=(row,allowed)=>row && typeof row==='object' && !Array.isArray(row)
     && Object.keys(row).length===allowed.length && allowed.every(key=>Object.hasOwn(row,key));
-  if (!Array.isArray(data?.results)) return {valid,invalid,unknown};
+  let data;
+  try { data=JSON.parse(raw); }
+  catch { return {valid,invalid,unknown,replyIssue:'invalid_json'}; }
+  if (!Array.isArray(data?.results)) return {valid,invalid,unknown,replyIssue:'missing_results_array'};
   for (const row of data.results) {
     const id=row?.article_id;
     const packet=index.get(id);
@@ -81,6 +84,10 @@ export function hydrateBatch(data,input) {
       invalid.set(id,'invalid_article_citation');
       continue;
     }
+    if (knownBusinessIds && output.facts.some(fact=>knownBusinessIds.has(fact.object.normalize('NFKC').trim().toLowerCase()))) {
+      invalid.set(id,'business_id_in_object');
+      continue;
+    }
     for (const fact of output.facts) {
       for (const citation of fact.citations) citation.paragraph_id=citation.paragraph_id.slice(id.length+1);
     }
@@ -89,5 +96,6 @@ export function hydrateBatch(data,input) {
     }))};
     valid.set(id,{output,compactOutput});
   }
-  return {valid,invalid,unknown};
+  const replyIssue=!data.results.length?'empty_results':!seen.size?'unmatched_article_ids':null;
+  return {valid,invalid,unknown,replyIssue};
 }

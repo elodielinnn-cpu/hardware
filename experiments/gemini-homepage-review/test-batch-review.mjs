@@ -53,6 +53,35 @@ const failed=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',
 assert.equal((await failed.requestBatch(packets.slice(0,2))).get('item-0').error.type,'batch_output_truncated');
 assert.equal(failed.snapshot().providers.gemini.calls,3);
 
+for (const [raw,reason] of [
+  ['I reviewed the articles.','invalid_json'],
+  ['{"articles":[]}','missing_results_array'],
+  ['{"results":[]}','empty_results'],
+  ['{"results":[{"article_id":"unrelated"}]}','unmatched_article_ids']
+]) {
+  const requests=[];
+  const mismatched=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
+    invoke:async({candidate})=>{
+      requests.push(candidate.articles.length);
+      return requests.length===1?{finishReason:'STOP',rawContent:raw}:reply(candidate.articles.map(archive));
+    }});
+  assert.equal((await mismatched.requestBatch(packets.slice(0,4))).size,4);
+  assert.deepEqual(requests,[4,2,2]);
+  assert.equal(mismatched.snapshot().attempts[0].replyIssue,reason);
+}
+let idCalls=0;
+const wrongObject=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,knownBusinessIds:new Set(['cooling']),
+  invoke:async({candidate})=>{
+    idCalls++;
+    const [article]=candidate.articles;
+    const wrong=fact(article,article.paragraphs[0].paragraph_id);
+    wrong.facts[0].object='Cooling';
+    return reply([wrong,...candidate.articles.slice(1).map(archive)]);
+  }});
+assert.equal((await wrongObject.requestBatch(packets.slice(0,2))).get('item-0').error.type,'business_id_in_object');
+assert.equal(idCalls,2);
+assert.deepEqual(wrongObject.snapshot().attempts[0].invalidIds,{'item-0':'business_id_in_object'});
+
 const profile=await loadBusinessProfile(new URL('../../config/luxshare-business-profile.json',import.meta.url));
 const fresh=packets.map(({candidateId:id,title})=>({id,title,sourceId:'fixture',publishedAt:'2026-12-03',
   sourceUrl:`https://publisher.invalid/${id}`,showByDefault:false}));

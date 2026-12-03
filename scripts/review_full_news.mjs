@@ -35,7 +35,7 @@ const now = new Date();
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
   relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
-    batching:process.env.NEWS_BATCH_REVIEW==='true',
+    batching:process.env.NEWS_BATCH_REVIEW==='true',knownBusinessIds:profile.productsById,
     timeBudgetMs:reviewTimeBudget(process.env),
     timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000)})
 });
