@@ -43,7 +43,8 @@ export function createGeminiRequest({ config, schema, systemPrompt, candidate, a
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: JSON.stringify(candidate) }] }],
-        generationConfig: { temperature: 0, maxOutputTokens, responseMimeType: "application/json", responseJsonSchema: schema }
+        generationConfig: { temperature: 0, maxOutputTokens, responseMimeType: "application/json",
+          ...(schema?{responseJsonSchema:schema}:{}) }
       })
     }
   };
@@ -90,6 +91,16 @@ function limitDetails(provider,headers,payload) {
     ...(dailyResetMs?{dailyResetMs}:{})};
 }
 
+function invalidRequestReason(payload) {
+  const message=payload.error?.message || '';
+  const details=Array.isArray(payload.error?.details)?payload.error.details:[];
+  const fields=details.flatMap(d=>Array.isArray(d.fieldViolations)?d.fieldViolations.map(v=>String(v.field || '')):[]);
+  if (/response[_ ]?(?:json[_ ]?)?schema|json schema|too many states|schema.{0,70}(?:nested|complex|constraint)/iu.test([message,...fields].join(' '))) return 'response_schema_rejected';
+  if (/max[_ ]?(?:completion[_ ]?|output[_ ]?)?tokens|output token limit/iu.test([message,...fields].join(' '))) return 'output_limit_rejected';
+  if (/context.{0,40}(?:limit|length)|input.{0,40}token.{0,25}(?:limit|exceed)/iu.test(message)) return 'input_size_rejected';
+  return 'invalid_request';
+}
+
 export async function requestProvider({ provider, providerConfig, schema, systemPrompt, candidate, apiKey, fetchImpl, timeoutMs, maxRetries, maxOutputTokens, sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) }) {
   const adapter = adapters[provider];
   let retryWaitMs = 0;
@@ -104,6 +115,7 @@ export async function requestProvider({ provider, providerConfig, schema, system
       if (!response.ok) {
         const error = new Error(`HTTP ${response.status}: ${redactError(payload.error?.message || response.statusText)}`);
         error.status = response.status;
+        if (response.status === 400) error.requestIssue=invalidRequestReason(payload);
         if (response.status === 429) error.rateLimit = limitDetails(provider,response.headers,payload);
         error.failedGeneration = payload.error?.failed_generation ? redactError(payload.error.failed_generation) : null;
         if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
@@ -117,7 +129,7 @@ export async function requestProvider({ provider, providerConfig, schema, system
       return { ...adapter.parseResponse(payload, providerConfig.modelId), requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
     } catch (error) {
       if (error.name === "AbortError") return { error: { type: "timeout", message: "request timed out" }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
-      if (attempt >= maxRetries || ![429, 500, 502, 503, 504].includes(error.status)) return { error: { type: "http", status: error.status || null, message: redactError(error.message), failedGeneration: error.failedGeneration || null, rateLimit:error.rateLimit }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
+      if (attempt >= maxRetries || ![429, 500, 502, 503, 504].includes(error.status)) return { error: { type: "http", status: error.status || null, message: redactError(error.message), failedGeneration: error.failedGeneration || null, rateLimit:error.rateLimit,requestIssue:error.requestIssue }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
     } finally {
       clearTimeout(timeout);
     }

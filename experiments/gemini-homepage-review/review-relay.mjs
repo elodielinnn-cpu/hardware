@@ -23,6 +23,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
     completed:0,rateLimits:0,latencyMs:0,waitMs:0,lastStarted:null,stopReason:''}]));
   const events=[];
   const attempts=[];
+  const jsonOnlyProviders=new Set();
   let activeProvider=0;
   const budgetFits = (e,s,estimate)=>s.calls<e.maxCalls && s.inputTokens+estimate<=e.inputBudget
     && e.outputBudget-s.outputTokens>=e.minCompletion;
@@ -39,7 +40,8 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
   };
   const snapshot = ()=>({elapsedMs:elapsed(),timeBudgetMs,providers:Object.fromEntries(providers.map(provider=>{
     const {lastStarted,...s}=stats[provider.name];
-    return [provider.name,{...s,...(quota?{dailyLimits:provider.daily,dailyUsage:quota.usage(provider)}:{})}];
+    return [provider.name,{...s,configuredInputTokensPerMinute:provider.tokensPerMinute ?? null,
+      ...(quota?{dailyLimits:provider.daily,dailyUsage:quota.usage(provider)}:{})}];
   })),events:[...events],attempts:[...attempts]});
 
   async function exchange(packets,{supplement,batch=false,repair=false}={}) {
@@ -61,13 +63,16 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
       let compactRetry = false;
       for (;;) {
         const cadence = s.lastStarted===null ? 0 : Math.max(0,(e.minimumIntervalMs ?? adapters[e.name].minimumIntervalMs)-(now()-s.lastStarted));
-        const systemPrompt=basePrompt+(compactRetry || repair?shortReply:'');
+        const jsonOnly=batch && jsonOnlyProviders.has(e.name);
+        const systemPrompt=basePrompt+(compactRetry || repair?shortReply:'')
+          +(jsonOnly?`\nReturn only JSON matching this contract: ${JSON.stringify(schema)}`:'');
         let plan;
         const availableArticles=batch?Math.min(packets.length,maxBatchArticles,(e.maxCompleted ?? Infinity)-s.completed):1;
         for (let size=availableArticles;size>=1;size--) {
           const group=packets.slice(0,size);
           const input=batch?compactBatch(group):compactPacket(packet,supplement);
-          const estimate=tokenEstimate(JSON.stringify(input)+systemPrompt+JSON.stringify(schema));
+          const estimate=tokenEstimate(JSON.stringify(input)+systemPrompt+(jsonOnly?'':JSON.stringify(schema)));
+          if (size===1) s.smallestEstimatedRequestTokens=Math.min(s.smallestEstimatedRequestTokens ?? Infinity,estimate);
           // The previous per-article cap is a reservation including thinking, plus room for the batch envelope.
           const desired=e.completionCap*size+(batch?32*size+16:0);
           const cap=Math.min(desired,e.outputBudget-s.outputTokens);
@@ -98,7 +103,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
         s.lastStarted=now();
         s.calls++;
         const reservation=quota?.reserve(e,estimate,maxOutput);
-        const response=await invoke({provider:e.name,providerConfig:e.config,schema,systemPrompt,
+        const response=await invoke({provider:e.name,providerConfig:e.config,schema:jsonOnly?null:schema,systemPrompt,
           candidate:input,apiKey:e.apiKey,fetchImpl,timeoutMs:Math.min(timeoutMs*(batch?Math.min(group.length,3):1),timeBudgetMs-elapsed()),maxRetries:0,
           maxOutputTokens:maxOutput});
         if (reservation) quota.settle(reservation,response);
@@ -113,7 +118,8 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
         const error=response.error;
         const attempt={provider:e.name,candidateId:packet.candidateId,candidateIds:group.map(p=>p.candidateId),
           kind:compactRetry?'truncation_retry':repair?'batch_repair':supplement?'supplement':'initial',
-          httpStatus:error?.status || null,finishReason:response.finishReason || null,
+          httpStatus:error?.status || null,requestIssue:error?.requestIssue || null,
+          transport:jsonOnly?'json_with_local_validation':'provider_schema',estimatedInputTokens:estimate,finishReason:response.finishReason || null,
           inputTokens:response.usage?.inputTokens || 0,outputTokens:response.usage?.outputTokens || 0,
           visibleOutputTokens:response.usage?.visibleOutputTokens ?? null,thinkingTokens:response.usage?.thinkingTokens ?? null,
           maxOutputTokens:maxOutput,latencyMs:response.requestLatencyMs || 0};
@@ -133,9 +139,15 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
           break;
         }
         if (error) {
-          failure={type:error.type || 'provider_error',status:error.status || null};
+          if (batch && e.name==='gemini' && error.status===400 && error.requestIssue==='response_schema_rejected' && !jsonOnly) {
+            jsonOnlyProviders.add(e.name);
+            events.push({provider:e.name,reason:'batch_schema_fallback',candidateId:packet.candidateId});
+            continue;
+          }
+          failure={type:error.requestIssue || error.type || 'provider_error',status:error.status || null};
           failedGroup=group;
-          if (stopStatuses.has(error.status)) exhaust(e,s,error.type==='missing_api_key'?'missing_api_key':'provider_configuration',packet.candidateId);
+          if (stopStatuses.has(error.status)) exhaust(e,s,error.requestIssue ||
+            (error.type==='missing_api_key'?'missing_api_key':'provider_configuration'),packet.candidateId);
           if (compactRetry) return {error:failure,provider:e.name};
           if (!supplement && choices.length===1 && !s.stopReason && !transientStatuses.has(error.status) && error.type!=='timeout') {
             return {error:failure,provider:e.name,group};

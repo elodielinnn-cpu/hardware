@@ -147,12 +147,14 @@ if (batchComparison) {
   const paired=reviewRows(single).map((row,index)=>{
     const original=manifest[index];
     const byBatch=grouped[index];
-    return {...original,single:row,batch:byBatch,reference:human[row.id] || null,
-      dispositionDiffers:row.decision?.state!==byBatch.decision?.state ||
-        (row.decision?.state==='approved' && row.decision.reason!==byBatch.decision?.reason)};
+    const comparable=row.result?.status==='completed' && byBatch.result?.status==='completed';
+    return {...original,single:row,batch:byBatch,reference:human[row.id] || null,comparable,
+      dispositionDiffers:comparable?(row.decision?.state!==byBatch.decision?.state ||
+        (row.decision?.state==='approved' && row.decision.reason!==byBatch.decision?.reason)):null};
   });
+  const pairedCompleted=paired.filter(a=>a.comparable).length;
   const needsAudit=paired.filter(a=>a.dispositionDiffers);
-  const agreements=paired.filter(a=>!a.dispositionDiffers);
+  const agreements=paired.filter(a=>a.comparable && !a.dispositionDiffers);
   const audit=[...needsAudit,...agreements.slice(0,1),...agreements.slice(-2).filter(a=>a!==agreements[0])].map(a=>({
     ...a,originalInput:sample.find(row=>row.id===a.id).prepared.packet.paragraphs,
     manual:{expectedTier:a.reference,singleFactErrors:null,batchFactErrors:null,notes:''}
@@ -171,13 +173,21 @@ if (batchComparison) {
       visibleOutputTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.visibleOutputTokens:null,
       thinkingTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.thinkingTokens:null,
       elapsedMs:outcome.relay.elapsedMs,stopReason:usage.stopReason || null,attempts:outcome.relay.attempts,
+      configuredTpm:usage.configuredInputTokensPerMinute,smallestEstimatedRequestTokens:usage.smallestEstimatedRequestTokens ?? null,
+      requestIssues:outcome.relay.attempts.filter(a=>a.requestIssue).map(a=>({
+        status:a.httpStatus,reason:a.requestIssue,articles:a.candidateIds.length,
+        estimatedInputTokens:a.estimatedInputTokens,maxOutputTokens:a.maxOutputTokens
+      })),
       repairedRequests:outcome.relay.attempts.filter(a=>a.kind==='batch_repair' || a.kind==='truncation_retry').length,
       initialMissingResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+(a.missingIds?.length || 0),0),
       initialInvalidResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+Object.keys(a.invalidIds || {}).length,0),
       incomplete:outcome.results.filter(r=>r.status==='failed').map(r=>({id:r.candidateId,reason:r.reason})),
       deferred:outcome.diagnostics.filter(r=>r.state==='budget').map(r=>({id:r.candidateId,reason:r.reason}))};
   };
-  await save('batch-comparison.json',{model:provider.config.modelId,single:stats(single),batch:stats(batch),thirteenth,paired});
+  const [singleStats,batchStats]=[stats(single),stats(batch)];
+  const status=pairedCompleted===12?'complete':pairedCompleted?'partial':
+    !singleStats.calls && !batchStats.calls?'blocked_before_request':'no_paired_results';
+  await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,single:singleStats,batch:batchStats,thirteenth,paired});
   await save('batch-manual-review.json',audit);
   const metrics=[['Single',single],['Batch',batch]].map(([name,outcome])=>{
     const s=stats(outcome);
@@ -185,15 +195,21 @@ if (batchComparison) {
   });
   await fs.writeFile(path.join(outputDir,'batch-comparison.md'),[
     '# Single vs batched news review','',
+    `Status: ${status}. Paired completions: ${pairedCompleted}/12.`,
     `Model: ${provider.config.modelId}. Both modes used identical frozen articles, evidence and admission rules. The extra capacity check is excluded from the paired metrics.`,'',
     '| Mode | Requests | Complete | Input tokens | Visible output | Thinking | Total output | Elapsed | Incomplete |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|',...metrics,'',
-    `Batch first replies: ${stats(batch).initialMissingResults} missing, ${stats(batch).initialInvalidResults} invalid, ${stats(batch).repairedRequests} repair requests.`,
+    `Batch first replies: ${batchStats.initialMissingResults} missing, ${batchStats.initialInvalidResults} invalid, ${batchStats.repairedRequests} repair requests.`,
+    ...[singleStats,batchStats].flatMap((s,i)=>{
+      const mode=i?'Batch':'Single';
+      return [`${mode} configured TPM: ${s.configuredTpm ?? '—'}. Smallest estimated request seen: ${s.smallestEstimatedRequestTokens ?? '—'}.`,
+        ...s.requestIssues.map(issue=>`${mode} HTTP ${issue.status}: ${issue.reason} (${issue.articles} articles, ${issue.estimatedInputTokens} estimated input, ${issue.maxOutputTokens} output cap).`)];
+    }),
     `13th article capacity check: ${thirteenth.status}. Disposition differences: ${needsAudit.length}. Fact correctness requires manual review.`,'',
     '| Article | Single decision | Batch decision | Manual review |','|---|---|---|---|',
     ...paired.map(a=>`| ${cell(a.title)} | ${state(a.single)} | ${state(a.batch)} | ${audit.some(r=>r.id===a.id)?'yes':'—'} |`),''
   ].join('\n'));
-  process.exit(0);
+  process.exit(pairedCompleted?0:1);
 }
 if (adaptive) {
   const relay=createReviewRelay({providers:both,prompt,quota,timeBudgetMs,batching:true});

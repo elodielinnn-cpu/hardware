@@ -58,6 +58,8 @@ export function hydrateBatch(data,input) {
   const index=new Map(input.articles.map(a=>[a.article_id,a]));
   const seen=new Set();
   let unknown=0;
+  const exactKeys=(row,allowed)=>row && typeof row==='object' && !Array.isArray(row)
+    && Object.keys(row).length===allowed.length && allowed.every(key=>Object.hasOwn(row,key));
   if (!Array.isArray(data?.results)) return {valid,invalid,unknown};
   for (const row of data.results) {
     const id=row?.article_id;
@@ -70,7 +72,11 @@ export function hydrateBatch(data,input) {
     }
     seen.add(id);
     const output=hydrateReview(row,packet);
-    if (!output) { invalid.set(id,'invalid_structured_output'); continue; }
+    if (!output || !exactKeys(row,batchReviewSchema.properties.results.items.required)
+      || !row.facts.every(f=>exactKeys(f,fact.required) && f.citations.every(c=>exactKeys(c,citation.required)))) {
+      invalid.set(id,'invalid_structured_output');
+      continue;
+    }
     if (!output.facts.every((fact,i)=>fact.citations.length===row.facts[i].citations.length)) {
       invalid.set(id,'invalid_article_citation');
       continue;

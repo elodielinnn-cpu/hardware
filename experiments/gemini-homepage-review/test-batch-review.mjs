@@ -77,4 +77,31 @@ const stopped=createReviewRelay({providers:[provider('gemini'),provider('groq')]
   }});
 assert.equal((await stopped.requestBatch(packets.slice(0,5))).size,5);
 assert.deepEqual(sizesAfterSwitch,[['gemini',5],['groq',2],['groq',2],['groq',1]]);
+
+const requests=[];
+const schemaFallback=createReviewRelay({providers:[provider('gemini',{config:{
+  modelId:'gemini-fixture',endpointTemplate:'https://api.example.invalid/{model}'
+}})],prompt:'fixture',batching:true,fetchImpl:async(_url,opts)=>{
+  const req=JSON.parse(opts.body);
+  requests.push(req);
+  if (requests.length===1) return new Response(JSON.stringify({error:{
+    message:'The response JSON schema has too many states.',status:'INVALID_ARGUMENT'
+  }}),{status:400});
+  const input=JSON.parse(req.contents[0].parts[0].text);
+  const payload=reply(input.articles.map(archive)).rawContent;
+  return new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{text:payload}]}}]}));
+}});
+assert.equal((await schemaFallback.requestBatch(packets.slice(0,3))).get('item-1').modelOutput.recommendation,'archive');
+assert.ok(requests[0].generationConfig.responseJsonSchema);
+assert.equal(requests[1].generationConfig.responseMimeType,'application/json');
+assert.equal(requests[1].generationConfig.responseJsonSchema,undefined);
+assert.match(requests[1].systemInstruction.parts[0].text,/Return only JSON matching this contract/);
+assert.equal(schemaFallback.snapshot().attempts[0].requestIssue,'response_schema_rejected');
+assert.equal(schemaFallback.snapshot().attempts[1].transport,'json_with_local_validation');
+let genericCalls=0;
+const generic400=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
+  invoke:async()=>{ genericCalls++; return {error:{type:'http',status:400,requestIssue:'invalid_request'}}; }});
+const held=await generic400.requestBatch(packets.slice(0,3));
+assert.equal(genericCalls,1);
+assert.equal(held.get('item-2').error.type,'invalid_request');
 console.log('Batch checks passed: scoped evidence, missing and duplicate IDs, bounded split retry, re-planning and article 13.');
