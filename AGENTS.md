@@ -228,6 +228,12 @@ Summaries should:
 
 When changing filtering, ranking, classification, deduplication, or summarization logic, test representative examples rather than relying only on aggregate article counts.
 
+Use reviewed articles to locate the failing stage and identify which inputs or evidence caused the decision. Turn the finding into a rule that applies to the same class of cases across sources, companies, products, and wording. Keep article-specific names, titles, URLs, and phrases in regression fixtures instead of decision logic. Reuse existing business IDs, evidence fields, and decision paths where they fit.
+
+Define rules in terms the code can evaluate. Specify the input fields, allowed values, evidence requirements, decision order, missing or ambiguous cases, and machine-readable reason codes. Use structured facts and source references when a model is needed to interpret language. Apply deterministic checks to fields the program can verify. Avoid a new keyword or exception when an existing field or evidence check can express the rule.
+
+For a rule change, verify the original failure, a different valid case that should pass the same rule, and a nearby negative case that should remain excluded. When using a fresh batch for acceptance, distinguish replay results from results on unseen articles. Explain the benefit and remaining limitations before suggesting the next change.
+
 The active news-screening scope is datacom/telecom and automotive. Exclude consumer-electronics/3C stories from collection results and business matching. News screening must first identify a concrete change and its object, then verify from the article body which Luxshare product or manufacturing activity that change concerns. Customer or terminal names and unrelated product mentions elsewhere in the article must not independently qualify a story. Retain separate evidence for the change and the business mapping, and mark working business scope separately from verified facts.
 
 ## 8. Source and factual integrity
@@ -322,6 +328,10 @@ During a task:
 * Continue until the requested result is implemented and validated.
 * Ask a question only when a genuinely blocking ambiguity cannot be resolved safely from the repository or request.
 * When possible, choose the safest reasonable interpretation and proceed.
+
+Write user action instructions for someone who has never used the tool. Start at the page or app they currently see. Give the exact click sequence, repository and branch where relevant, and the value or source for every field, including which fields may stay blank. Use the labels shown on screen and explain unfamiliar abbreviations when they first appear. Give the expected confirmation and the specific part of the page to share if it fails. Read the form or workflow definition before sending the instructions so required fields are covered in one reply.
+
+When proposing a next step for the news pipeline, explain which recurring failure it addresses, how the program can evaluate it, and how a different case will verify that it generalizes. Recommend an action the user can take now or identify the exact information needed to proceed.
 
 Do not claim background work or promise to finish later.
 
