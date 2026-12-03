@@ -143,23 +143,42 @@ const reviewRows = outcome=>{
 };
 if (batchComparison) {
   const [provider]=both;
-  const single=await run(createReviewRelay({providers:[provider],prompt,quota,timeBudgetMs}));
-  const relay=createReviewRelay({providers:[provider],prompt,quota,timeBudgetMs,batching:true});
+  const settings={providers:[provider],prompt,quota,timeBudgetMs,batching:true,batchJsonOnly:true};
+  const caps={single:1,batch:4};
+  const single=await run(createReviewRelay({...settings,batchSize:caps.single}));
+  const relay=createReviewRelay({...settings,batchSize:caps.batch});
   const batch=await run(relay);
   for (const outcome of [single,batch]) verifyFrozen(outcome);
+  const transport=provider.name==='gemini'?'json_with_local_validation':'provider_schema';
+  if ([...single.relay.attempts,...batch.relay.attempts].some(a=>a.transport!==transport)) {
+    throw new Error('Controlled comparison used more than one transport');
+  }
+  const diagnostics=row=>{
+    const output=row.result?.modelOutput;
+    if (!output) return null;
+    const facts=output.facts;
+    return {factCount:facts.length,
+      recommendedWithoutFacts:['focus','observation'].includes(output.recommendation) && !facts.length,
+      businessIdsInObject:facts.flatMap(({object},index)=>{
+        const id=object.normalize('NFKC').trim().toLowerCase();
+        return profile.productsById.has(id)?[{index,id}]:[];
+      })};
+  };
   const grouped=reviewRows(batch);
   const paired=reviewRows(single).map((row,index)=>{
     const original=manifest[index];
     const byBatch=grouped[index];
     const comparable=row.result?.status==='completed' && byBatch.result?.status==='completed';
-    return {...original,single:row,batch:byBatch,reference:human[row.id] || null,comparable,
+    return {...original,single:{...row,checks:diagnostics(row)},batch:{...byBatch,checks:diagnostics(byBatch)},
+      reference:human[row.id] || null,comparable,
       dispositionDiffers:comparable?(row.decision?.state!==byBatch.decision?.state ||
         (row.decision?.state==='approved' && row.decision.reason!==byBatch.decision?.reason)):null};
   });
   const pairedCompleted=paired.filter(a=>a.comparable).length;
   const needsAudit=paired.filter(a=>a.dispositionDiffers);
-  const agreements=paired.filter(a=>a.comparable && !a.dispositionDiffers);
-  const audit=[...needsAudit,...agreements.slice(0,1),...agreements.slice(-2).filter(a=>a!==agreements[0])].map(a=>({
+  const flagged=paired.filter(a=>[a.single,a.batch].some(r=>r.checks?.recommendedWithoutFacts || r.checks?.businessIdsInObject.length));
+  const agreements=paired.filter(a=>a.comparable && !a.dispositionDiffers && !flagged.includes(a));
+  const audit=[...new Set([...needsAudit,...flagged,...agreements.slice(0,1),...agreements.slice(-2)])].map(a=>({
     ...a,originalInput:sample.find(row=>row.id===a.id).prepared.packet.paragraphs,
     manual:{expectedTier:a.reference,singleFactErrors:null,batchFactErrors:null,notes:''}
   }));
@@ -171,9 +190,14 @@ if (batchComparison) {
     thirteenth={article:describe(nextCandidate),status:extra.results[0]?.status || 'deferred',
       decision:extra.diagnostics[0] || null,attempts:extra.relay.attempts.slice(batch.relay.attempts.length)};
   } else if (nextCandidate) thirteenth={status:'paired_sample_not_fully_attempted'};
-  const stats=outcome=>{
+  const stats=(outcome,arm)=>{
     const usage=outcome.relay.providers[provider.name];
+    const checks=paired.filter(a=>a.comparable).map(a=>a[arm].checks);
     return {calls:usage.calls,completed:outcome.summary.completed,inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,
+      maxArticlesPerRequest:caps[arm],requestSizes:outcome.relay.attempts.map(a=>a.candidateIds.length),
+      pairedFacts:checks.reduce((n,c)=>n+c.factCount,0),
+      pairedRecommendedWithoutFacts:checks.filter(c=>c.recommendedWithoutFacts).length,
+      pairedArticlesWithBusinessIdsInObject:checks.filter(c=>c.businessIdsInObject.length).length,
       visibleOutputTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.visibleOutputTokens:null,
       thinkingTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.thinkingTokens:null,
       elapsedMs:outcome.relay.elapsedMs,stopReason:usage.stopReason || null,attempts:outcome.relay.attempts,
@@ -188,21 +212,26 @@ if (batchComparison) {
       incomplete:outcome.results.filter(r=>r.status==='failed').map(r=>({id:r.candidateId,reason:r.reason})),
       deferred:outcome.diagnostics.filter(r=>r.state==='budget').map(r=>({id:r.candidateId,reason:r.reason}))};
   };
-  const [singleStats,batchStats]=[stats(single),stats(batch)];
+  const [singleStats,batchStats]=[stats(single,'single'),stats(batch,'batch')];
   const status=pairedCompleted===12?'complete':pairedCompleted?'partial':
     !singleStats.calls && !batchStats.calls?'blocked_before_request':'no_paired_results';
-  await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,single:singleStats,batch:batchStats,thirteenth,paired});
+  await save('batch-comparison.json',{status,pairedCompleted,model:provider.config.modelId,transport,
+    single:singleStats,batch:batchStats,thirteenth,paired});
   await save('batch-manual-review.json',audit);
-  const metrics=[['Single',single],['Batch',batch]].map(([name,outcome])=>{
-    const s=stats(outcome);
+  const metrics=[['1 per request',singleStats],['Up to 4 per request',batchStats]].map(([name,s])=>{
     return `| ${name} | ${s.calls} | ${s.completed}/12 | ${s.inputTokens} | ${s.visibleOutputTokens ?? '—'} | ${s.thinkingTokens ?? '—'} | ${s.outputTokens} | ${(s.elapsedMs/1000).toFixed(1)} s | ${s.incomplete.length+s.deferred.length} |`;
   });
   await fs.writeFile(path.join(outputDir,'batch-comparison.md'),[
     '# Single vs batched news review','',
     `Status: ${status}. Paired completions: ${pairedCompleted}/12.`,
-    `Model: ${provider.config.modelId}. Both modes used identical frozen articles, evidence and admission rules. The extra capacity check is excluded from the paired metrics.`,'',
+    `Model: ${provider.config.modelId}. JSON transport: ${transport}. Both modes used identical frozen articles, prompts and validation. The extra capacity check is excluded from the paired metrics.`,'',
     '| Mode | Requests | Complete | Input tokens | Visible output | Thinking | Total output | Elapsed | Incomplete |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|',...metrics,'',
+    '| Machine checks on paired articles | 1 per request | Up to 4 per request |','|---|---:|---:|',
+    `| Extracted facts | ${singleStats.pairedFacts} | ${batchStats.pairedFacts} |`,
+    `| Recommendations with no facts | ${singleStats.pairedRecommendedWithoutFacts} | ${batchStats.pairedRecommendedWithoutFacts} |`,
+    `| Articles with a business ID in the object field | ${singleStats.pairedArticlesWithBusinessIdsInObject} | ${batchStats.pairedArticlesWithBusinessIdsInObject} |`,'',
+    `Actual articles per request: 1-arm [${singleStats.requestSizes.join(', ')}], 4-arm [${batchStats.requestSizes.join(', ')}].`,
     `Batch first replies: ${batchStats.initialMissingResults} missing, ${batchStats.initialInvalidResults} invalid, ${batchStats.repairedRequests} repair requests.`,
     ...[singleStats,batchStats].flatMap((s,i)=>{
       const mode=i?'Batch':'Single';

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: Compare single versus batch, run relay, or compare providers
+        description: Compare 1 vs 4 articles with the same JSON format, run relay, or compare providers
         type: choice
         default: batch_compare
         options:

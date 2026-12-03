@@ -13,8 +13,9 @@ const truncated = new Set(['MAX_TOKENS','LENGTH']);
 const shortReply = '\nPrevious output was truncated. Return only the single strongest fact, with a short change (at most 100 characters) and at most three citations. Keep every field of the schema.';
 const batchInstructions = '\nReview each article independently. Return one result per supplied article_id. Use only that article’s sentences, scoped paragraph_id values, actors, numbers and allowed product_ids. The shared products list defines those IDs. Never borrow claims or evidence from another article.';
 
-export function createReviewRelay({providers,prompt,quota,batching=false,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
+export function createReviewRelay({providers,prompt,quota,batching=false,batchSize=maxBatchArticles,batchJsonOnly=false,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
   timeBudgetMs=1800000,rateWaitMs=30000,timeoutMs=45000,invoke=requestProvider}) {
+  if (!Number.isInteger(batchSize) || batchSize<1 || batchSize>maxBatchArticles) throw new Error('Invalid review batch size');
   const start = now();
   const elapsed = ()=>now()-start;
   let rateWaitLeft = rateWaitMs;
@@ -63,11 +64,11 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
       let compactRetry = false;
       for (;;) {
         const cadence = s.lastStarted===null ? 0 : Math.max(0,(e.minimumIntervalMs ?? adapters[e.name].minimumIntervalMs)-(now()-s.lastStarted));
-        const jsonOnly=batch && jsonOnlyProviders.has(e.name);
+        const jsonOnly=batch && e.name==='gemini' && (batchJsonOnly || jsonOnlyProviders.has(e.name));
         const systemPrompt=basePrompt+(compactRetry || repair?shortReply:'')
           +(jsonOnly?`\nReturn only JSON matching this contract: ${JSON.stringify(schema)}`:'');
         let plan;
-        const availableArticles=batch?Math.min(packets.length,maxBatchArticles,(e.maxCompleted ?? Infinity)-s.completed):1;
+        const availableArticles=batch?Math.min(packets.length,batchSize,(e.maxCompleted ?? Infinity)-s.completed):1;
         for (let size=availableArticles;size>=1;size--) {
           const group=packets.slice(0,size);
           const input=batch?compactBatch(group):compactPacket(packet,supplement);
@@ -198,7 +199,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
     const results=new Map();
     async function review(queue,repair=false) {
       for (let offset=0;offset<queue.length;) {
-        const response=await exchange(queue.slice(offset,offset+maxBatchArticles),{batch:true,repair});
+        const response=await exchange(queue.slice(offset,offset+batchSize),{batch:true,repair});
         const group=response.group || [queue[offset]];
         offset+=group.length;
         const missing=[];
@@ -222,7 +223,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,fetchIm
     await review(packets);
     return results;
   }
-  return {request,snapshot,...(batching?{requestBatch,maxBatchArticles}:{})};
+  return {request,snapshot,...(batching?{requestBatch,maxBatchArticles:batchSize}:{})};
 }
 
 export function reviewProviders(env,configs,{shadow=false}={}) {
