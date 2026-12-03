@@ -82,9 +82,13 @@ else {
   rotate(eligible.filter(r=>ledger.fullIntake[r.id].reason==='outside_business_scope'),12);
   rotate(eligible.filter(r=>!sample.includes(r)),12);
 }
-if (!sample.length || (!adaptive && sample.length!==12)) throw new Error(`Insufficient first-discovered articles with original text: ${sample.length}`);
 await fs.mkdir(outputDir,{recursive:true});
 const save=(file,data)=>fs.writeFile(path.join(outputDir,file),JSON.stringify(data,null,2)+'\n');
+if (!sample.length || (!adaptive && sample.length!==12)) {
+  await save('selection-status.json',{status:'insufficient_sample',eligible:eligible.length,
+    eligibleInScope:scoped.length,selected:sample.length,required:adaptive?1:12});
+  throw new Error(`Insufficient first-discovered articles with original text: ${sample.length}`);
+}
 const nextCandidate=batchComparison?scoped.find(r=>!sample.includes(r)):null;
 const describe = row=>({id:row.id,sourceId:row.article.sourceId,title:row.article.title,url:row.article.sourceUrl,
   publishedAt:row.article.publishedAt,bodyHash:row.hash,language:language(row),bodyChars:inputSize(row),containsQuantity:numeric(row)});
