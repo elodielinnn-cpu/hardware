@@ -9,6 +9,7 @@ import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mj
 const [inputDir,outputDir,mode,auditPath] = process.argv.slice(2);
 if (!inputDir || !outputDir) throw new Error('Expected input and output directories');
 const adaptive = mode==='relay' || mode==='--prepare-relay';
+const batchComparison = mode==='batch_compare' || mode==='--prepare-batch';
 const read = file=>fs.readFile(file,'utf8');
 const json = file=>read(file).then(JSON.parse);
 const input = file=>path.join(inputDir,file);
@@ -55,7 +56,27 @@ function rotate(rows,until) {
 const scoped = eligible.filter(r=>ledger.fullIntake[r.id].reason!=='outside_business_scope');
 const rank = row=>({accepted:0,management_priority:1,business_relevance:2,event_extraction:3,industry:4})[row.article.v3Audit?.decisionGate] ?? 5;
 scoped.sort((a,b)=>rank(a)-rank(b));
-if (adaptive) sample.push(...scoped);
+const inputSize=row=>row.prepared.packet.paragraphs.reduce((size,p)=>size+p.text.length,0);
+const language=row=>row.article.originalLanguage || (/\p{Script=Han}/u.test(row.article.title)?'zh':'en');
+const numeric=row=>row.prepared.packet.paragraphs.some(p=>/\d[\d,.]*(?:\s*(?:%|％|亿元|億|万|萬|million\b|billion\b|yuan\b|dollars?\b))/iu.test(p.text));
+if (batchComparison) {
+  const add = row=>{ if (row && !sample.includes(row)) sample.push(row); };
+  const bySize=[...scoped].sort((a,b)=>inputSize(a)-inputSize(b));
+  for (const lang of ['zh','en']) {
+    const rows=bySize.filter(a=>language(a)===lang);
+    add(rows[0]);
+    add(rows.at(-1));
+  }
+  const withNumbers=scoped.filter(numeric);
+  const first=withNumbers.find(a=>withNumbers.some(b=>a!==b && a.article.sourceId!==b.article.sourceId
+    && a.prepared.packet.products.some(p=>b.prepared.packet.products.some(q=>q.id===p.id))));
+  add(first);
+  if (first) add(withNumbers.find(b=>first!==b && first.article.sourceId!==b.article.sourceId
+    && first.prepared.packet.products.some(p=>b.prepared.packet.products.some(q=>q.id===p.id))));
+  rotate(withNumbers.filter(r=>!sample.includes(r)),8);
+  rotate(scoped.filter(r=>!sample.includes(r)),12);
+  rotate(eligible.filter(r=>!sample.includes(r)),12);
+} else if (adaptive) sample.push(...scoped);
 else {
   rotate(scoped,9);
   rotate(eligible.filter(r=>ledger.fullIntake[r.id].reason==='outside_business_scope'),12);
@@ -64,16 +85,21 @@ else {
 if (!sample.length || (!adaptive && sample.length!==12)) throw new Error(`Insufficient first-discovered articles with original text: ${sample.length}`);
 await fs.mkdir(outputDir,{recursive:true});
 const save=(file,data)=>fs.writeFile(path.join(outputDir,file),JSON.stringify(data,null,2)+'\n');
-const manifest=sample.map(({id,article,hash})=>({id,sourceId:article.sourceId,title:article.title,url:article.sourceUrl,
-  publishedAt:article.publishedAt,bodyHash:hash}));
-await save('sample.json',{capture:capture.toISOString(),selection:adaptive?'All first-discovered articles with full text in review scope':
+const nextCandidate=batchComparison?scoped.find(r=>!sample.includes(r)):null;
+const describe = row=>({id:row.id,sourceId:row.article.sourceId,title:row.article.title,url:row.article.sourceUrl,
+  publishedAt:row.article.publishedAt,bodyHash:row.hash,language:language(row),bodyChars:inputSize(row),containsQuantity:numeric(row)});
+const manifest=sample.map(describe);
+await save('sample.json',{capture:capture.toISOString(),selection:batchComparison?'12 varied first-discovered articles with original text':
+  adaptive?'All first-discovered articles with full text in review scope':
   '12 first-discovered articles with full text, stratified by existing program scope and source',articles:manifest});
 await save('manual-reference.json',Object.fromEntries(manifest.map(a=>[a.id,null])));
-if (mode==='--prepare-only' || mode==='--prepare-relay') {
+if (mode==='--prepare-only' || mode==='--prepare-relay' || mode==='--prepare-batch') {
   console.log(`Frozen ${sample.length} real articles; no model calls requested.`);
   process.exit(0);
 }
-const both=reviewProviders(process.env,configs,{shadow:true});
+const configured=reviewProviders(process.env,configs,{shadow:true});
+const both=batchComparison?configured.filter(p=>p.name===(process.env.NEWS_SHADOW_BATCH_PROVIDER || 'gemini')):configured;
+if (!both.length) throw new Error('Unknown batch comparison provider');
 const unavailable=both.filter(p=>!p.apiKey || p.unavailableReason);
 if (unavailable.length) {
   await save('configuration.json',{status:'providers_unconfigured',providers:unavailable.map(p=>({
@@ -91,7 +117,8 @@ const frozen = Object.fromEntries(sample.map(a=>[a.id,a.body]));
 const relatedSources=new Set(sample.map(a=>a.article.sourceId));
 const run = relay=>runFullReview({fresh:sample.map(a=>a.article),previous,store:{fullIntake:{}},queue,
   bodies:frozen,discovery:sample.map(a=>({candidateId:a.id,sourceId:a.article.sourceId,url:a.article.sourceUrl,publishedAt:a.article.publishedAt})),
-  profile,relatedSources,now:capture,limit:adaptive?Infinity:12,relay,allowSupplements:adaptive});
+  profile,relatedSources,now:capture,limit:adaptive?Infinity:12,relay,allowSupplements:adaptive,
+  ...(batchComparison?{reviewOrder:sample.map(a=>a.id)}:{})});
 const verifyFrozen = outcome=>{
   for (const request of outcome.selected) {
     if (sample.find(a=>a.id===request.candidateId)?.hash!==request.bodyHash) throw new Error('Provider input changed after freezing');
@@ -104,8 +131,72 @@ const quality = (row,reference)=>{
   const expected=['focus','observation'].includes(reference)?reference:'not_published';
   return actual===expected?'correct':expected==='not_published'?'false_positive':actual==='not_published'?'false_negative':'wrong_tier';
 };
+const state = row=>`${row.result?.modelOutput?.recommendation || 'unavailable'} / ${row.decision?.reason || '—'}`;
+const reviewRows = outcome=>{
+  const resultMap = new Map(outcome.results.map(entry=>[entry.candidateId,entry]));
+  const decisions = new Map(outcome.diagnostics.map(entry=>[entry.candidateId,entry]));
+  return manifest.map(({id})=>({id,result:resultMap.get(id) || null,decision:decisions.get(id) || null}));
+};
+if (batchComparison) {
+  const [provider]=both;
+  const single=await run(createReviewRelay({providers:[provider],prompt,quota,timeBudgetMs}));
+  const relay=createReviewRelay({providers:[provider],prompt,quota,timeBudgetMs,batching:true});
+  const batch=await run(relay);
+  for (const outcome of [single,batch]) verifyFrozen(outcome);
+  const grouped=reviewRows(batch);
+  const paired=reviewRows(single).map((row,index)=>{
+    const original=manifest[index];
+    const byBatch=grouped[index];
+    return {...original,single:row,batch:byBatch,reference:human[row.id] || null,
+      dispositionDiffers:row.decision?.state!==byBatch.decision?.state ||
+        (row.decision?.state==='approved' && row.decision.reason!==byBatch.decision?.reason)};
+  });
+  const needsAudit=paired.filter(a=>a.dispositionDiffers);
+  const agreements=paired.filter(a=>!a.dispositionDiffers);
+  const audit=[...needsAudit,...agreements.slice(0,1),...agreements.slice(-2).filter(a=>a!==agreements[0])].map(a=>({
+    ...a,originalInput:sample.find(row=>row.id===a.id).prepared.packet.paragraphs,
+    manual:{expectedTier:a.reference,singleFactErrors:null,batchFactErrors:null,notes:''}
+  }));
+  let thirteenth={status:'no_eligible_extra_article'};
+  if (nextCandidate && batch.summary.selected===sample.length) {
+    const extra=await runFullReview({fresh:[nextCandidate.article],previous:batch.articles,store:{fullIntake:{}},queue,
+      bodies:{[nextCandidate.id]:nextCandidate.body},profile,relatedSources:new Set([nextCandidate.article.sourceId]),
+      now:capture,relay,allowSupplements:false});
+    thirteenth={article:describe(nextCandidate),status:extra.results[0]?.status || 'deferred',
+      decision:extra.diagnostics[0] || null,attempts:extra.relay.attempts.slice(batch.relay.attempts.length)};
+  } else if (nextCandidate) thirteenth={status:'paired_sample_not_fully_attempted'};
+  const stats=outcome=>{
+    const usage=outcome.relay.providers[provider.name];
+    return {calls:usage.calls,completed:outcome.summary.completed,inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,
+      visibleOutputTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.visibleOutputTokens:null,
+      thinkingTokens:usage.usageBreakdownCalls===usage.calls && usage.calls?usage.thinkingTokens:null,
+      elapsedMs:outcome.relay.elapsedMs,stopReason:usage.stopReason || null,attempts:outcome.relay.attempts,
+      repairedRequests:outcome.relay.attempts.filter(a=>a.kind==='batch_repair' || a.kind==='truncation_retry').length,
+      initialMissingResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+(a.missingIds?.length || 0),0),
+      initialInvalidResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+Object.keys(a.invalidIds || {}).length,0),
+      incomplete:outcome.results.filter(r=>r.status==='failed').map(r=>({id:r.candidateId,reason:r.reason})),
+      deferred:outcome.diagnostics.filter(r=>r.state==='budget').map(r=>({id:r.candidateId,reason:r.reason}))};
+  };
+  await save('batch-comparison.json',{model:provider.config.modelId,single:stats(single),batch:stats(batch),thirteenth,paired});
+  await save('batch-manual-review.json',audit);
+  const metrics=[['Single',single],['Batch',batch]].map(([name,outcome])=>{
+    const s=stats(outcome);
+    return `| ${name} | ${s.calls} | ${s.completed}/12 | ${s.inputTokens} | ${s.visibleOutputTokens ?? '—'} | ${s.thinkingTokens ?? '—'} | ${s.outputTokens} | ${(s.elapsedMs/1000).toFixed(1)} s | ${s.incomplete.length+s.deferred.length} |`;
+  });
+  await fs.writeFile(path.join(outputDir,'batch-comparison.md'),[
+    '# Single vs batched news review','',
+    `Model: ${provider.config.modelId}. Both modes used identical frozen articles, evidence and admission rules. The extra capacity check is excluded from the paired metrics.`,'',
+    '| Mode | Requests | Complete | Input tokens | Visible output | Thinking | Total output | Elapsed | Incomplete |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|',...metrics,'',
+    `Batch first replies: ${stats(batch).initialMissingResults} missing, ${stats(batch).initialInvalidResults} invalid, ${stats(batch).repairedRequests} repair requests.`,
+    `13th article capacity check: ${thirteenth.status}. Disposition differences: ${needsAudit.length}. Fact correctness requires manual review.`,'',
+    '| Article | Single decision | Batch decision | Manual review |','|---|---|---|---|',
+    ...paired.map(a=>`| ${cell(a.title)} | ${state(a.single)} | ${state(a.batch)} | ${audit.some(r=>r.id===a.id)?'yes':'—'} |`),''
+  ].join('\n'));
+  process.exit(0);
+}
 if (adaptive) {
-  const relay=createReviewRelay({providers:both,prompt,quota,timeBudgetMs});
+  const relay=createReviewRelay({providers:both,prompt,quota,timeBudgetMs,batching:true});
   const outcome=await run(relay);
   verifyFrozen(outcome);
   const decisions=new Map(outcome.diagnostics.map(row=>[row.candidateId,row]));
@@ -113,12 +204,12 @@ if (adaptive) {
   const articles=manifest.map(a=>{
     const result=results.get(a.id) || null;
     const decision=decisions.get(a.id) || null;
-    const attempts=outcome.relay.attempts.filter(row=>row.candidateId===a.id);
+    const attempts=outcome.relay.attempts.filter(row=>row.candidateIds.includes(a.id));
     const reference=human[a.id] || null;
     return {...a,result,decision,attempts,reference,quality:quality({result,decision},reference)};
   });
   const handoff=articles.filter(a=>a.attempts.some(x=>x.provider==='groq'));
-  const processedByBoth=articles.filter(a=>new Set(a.attempts.filter(x=>x.completed).map(x=>x.provider)).size>1).map(a=>a.id);
+  const processedByBoth=articles.filter(a=>new Set(a.attempts.filter(x=>x.completedIds?.includes(a.id)).map(x=>x.provider)).size>1).map(a=>a.id);
   const completedBy = provider=>articles.filter(a=>a.result?.provider===provider && a.result.status==='completed').length;
   const [geminiCompleted,groqCompleted]=['gemini','groq'].map(completedBy);
   const audit=handoff.map(a=>{
@@ -172,7 +263,6 @@ const compared=differences.filter(a=>a.gemini.result?.status==='completed' && a.
 await save('comparison.json',{status:compared===12?'complete':'partial',compared,
   differences:differences.filter(a=>a.difference).length,adjudicated:differences.filter(a=>a.reference).length,
   providers:reviews.map(p=>({name:p.name,...p.telemetry})),qualityCounts,articles:differences});
-const state = row=>`${row.result?.modelOutput?.recommendation || 'unavailable'} / ${row.decision?.reason || '—'}`;
 const rows=differences.map(a=>`| ${a.title.replaceAll('|','\\|').replaceAll('\n',' ')} | ${state(a.gemini)} | ${state(a.groq)} | ${a.reference || '—'} | ${a.difference ? 'yes' : '—'} |`);
 await fs.writeFile(path.join(outputDir,'comparison.md'),[
   '# Homepage review shadow comparison','','The same 12 source bodies and admission rules were used. Production data was not written.',

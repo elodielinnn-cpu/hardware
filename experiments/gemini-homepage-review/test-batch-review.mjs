@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { loadBusinessProfile } from '../news-filter-v3/business-profile.mjs';
+import { createReviewRelay } from './review-relay.mjs';
+import { runFullReview } from './full-run.mjs';
+
+const provider=(name,settings={})=>({name,config:{modelId:name+'-fixture'},apiKey:'fixture',maxCalls:Infinity,
+  inputBudget:Infinity,outputBudget:Infinity,completionCap:480,minCompletion:180,minimumIntervalMs:0,...settings});
+const packets=Array.from({length:13},(_,i)=>({candidateId:`item-${i}`,title:`Source ${i}`,products:[{id:'cooling',name:'CDU',relation:'direct'}],
+  paragraphs:[{paragraph_id:'p1',text:`Acme ${i} announced a coolant distribution unit priced at ${i+100} million yuan.`}]}));
+const archive=article=>({article_id:article.article_id,recommendation:'archive',facts:[]});
+const fact=(article,paragraph)=>({article_id:article.article_id,recommendation:'focus',facts:[{
+  subject:'Acme',object:'CDU',object_type:'coolant distribution unit',change:'announced a new CDU',
+  business_id:'cooling',status:'announced',event_date:'',kind:'product_change',
+  citations:[{paragraph_id:paragraph,role:'action',sentence:1}]
+}]});
+const reply=results=>({finishReason:'STOP',rawContent:JSON.stringify({results}),
+  usage:{inputTokens:800,outputTokens:90,visibleOutputTokens:50,thinkingTokens:40}});
+const calls=[];
+const partial=createReviewRelay({providers:[provider('gemini')],prompt:'shared business rules',batching:true,
+  invoke:async({candidate,systemPrompt,maxOutputTokens})=>{
+    calls.push(candidate.articles.map(a=>a.article_id));
+    assert.equal(candidate.products.length,1);
+    assert.equal(systemPrompt.match(/shared business rules/gu).length,1);
+    const [a,b,c,d,e]=candidate.articles;
+    if (calls.length===1) {
+      assert.ok(maxOutputTokens>=480*candidate.articles.length);
+      return reply([archive(a),archive(a),archive(b),fact(c,b.paragraphs[0].paragraph_id),archive({article_id:'other'}),archive(e)]);
+    }
+    return reply(candidate.articles.map(article=>fact(article,article.paragraphs[0].paragraph_id)));
+  }});
+const recovered=await partial.requestBatch(packets.slice(0,5));
+assert.deepEqual(calls,[['item-0','item-1','item-2','item-3','item-4'],['item-0','item-2','item-3']]);
+assert.equal(recovered.size,5);
+assert.equal(recovered.get('item-2').modelOutput.facts[0].citations[0].quote,packets[2].paragraphs[0].text);
+assert.equal(recovered.get('item-2').modelOutput.facts[0].citations[0].paragraph_id,'p1');
+const partialUsage=partial.snapshot();
+assert.equal(partialUsage.providers.gemini.completed,5);
+assert.equal(partialUsage.providers.gemini.thinkingTokens,80);
+assert.deepEqual(partialUsage.attempts[0].invalidIds,{'item-0':'duplicate_article_id','item-2':'invalid_article_citation'});
+assert.deepEqual(partialUsage.attempts[0].missingIds,['item-3']);
+assert.equal(partialUsage.attempts[0].unknownIds,1);
+
+const sizes=[];
+const truncated=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
+  invoke:async({candidate})=>{
+    sizes.push(candidate.articles.length);
+    return sizes.length===1?{finishReason:'MAX_TOKENS',rawContent:'{"results":['}:reply(candidate.articles.map(archive));
+  }});
+assert.equal((await truncated.requestBatch(packets.slice(0,5))).size,5);
+assert.deepEqual(sizes,[5,2,2,1]);
+const failed=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
+  invoke:async()=>({finishReason:'length',rawContent:''})});
+assert.equal((await failed.requestBatch(packets.slice(0,2))).get('item-0').error.type,'batch_output_truncated');
+assert.equal(failed.snapshot().providers.gemini.calls,3);
+
+const profile=await loadBusinessProfile(new URL('../../config/luxshare-business-profile.json',import.meta.url));
+const fresh=packets.map(({candidateId:id,title})=>({id,title,sourceId:'fixture',publishedAt:'2026-12-03',
+  sourceUrl:`https://publisher.invalid/${id}`,showByDefault:false}));
+const bodies=Object.fromEntries(packets.map(p=>[p.candidateId,p.paragraphs.map(p=>p.text)]));
+const batchSizes=[];
+const relay=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
+  invoke:async({candidate})=>{batchSizes.push(candidate.articles.length);return reply(candidate.articles.map(archive));}});
+const outcome=await runFullReview({fresh,previous:[],store:{},queue:{items:[]},bodies,profile,relatedSources:new Set(['fixture']),
+  now:new Date('2026-12-03T03:00:00Z'),relay});
+assert.deepEqual(batchSizes,[10,3]);
+assert.equal(outcome.summary.completed,13);
+assert.equal(outcome.usage.requests,2);
+assert.equal(outcome.store.fullIntake['item-12'].state,'archive');
+
+const sizesAfterSwitch=[];
+const stopped=createReviewRelay({providers:[provider('gemini'),provider('groq')],prompt:'fixture',batching:true,
+  quota:{inspect:(p,_estimate,cap)=>p.name==='groq' && cap>1100?{reason:'input_exceeds_free_token_rate',articleSpecific:true}:{maxOutput:cap},
+    reserve:()=>null,usage:()=>({})},
+  invoke:async({provider,candidate})=>{
+    sizesAfterSwitch.push([provider,candidate.articles.length]);
+    return provider==='gemini'?{error:{status:429,rateLimit:{kind:'daily_or_account'}}}:reply(candidate.articles.map(archive));
+  }});
+assert.equal((await stopped.requestBatch(packets.slice(0,5))).size,5);
+assert.deepEqual(sizesAfterSwitch,[['gemini',5],['groq',2],['groq',2],['groq',1]]);
+console.log('Batch checks passed: scoped evidence, missing and duplicate IDs, bounded split retry, re-planning and article 13.');

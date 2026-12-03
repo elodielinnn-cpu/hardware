@@ -22,10 +22,13 @@ export function createGroqRequest({ config, schema, systemPrompt, candidate, api
 }
 
 export function parseGroqResponse(payload, configuredModel) {
+  const outputTokens=payload.usage?.completion_tokens || 0;
+  const reasoning=payload.usage?.completion_tokens_details?.reasoning_tokens;
   return {
     rawContent: payload.choices?.[0]?.message?.content || "",
     actualModelId: payload.model || configuredModel,
-    usage: { inputTokens: payload.usage?.prompt_tokens || 0, outputTokens: payload.usage?.completion_tokens || 0 },
+    usage: { inputTokens: payload.usage?.prompt_tokens || 0, outputTokens,
+      ...(Number.isInteger(reasoning)?{thinkingTokens:reasoning,visibleOutputTokens:Math.max(0,outputTokens-reasoning)}:{}) },
     finishReason: payload.choices?.[0]?.finish_reason || null
   };
 }
@@ -47,10 +50,13 @@ export function createGeminiRequest({ config, schema, systemPrompt, candidate, a
 }
 
 export function parseGeminiResponse(payload, configuredModel) {
+  const visibleOutputTokens=payload.usageMetadata?.candidatesTokenCount || 0;
+  const thinkingTokens=payload.usageMetadata?.thoughtsTokenCount || 0;
   return {
     rawContent: payload.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("") || "",
     actualModelId: payload.modelVersion || configuredModel,
-    usage: { inputTokens: payload.usageMetadata?.promptTokenCount || 0, outputTokens: (payload.usageMetadata?.candidatesTokenCount || 0) + (payload.usageMetadata?.thoughtsTokenCount || 0) },
+    usage: { inputTokens: payload.usageMetadata?.promptTokenCount || 0, outputTokens:visibleOutputTokens+thinkingTokens,
+      ...(payload.usageMetadata?{visibleOutputTokens,thinkingTokens}:{}) },
     finishReason: payload.candidates?.[0]?.finishReason || null
   };
 }

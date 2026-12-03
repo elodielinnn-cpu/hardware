@@ -9,7 +9,7 @@ const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000}) {
+  request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -202,7 +202,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     ready.push({id,article,entry,prepared,stats,input,isNew});
   }
-  ready.sort((a,b)=>Number(b.isNew)-Number(a.isNew) || a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
+  const order = new Map(reviewOrder?.map((id,i)=>[id,i]));
+  ready.sort((a,b)=>(order.get(a.id) ?? Infinity)-(order.get(b.id) ?? Infinity)
+    || Number(b.isNew)-Number(a.isNew) || a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
 
   const results = [];
   const selected = [];
@@ -210,11 +212,28 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   const supplementQueue = [];
   const historicalUrls = new Set([...pinned.values()].map(article=>article.sourceUrl));
   let supplements=0,initialRequests=0;
-  while (ready.length || supplementQueue.length) {
-    const backlogIndex = initialRequests%4===3 ? ready.findIndex(candidate=>!candidate.isNew) : -1;
-    const sendSupplement = supplementQueue.length && (relay ? !ready.length || initialRequests>=limit
+  const wave = [];
+  const takeReady = ordinal=>{
+    const backlogIndex = ordinal%4===3 ? ready.findIndex(candidate=>!candidate.isNew) : -1;
+    return backlogIndex>0 ? ready.splice(backlogIndex,1)[0] : ready.shift();
+  };
+  while (ready.length || wave.length || supplementQueue.length) {
+    const sendSupplement = !wave.length && supplementQueue.length && (relay ? !ready.length || initialRequests>=limit
       : requests>=Math.max(0,limit-2) || !ready[0]?.isNew);
-    const c = sendSupplement ? supplementQueue.shift() : backlogIndex>0 ? ready.splice(backlogIndex,1)[0] : ready.shift();
+    if (relay?.requestBatch && !sendSupplement && !wave.length && initialRequests<limit) {
+      const urls=new Set();
+      while (ready.length && wave.length<Math.min(relay.maxBatchArticles,limit-initialRequests)) {
+        const candidate=takeReady(initialRequests+wave.length);
+        if (urls.has(candidate.entry.url)) { ready.unshift(candidate); break; }
+        if (!pending.has(byUrl.get(candidate.entry.url)?.state || 'pending')) continue;
+        urls.add(candidate.entry.url);
+        wave.push(candidate);
+      }
+      if (!wave.length) continue;
+      const received=await relay.requestBatch(wave.map(c=>c.prepared.packet));
+      for (const candidate of wave) candidate.batchResponse=received.get(candidate.id);
+    }
+    const c = sendSupplement ? supplementQueue.shift() : wave.shift() || takeReady(initialRequests);
     const decided = byUrl.get(c.entry.url);
     if (decided && !pending.has(decided.state)) continue;
     const defer = reason=>{
@@ -229,7 +248,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       defer(providerStopped?'provider_stopped':'run_budget');
       continue;
     }
-    const response = await (relay?.request || request)(c.prepared.packet,Math.min(1100,outputBudget-outputTokens),requests+1,c.supplement);
+    const response = c.batchResponse || await (relay?.request || request)(c.prepared.packet,Math.min(1100,outputBudget-outputTokens),requests+1,c.supplement);
     if (response.deferred) { defer(response.reason); continue; }
     requests++;
     if (c.supplement) { supplements++; c.stats.supplementRequests++; }

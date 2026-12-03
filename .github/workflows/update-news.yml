@@ -77,6 +77,7 @@ jobs:
           node experiments/gemini-homepage-review/test-evidence-input.mjs
           node experiments/gemini-homepage-review/test-relay.mjs
           node experiments/gemini-homepage-review/test-daily-quota.mjs
+          node experiments/gemini-homepage-review/test-batch-review.mjs
 
       - name: Review before publication
         id: review
@@ -84,6 +85,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NEWS_GROQ_FAILOVER: ${{ vars.NEWS_GROQ_FAILOVER || 'false' }}
+          NEWS_BATCH_REVIEW: ${{ vars.NEWS_BATCH_REVIEW || 'false' }}
           NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}
           GEMINI_FREE_PLAN_CONFIRMED: ${{ vars.GEMINI_FREE_PLAN_CONFIRMED }}
           GEMINI_FREE_RPD: ${{ vars.GEMINI_FREE_RPD }}

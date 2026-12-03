@@ -32,3 +32,56 @@ export function hydrateReview(data,packet) {
     return quote ? [{paragraph_id:c.paragraph_id,role:c.role,quote}] : [];
   })}))};
 }
+
+export const maxBatchArticles=10;
+export const batchReviewSchema={type:'object',additionalProperties:false,properties:{
+  results:{type:'array',maxItems:maxBatchArticles,items:{
+    ...compactReviewSchema,properties:{...compactReviewSchema.properties,article_id:{type:'string'}},
+    required:[...compactReviewSchema.required,'article_id']
+  }}
+},required:['results']};
+
+export function compactBatch(packets) {
+  const products=new Map();
+  const articles=packets.map(packet=>{
+    const {candidateId,products:options,paragraphs,...details}=compactPacket(packet);
+    for (const product of options) products.set(product.id,product);
+    return {...details,article_id:candidateId,product_ids:options.map(product=>product.id),
+      paragraphs:paragraphs.map(p=>({...p,paragraph_id:`${candidateId}:${p.paragraph_id}`}))};
+  });
+  return {products:[...products.values()],articles};
+}
+
+export function hydrateBatch(data,input) {
+  const valid=new Map();
+  const invalid=new Map();
+  const index=new Map(input.articles.map(a=>[a.article_id,a]));
+  const seen=new Set();
+  let unknown=0;
+  if (!Array.isArray(data?.results)) return {valid,invalid,unknown};
+  for (const row of data.results) {
+    const id=row?.article_id;
+    const packet=index.get(id);
+    if (!packet) { unknown++; continue; }
+    if (seen.has(id)) {
+      valid.delete(id);
+      invalid.set(id,'duplicate_article_id');
+      continue;
+    }
+    seen.add(id);
+    const output=hydrateReview(row,packet);
+    if (!output) { invalid.set(id,'invalid_structured_output'); continue; }
+    if (!output.facts.every((fact,i)=>fact.citations.length===row.facts[i].citations.length)) {
+      invalid.set(id,'invalid_article_citation');
+      continue;
+    }
+    for (const fact of output.facts) {
+      for (const citation of fact.citations) citation.paragraph_id=citation.paragraph_id.slice(id.length+1);
+    }
+    const compactOutput={recommendation:row.recommendation,facts:row.facts.map(fact=>({...fact,
+      citations:fact.citations.map(c=>({...c,paragraph_id:c.paragraph_id.slice(id.length+1)}))
+    }))};
+    valid.set(id,{output,compactOutput});
+  }
+  return {valid,invalid,unknown};
+}

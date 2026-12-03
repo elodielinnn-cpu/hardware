@@ -4,12 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: Free-quota relay on all eligible news, or a fixed 12-article comparison
+        description: Compare single versus batch, run relay, or compare providers
         type: choice
-        default: relay
+        default: batch_compare
         options:
+          - batch_compare
           - relay
           - compare
+      comparison_provider:
+        description: Same model for both modes in batch_compare
+        type: choice
+        default: gemini
+        options:
+          - gemini
+          - groq
       source_run:
         description: Update reviewed news run ID with new articles
         required: true
@@ -35,7 +43,7 @@ jobs:
   compare:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 78
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,6 +64,7 @@ jobs:
           PUBLICATION_SHA: ${{ inputs.publication_sha }}
           MANUAL_REFERENCE: ${{ inputs.manual_reference }}
           TEST_MODE: ${{ inputs.test_mode }}
+          NEWS_SHADOW_BATCH_PROVIDER: ${{ inputs.comparison_provider }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}
