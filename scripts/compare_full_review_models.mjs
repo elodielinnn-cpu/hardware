@@ -276,7 +276,8 @@ if (batchComparison) {
         status:a.httpStatus,reason:a.requestIssue,articles:a.candidateIds.length,
         estimatedInputTokens:a.estimatedInputTokens,maxOutputTokens:a.maxOutputTokens
       })),
-      repairedRequests:outcome.relay.attempts.filter(a=>a.kind==='batch_repair' || a.kind==='truncation_retry').length,
+      repairedRequests:outcome.relay.attempts.filter(a=>['batch_repair','truncation_retry','service_retry'].includes(a.kind)).length,
+      serviceRetries:outcome.relay.attempts.filter(a=>a.kind==='service_retry').length,
       initialMissingResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+(a.missingIds?.length || 0),0),
       initialInvalidResults:outcome.relay.attempts.filter(a=>a.kind==='initial').reduce((n,a)=>n+Object.keys(a.invalidIds || {}).length,0),
       incomplete:outcome.results.filter(r=>r.status==='failed').map(r=>({id:r.candidateId,reason:r.reason})),
@@ -313,6 +314,7 @@ if (batchComparison) {
     `Human reference: ${humanLabels.reviewed}/${sample.length} reviewed, ${humanLabels.expectedHomepage} expected on the homepage.`,
     ...[singleStats,batchStats].flatMap((s,i)=>s.replyIssues.map(issue=>`${i?'Batch':'Single'} ${issue.kind}: ${issue.reason} (${issue.articles} requested, ${issue.unknownIds} unmatched results).`)),
     `Batch: ${batchStats.firstCompletions} completed on first reply, ${batchStats.completedOnRetry} completed on repair, ${batchStats.repairedRequests} repair requests.`,
+    `Temporary service retries: ${singleStats.serviceRetries} single, ${batchStats.serviceRetries} batch.`,
     `Human-scored batch-only errors: ${batchOnlyErrors.length}; shared errors: ${sharedErrors.length}. Cross-article citations blocked in batch: ${batchStats.crossArticleCitations.length}.`,
     ...[singleStats,batchStats].flatMap((s,i)=>{
       const mode=i?'Batch':'Single';

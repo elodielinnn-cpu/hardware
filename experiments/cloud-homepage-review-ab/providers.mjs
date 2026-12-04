@@ -117,6 +117,7 @@ export async function requestProvider({ provider, providerConfig, schema, system
         error.status = response.status;
         if (response.status === 400) error.requestIssue=invalidRequestReason(payload);
         if (response.status === 429) error.rateLimit = limitDetails(provider,response.headers,payload);
+        if (response.status === 503) error.retryAfterMs = limitDetails(provider,response.headers,payload).retryAfterMs;
         error.failedGeneration = payload.error?.failed_generation ? redactError(payload.error.failed_generation) : null;
         if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
           const waitMs = Math.min(30_000, Number(response.headers?.get?.("retry-after")) * 1000 || 1000 * (attempt + 1));
@@ -129,7 +130,7 @@ export async function requestProvider({ provider, providerConfig, schema, system
       return { ...adapter.parseResponse(payload, providerConfig.modelId), requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
     } catch (error) {
       if (error.name === "AbortError") return { error: { type: "timeout", message: "request timed out" }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
-      if (attempt >= maxRetries || ![429, 500, 502, 503, 504].includes(error.status)) return { error: { type: "http", status: error.status || null, message: redactError(error.message), failedGeneration: error.failedGeneration || null, rateLimit:error.rateLimit,requestIssue:error.requestIssue }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
+      if (attempt >= maxRetries || ![429, 500, 502, 503, 504].includes(error.status)) return { error: { type: "http", status: error.status || null, message: redactError(error.message), failedGeneration: error.failedGeneration || null, rateLimit:error.rateLimit,requestIssue:error.requestIssue,retryAfterMs:error.retryAfterMs }, requestLatencyMs: Date.now() - startedAt, retryCount: attempt, retryWaitMs };
     } finally {
       clearTimeout(timeout);
     }

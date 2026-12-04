@@ -63,14 +63,15 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
         continue;
       }
       let compactRetry = false;
+      let serviceRetry = null;
       for (;;) {
         const cadence = s.lastStarted===null ? 0 : Math.max(0,(e.minimumIntervalMs ?? adapters[e.name].minimumIntervalMs)-(now()-s.lastStarted));
         const jsonOnly=batch && e.name==='gemini' && (batchJsonOnly || jsonOnlyProviders.has(e.name));
         const systemPrompt=basePrompt+(compactRetry || repair==='truncated'?shortReply:repair?repairBatchReply:'')
           +(jsonOnly?`\nReturn only JSON matching this contract: ${JSON.stringify(schema)}`:'');
         let plan;
-        const availableArticles=batch?Math.min(packets.length,batchSize,(e.maxCompleted ?? Infinity)-s.completed):1;
-        for (let size=availableArticles;size>=1;size--) {
+        const availableArticles=serviceRetry?.size ?? (batch?Math.min(packets.length,batchSize,(e.maxCompleted ?? Infinity)-s.completed):1);
+        for (let size=availableArticles;size>=(serviceRetry?.size ?? 1);size--) {
           const group=packets.slice(0,size);
           const input=batch?compactBatch(group):compactPacket(packet,supplement);
           const estimate=tokenEstimate(JSON.stringify(input)+systemPrompt+(jsonOnly?'':JSON.stringify(schema)));
@@ -90,7 +91,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
           }
           const maxOutput=daily?.maxOutput ?? cap;
           if (batch && size>1 && maxOutput<desired) { deferredReason='daily_token_budget'; continue; }
-          const spacing=Math.max(cadence,daily?.waitMs || 0);
+          const spacing=Math.max(cadence,daily?.waitMs || 0,(serviceRetry?.notBefore ?? 0)-now());
           const projectedMs=batch?Math.max(1000,Math.ceil((s.latencyMs/Math.max(1,s.completed) || 1000)*size)):1000;
           if (elapsed()+spacing+projectedMs>=timeBudgetMs) { deferredReason='run_time_budget'; continue; }
           plan={group,input,estimate,maxOutput,spacing};
@@ -119,7 +120,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
         s.latencyMs+=response.requestLatencyMs || 0;
         const error=response.error;
         const attempt={provider:e.name,candidateId:packet.candidateId,candidateIds:group.map(p=>p.candidateId),
-          kind:compactRetry?'truncation_retry':repair?'batch_repair':supplement?'supplement':'initial',
+          kind:serviceRetry?'service_retry':compactRetry?'truncation_retry':repair?'batch_repair':supplement?'supplement':'initial',
           httpStatus:error?.status || null,requestIssue:error?.requestIssue || null,
           transport:jsonOnly?'json_with_local_validation':'provider_schema',estimatedInputTokens:estimate,finishReason:response.finishReason || null,
           inputTokens:response.usage?.inputTokens || 0,outputTokens:response.usage?.outputTokens || 0,
@@ -148,6 +149,10 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
           }
           failure={type:error.requestIssue || error.type || 'provider_error',status:error.status || null};
           failedGroup=group;
+          if (error.status===503 && !serviceRetry && !compactRetry && hasCapacity(e,s)) {
+            serviceRetry={size:group.length,notBefore:now()+Math.max(1000,error.retryAfterMs ?? 0)};
+            continue;
+          }
           if (stopStatuses.has(error.status)) exhaust(e,s,error.requestIssue ||
             (error.type==='missing_api_key'?'missing_api_key':'provider_configuration'),packet.candidateId);
           if (compactRetry) return {error:failure,provider:e.name};

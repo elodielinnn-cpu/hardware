@@ -47,6 +47,12 @@ const completedProof = /\b(?:completed (?:a |the )?proof of concept|passed (?:th
 const capacity = /\b(?:capacity|production lines?|factory|manufacturing plant|output|production)\b|产能|产量|产线|工厂|扩产|量产|投产/iu;
 const cooperation = /\b(?:collaborat\w+|partner\w*|jointly develop|co-develop)\b|合作|共同开发|联合开发/iu;
 const availability = /\b(?:available (?:now|today)|now (?:available|orderable)|orderable today)\b|现已上市|现已可订购|已可购买/iu;
+const designValidation = /\b(?:validated|qualified) (?:[\w-]+ ){0,8}(?:design|architecture)\b|(?:设计|架构)(?:已|通过)验证|经验证的[^，。]{0,20}(?:设计|架构)/iu;
+const facility = /\b(?:data[ -]?centers?|colocation)\b|数据中心|智算中心|机房[托託]管/iu;
+const signedLease = /\b(?:signed (?:a |the )?(?:[\w-]+ ){0,4}lease|contracted to lease)\b|(?:已)?[签簽](?:约|約|订)(?:[^，。；;]{0,12})?(?:承租|租赁|租賃)/iu;
+const capacityPlan = /\b(?:plans? to|planned to|will) (?:build|add|expand|develop)\b|[规規]划建[设設置]|计划(?:建设|新增|扩建)|拟建/iu;
+const unconfirmedMilestone = /\b(?:not yet|has not|have not|not signed|not available|unavailable|will sign|plans? to sign|expects? to sign|may sign)\b|尚未|并未|未曾|未[签簽]|暂不可|(?:计划|拟|将)[^，。；]{0,8}[签簽]/iu;
+const milestoneTail = (text,marker) => text.slice(text.search(marker)).split(/[，；;。]|,(?!\d)/u,1)[0];
 const application = /\b(?:data[ -]?centers?|AI[ -](?:optimized[ -])?servers?|server racks?|hyperscalers?|cloud (?:service providers?|customers?)|optical modules?|automotive|vehicles?|telecom|network switches?)\b|数据中心|服务器|机柜|车载|汽车|光模块|光通信|通信网络|云厂商/iu;
 const concrete = /\b(?:doubled?|increased?|reduced?|revised?|reported|book(?:ed|ing)|backlog|revenue|guidance|launched|introduced|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|宣布|设计|供应|成本|价格/iu;
 const rumor = /\b(?:unconfirmed|rumou?red|anonymous sources?)\b|传闻|未经证实|匿名消息/iu;
@@ -107,10 +113,27 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const located = locateEvidence(packet,fact);
   const market = fact.kind==='market_shift';
   const compliance = fact.kind==='customer_compliance';
+  const describedChange = businessLanguage(fact.change);
+  if (signedLease.test(describedChange) && capacityPlan.test(describedChange)) return reject('mixed_milestones');
+  // Strong, object-bound facts can carry an action even when the model marks the sentence as status.
+  const readyDesign = ['product_change','engineering_result','adoption_or_delivery'].includes(fact.kind) && located.find(c=>{
+    const clauses=c.quote.split(/[;；]|[,，]\s*(?=while\b|whereas\b|but\b|但|而)/iu);
+    return ['action','status','object'].includes(c.role) && clauses.some(clause=>{
+      const text=businessLanguage(clause);
+      return includes(clause,fact.object) && availability.test(text) && designValidation.test(text)
+        && !unconfirmedMilestone.test(text) && !explicitForecast.test(text);
+    });
+  });
+  const lease = fact.kind==='procurement' && located.find(c=>{
+    const text=businessLanguage(c.quote);
+    return c.role==='action' && includes(c.quote,fact.subject) && includes(c.quote,fact.object)
+      && facility.test(text) && signedLease.test(text) && !unconfirmedMilestone.test(text) && !explicitForecast.test(text)
+      && /\d[\d,.]*\s*(?:kW|MW)\b/iu.test(milestoneTail(text,signedLease));
+  });
   if (compliance && !(article.sourceCategory==='official' && packet.evidenceSource.kind!=='alternate'
     || officialEvidenceKinds.includes(packet.evidenceSource.kind))) return reject('customer_condition_official_evidence_missing');
   if (compliance && !customerScope.test(fact.object)) return reject('customer_scope_unverified');
-  const actions = located.filter(c=>{
+  const actions = readyDesign || lease ? [{...(readyDesign || lease),role:'action'}] : located.filter(c=>{
     const text = businessLanguage(c.quote);
     if (market) return ['action','value'].includes(c.role) && marketDirection.test(text)
       && (observations.test(text) || includes(c.quote,fact.object));
@@ -177,18 +200,27 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const core = [...new Set([...actions,...explicitObjects,...(product && !directMatches.length?collaborationEvidence:[]),...numeric])];
   if (subject) core.push(subject);
   else if (attribution && !inAction(fact.subject)) core.push({role:'subject',paragraph_id:attribution.paragraph_id,quote:attribution.text});
-  let kind = fact.kind;
+  let kind = readyDesign ? 'engineering_result' : fact.kind;
   if (kind==='capacity_change' && !capacity.test(actionText)) {
-    if (!signed.test(actionText)) return reject('capacity_change_not_supported');
-    kind='procurement';
+    if (!capacityPlan.test(actionText) || !facility.test(actionText)) {
+      if (!signed.test(actionText)) return reject('capacity_change_not_supported');
+      kind='procurement';
+    }
   }
   if (kind==='collaboration' && !cooperation.test(actionText)) return reject('collaboration_not_supported');
-  if (kind==='procurement' && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
-  if (!supportsQuantities(fact.change,[...core,...status].map(c=>c.quote))) return reject('unverified_fact_quantity');
+  if (kind==='procurement' && !lease && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
+  const plannedCapacity = kind==='capacity_change' && capacityPlan.test(actionText);
+  // A lease and a build plan can share a sentence. Use only the amount belonging to the selected action.
+  const numberEvidence = lease ? [milestoneTail(actionText,signedLease)]
+    : plannedCapacity && signedLease.test(actionText) ? actions.map(c=>businessLanguage(c.quote)).filter(t=>capacityPlan.test(t))
+      .map(t=>milestoneTail(t,capacityPlan))
+      : [...core,...status].map(c=>c.quote);
+  if (!readyDesign && !supportsQuantities(fact.change,numberEvidence)) return reject('unverified_fact_quantity');
 
   const phaseFor = (source) => {
     const text = businessLanguage(source);
     if (compliance) return customerStage(text);
+    if (kind==='capacity_change' && capacityPlan.test(text)) return 'planned';
     if (futureMilestone.test(text) || (market && explicitForecast.test(text))) return 'planned';
     if (kind==='engineering_result' && completedProof.test(text)) return 'validated';
     if (/\b(?:not yet|has not|have not|no longer|never)\b|尚未|并未|未曾/iu.test(text)) return 'unknown';
@@ -199,14 +231,16 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     return ['unknown','not_applicable'].includes(stage) && explicitForecast.test(text) ? 'planned' : stage;
   };
   const mainStages = actions.map(c=>phaseFor(compliance?citationSentence(c):c.quote));
-  // Status fragments are checked in their paragraph. If they fail, the independently supported main action survives.
-  const statusPhases = c=>[phaseFor(c.quote),phaseFor(c.context)];
+  // Stage evidence stays on its cited sentence and cannot inherit an adjacent product's milestone.
+  const statusPhases = c=>[phaseFor(c.quote)];
   const statusStages = status.flatMap(statusPhases)
     .filter(stage=>compliance || stage!=='announced' || availability.test(status.map(c=>c.quote).join(' ')) || mainStages.includes('announced'));
-  const phase = stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
-    : mainStages.find(stage=>stageMap[stage]) || 'unknown';
+  const phase = readyDesign ? 'validated' : lease ? 'contracted'
+    : stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
+      : mainStages.find(stage=>stageMap[stage]) || 'unknown';
   const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
-  if (market || compliance) tier='observation';
+  const leaseScope=lease && {...lease,role:'downstream'};
+  if (market || compliance || lease) tier='observation';
   if (compliance && (phase==='unknown' || (!product && !downstream))) {
     return {...reject(phase==='unknown'?'customer_condition_stage_unverified':'customer_condition_business_impact_unverified'),verified};
   }
@@ -224,25 +258,26 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     if (kind==='engineering_result' && phase!=='validated' && !comparison.test(actionText)) {
       return {...reject('engineering_change_unverified'),verified};
     }
-  } else if (!compliance && ((!product && !downstream) || !['market_shift','operating_change','policy_or_supply_risk','engineering_result','procurement'].includes(kind)
+  } else if (!compliance && !lease && ((!product && !downstream) || !['market_shift','operating_change','policy_or_supply_risk','engineering_result','procurement'].includes(kind)
     || (!market && !observations.test(actionText)) || (kind==='engineering_result' && phase!=='validated'))) {
     return {...reject('observation_conditions_not_met'),verified};
   }
 
   const date = /^\d{4}-\d{2}-\d{2}$/u.test(fact.event_date)
     && [...actions,...status].some(c=>c.quote.includes(fact.event_date)) ? fact.event_date : '';
-  const domains = product ? [product.domain] : /automotive|vehicles?|汽车|车载/iu.test(downstream.quote) ? ['automotive'] : ['datacom'];
+  const scope = leaseScope || downstream;
+  const domains = product ? [product.domain] : /automotive|vehicles?|汽车|车载/iu.test(scope.quote) ? ['automotive'] : ['datacom'];
   const stage = stageMap[phase] || 'not_applicable';
   const event = {eventType:typeMap[kind],actor:fact.subject,object:fact.object,stage,
     evidence:actions.map(c=>c.quote).join(' '),domains,id:'full-text'};
   const key = [fact.subject,fact.object,kind,phase,date].map(normalizeText).join('|');
-  const used = [...core,...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),...(downstream?[downstream]:[])].map(({context,...citation})=>citation);
+  const used = [...core,...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),...(scope?[scope]:[])].map(({context,...citation})=>citation);
   const proof = {version:FULL_REVIEW_VERSION,tier,bodyHash:hash,businessId:product?.productId || '',
     evidenceSource:packet.evidenceSource,citations:used,change:event.evidence,key,date,phase,kind};
   return {state:'eligible',event,proof,verified};
 }
 
-export const canSupplement = reason => ['missing_action_evidence','missing_subject_evidence','missing_object_evidence',
+export const canSupplement = reason => ['mixed_milestones','missing_action_evidence','missing_subject_evidence','missing_object_evidence',
   'missing_market_conclusion_evidence','missing_market_time_scope','unverified_fact_quantity',
   'customer_scope_unverified','customer_condition_stage_unverified','customer_condition_obligation_unverified','customer_condition_business_impact_unverified',
   'object_business_unmapped','observation_conditions_not_met'].includes(reason);

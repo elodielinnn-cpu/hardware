@@ -47,6 +47,32 @@ const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'sh
   citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);
 assert.equal(independent.event.stage,'published');
 assert.equal(independent.proof.citations.length,1);
+const design='The validated Orion AI Rack design by Acme featuring the new switching tray is available today.';
+const otherShipment='Acme began shipping the Nova server this week.';
+const readyRack=outputFor(design,{object:'Orion AI Rack',object_type:'AI rack',kind:'adoption_or_delivery',
+  status:'shipped',change:'Orion AI Rack has shipped.',business_id:'ai_rack_scale_integration',
+  citations:[citation('status',design),citation('status',otherShipment)]});
+const rackDecision=validateFullDecision(a,makeFullPacket(a,[design+' '+otherShipment],profile,new Set()),readyRack,profile);
+assert.equal(rackDecision.proof?.phase,'validated',JSON.stringify(rackDecision));
+assert.equal(rackDecision.event.evidence,design);
+const unavailableDesign=design.replace('is available','is not available');
+assert.notEqual(validateFullDecision(a,makeFullPacket(a,[unavailableDesign],profile,new Set()),
+  {...readyRack,facts:[{...readyRack.facts[0],citations:[citation('status',unavailableDesign)]}]},profile).state,'eligible');
+
+const colocation='岚海規劃建置 6 MW 資料中心容量，星垣已簽約承租 2,500 kW 機房託管容量。';
+const colocationPacket=makeFullPacket(a,[colocation],profile,new Set(['specialist']));
+const leased=outputFor(colocation,{recommendation:'observation',subject:'星垣',object:'機房託管容量',
+  kind:'procurement',change:'已簽約承租 2,500 kW 機房託管容量',status:'planned'});
+const leaseDecision=validateFullDecision(a,colocationPacket,leased,profile);
+assert.equal(leaseDecision.proof?.phase,'contracted',JSON.stringify(leaseDecision));
+assert.equal(leaseDecision.proof?.tier,'observation');
+const changeLease=changes=>({...leased,facts:[{...leased.facts[0],...changes}]});
+assert.equal(validateFullDecision(a,colocationPacket,changeLease({change:'承租 6 MW'}),profile).reason,'unverified_fact_quantity');
+assert.ok(supportsQuantities('2.5 MW',['2,500 kW']));
+assert.equal(validateFullDecision(a,colocationPacket,changeLease({change:colocation}),profile).reason,'mixed_milestones');
+const proposedLease=colocation.replace('已簽約承租','計劃簽約承租');
+assert.notEqual(validateFullDecision(a,makeFullPacket(a,[proposedLease],profile,new Set(['specialist'])),
+  changeLease({change:'計劃簽約承租 2,500 kW 機房託管容量',citations:[citation('action',proposedLease)]}),profile).state,'eligible');
 assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','announced')]}),profile).reason,'missing_action_evidence');
 assert.equal(validateFullDecision(a, makeFullPacket(a,[planned],profile,new Set()), outputFor(planned,{kind:'capacity_change'}), profile).event.stage, 'planned');
 const opinion = {...a,sourceUrl:'https://example.com/opinions/connections'};

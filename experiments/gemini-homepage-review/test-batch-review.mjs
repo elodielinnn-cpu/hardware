@@ -59,6 +59,25 @@ assert.equal(repairAttempt.replyShape.recovered,'top_level_array');
 assert.equal(repairAttempt.kind,'batch_repair');
 assert.deepEqual(repairAttempt.completedIds,['item-1']);
 
+for (const [failures,deadline,expectedCalls,expectedCompletion] of [[1,10000,2,2],[2,10000,2,0],[1,3000,1,0]]) {
+  let clock=0;
+  const sent=[], quotaCalls=[];
+  const relay=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,batchSize:2,
+    timeBudgetMs:deadline,now:()=>clock,sleepImpl:async ms=>{clock+=ms;},
+    quota:{inspect:()=>({}),reserve:()=>({}),settle:(_,response)=>quotaCalls.push(response),usage:()=>({})},
+    invoke:async({candidate})=>{
+      sent.push(candidate.articles.map(a=>a.article_id));
+      return sent.length<=failures?{error:{type:'http',status:503,retryAfterMs:2500}}:reply(candidate.articles.map(archive));
+    }});
+  const results=await relay.requestBatch(packets.slice(0,2));
+  assert.equal([...results.values()].filter(r=>r.modelOutput).length,expectedCompletion);
+  assert.equal(sent.length,expectedCalls);
+  assert.equal(quotaCalls.length,expectedCalls);
+  assert.ok(sent.every(ids=>ids.join()===sent[0].join()));
+  assert.equal(relay.snapshot().attempts.filter(a=>a.kind==='service_retry').length,expectedCalls-1);
+  assert.equal(clock,expectedCalls===2?2500:0);
+}
+
 const sizes=[];
 const truncated=createReviewRelay({providers:[provider('gemini')],prompt:'fixture',batching:true,
   invoke:async({candidate})=>{
