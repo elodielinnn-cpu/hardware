@@ -2291,19 +2291,21 @@ function hasChinese(value = "") {
   return /[\u4e00-\u9fa5]/.test(value);
 }
 
+async function fetchSourceResponse(url, options) {
+  const response = await fetch(url, options);
+  if (response.ok) return response;
+  // Release unread error bodies while preserving the original HTTP status in diagnostics.
+  await response.body?.cancel().catch(() => {});
+  throw new Error(`${response.status} ${response.statusText}: ${url}`);
+}
+
 async function fetchText(url, headers = {}, { timeoutMs = 0, encoding = "utf-8" } = {}) {
-  const response = await fetch(url, { headers, signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined });
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}: ${url}`);
-  }
+  const response = await fetchSourceResponse(url, { headers, signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined });
   return encoding === "utf-8" ? response.text() : new TextDecoder(encoding).decode(await response.arrayBuffer());
 }
 
 async function fetchJson(url, headers = {}) {
-  const response = await fetch(url, { headers });
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}: ${url}`);
-  }
+  const response = await fetchSourceResponse(url, { headers });
   return response.json();
 }
 

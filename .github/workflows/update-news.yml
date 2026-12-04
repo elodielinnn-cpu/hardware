@@ -41,7 +41,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          # Node 26 bundles the Undici fix for crashes when a peer closes a paused HTTP response.
+          node-version: "26.14.0"
 
       - name: Restore V3 deferred candidate queue
         continue-on-error: true
