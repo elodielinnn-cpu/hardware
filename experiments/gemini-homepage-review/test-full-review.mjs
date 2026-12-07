@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { loadBusinessProfile } from '../news-filter-v3/business-profile.mjs';
-import { approveArticle, makeFullPacket, validateFullDecision, validFullApproval } from './full-review.mjs';
+import { approveArticle, compareNewAdmission, makeFullPacket, validateFullDecision, validFullApproval } from './full-review.mjs';
 import { runFullReview } from './full-run.mjs';
 import { supportsQuantities } from './quantities.mjs';
 
@@ -91,6 +91,48 @@ const chip='Northline announced the Atlas processor for enterprise servers with 
 assert.notEqual(validateFullDecision(a,makeFullPacket(a,[chip],profile,new Set(['specialist'])),outputFor(chip,{
   subject:'Northline',object:'Atlas processor',object_type:'enterprise server'
 }),profile).state,'eligible');
+
+const serverOrder='北岭宣布旗下 Orion AI 伺服器已累積超過 6 億美元的客戶訂單。';
+const evaluate=(article,text,fact,quote=text)=>validateFullDecision(article,
+  makeFullPacket(article,[text],profile,new Set(['specialist'])),outputFor(quote,fact),profile);
+const serverFields={subject:'北岭',object:'Orion',object_type:'AI server',kind:'procurement',status:'shipped',
+  change:'客戶訂單超過 6 億美元',business_id:''};
+const orderDecision=evaluate(a,serverOrder,serverFields);
+assert.equal(orderDecision.proof?.businessId,'server_complete_assembly');
+assert.equal(orderDecision.proof?.phase,'contracted');
+const serverShipment='Northline began shipping its Orion AI server to customers this week.';
+assert.equal(evaluate(a,serverShipment,{...serverFields,subject:'Northline',kind:'adoption_or_delivery',
+  change:'Began shipping the Orion server.'}).proof?.phase,'shipped');
+const possibleOrder='Northline announced its Orion AI server and expects to receive customer orders.';
+assert.equal(evaluate(a,possibleOrder,{...serverFields,subject:'Northline',change:'Received orders.'}).reason,'procurement_not_supported');
+assert.equal(evaluate(a,possibleOrder+' Northline began shipping the Nova AI server.',
+  {...serverFields,subject:'Northline',kind:'adoption_or_delivery',change:'Began shipping the Orion server.'}).reason,'delivery_stage_unverified');
+const componentOrder='Northline secured customer orders for its Orion AI server processor.';
+assert.notEqual(evaluate(a,componentOrder,{...serverFields,subject:'Northline',change:'Secured customer orders.'}).state,'eligible');
+
+const agreement='Photon IO signed a four-year agreement with a hyperscaler to supply 800G transceivers and laser diodes.';
+const splitAmounts='The customer committed to minimum purchases of about $1.5 billion in 800G transceivers and about $700 million in laser diodes.';
+const bundledOrder={subject:'Photon IO',object:'800G transceivers and laser diodes',object_type:'optical module',
+  kind:'procurement',change:'Signed a supply agreement.',status:'contracted',business_id:''};
+const combined=evaluate(a,agreement+' '+splitAmounts+' An unrelated contract was worth $3 billion.',bundledOrder,agreement);
+assert.equal(combined.proof?.businessId,'optical_module');
+assert.deepEqual(combined.proof.procurementItems.map(item=>[item.object,item.businessIds,item.amounts.map(m=>m.amount)]),[
+  ['800G transceivers',['optical_module'],[1500000000]],['laser diodes',[],[700000000]]
+]);
+assert.equal(evaluate(a,agreement+' '+splitAmounts,{...bundledOrder,change:'Signed a $3 billion agreement.'},agreement).reason,'unverified_fact_quantity');
+const sharedTotal=evaluate(a,agreement+' The customer committed to minimum purchases of $2.2 billion in 800G transceivers and laser diodes.',bundledOrder,agreement);
+assert.deepEqual(sharedTotal.proof?.procurementItems.map(item=>item.amounts),[[],[]]);
+const otherBuyer=evaluate(a,agreement+' A different buyer committed to minimum purchases of $900 million in 800G transceivers.',bundledOrder,agreement);
+assert.deepEqual(otherBuyer.proof?.procurementItems.map(item=>item.amounts),[[],[]]);
+const switched=evaluate(b,agreement, {...bundledOrder,object:'laser diodes and 800G transceivers'});
+const approvedAgreement=approveArticle(a,combined,now);
+const alternateAgreement=approveArticle(b,switched,now);
+const snapshot=structuredClone(approvedAgreement);
+assert.deepEqual(compareNewAdmission(alternateAgreement,[approvedAgreement],{items:[]}),{state:'duplicate',duplicateOf:a.sourceUrl});
+assert.deepEqual(approvedAgreement,snapshot);
+const draft='The regulator announced a draft rule still under negotiation which operators must meet to qualify for automotive connector subsidies.';
+assert.notEqual(evaluate({...a,sourceCategory:'official'},draft,{subject:'The regulator',object:'operators',kind:'customer_compliance',
+  recommendation:'observation',change:'operators must meet to qualify for automotive connector subsidies',status:'in_use'}).state,'eligible');
 
 const facilityStart='Cedar broke ground on its Pacific One data center, a 12 MW facility designed for direct-to-chip cooling.';
 const facilityFact={subject:'Cedar',object:'Pacific One',object_type:'data center facility',kind:'capacity_change',

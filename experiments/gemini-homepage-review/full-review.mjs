@@ -4,7 +4,7 @@ import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 import { hideDuplicateHomepageEvents } from '../news-filter-v3/news-filter-v3.mjs';
 import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
 import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
-import { citationSentence, entityText, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
+import { citationSentence, entityText, evidenceSentences, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
 import { evidenceQuantities, supportsQuantities } from './quantities.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
@@ -37,6 +37,7 @@ const typeMap = {product_change:'product',engineering_result:'technology',adopti
 const explicitForecast = /\b(?:forecasts?|predict(?:s|ed)|project(?:s|ed)|expects?|may|could)\b|预测|预计|预期|可能/iu;
 const comparison = /\b(?:measur\w+|benchmark\w*|compared|versus|reduced?|increased?|demonstrated|achieved|outperformed)\b|实测|对比|相比|实证|降低|提升|达到/iu;
 const signed = /\b(?:signed|secured|awarded)\b[^.!?]{0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|获得订单|正式定点|中标/iu;
+const orderCommitment = /\b(?:secured|received|booked|landed|won|accumulated)\b[^.!?]{0,105}\b(?:customer )?orders?\b|(?:已|累计)(?:总计)?(?:获得|获取|拿到|斩获|累[积積]|累计)[^。！？；;]{0,40}订单/iu;
 const impact = /\b(?:requires?|changes?|replaces?|reduces?|raises?|constrains?|improves?|increases?|drives?)\b|要求|改用|改变|替代|降低|推高|提升|影响/iu;
 const opinion = /\/opinions?\/|\/industry-views\//iu;
 const observations = /\b(?:procurement|orders?|purchases?|lead times?|capital expenditure|capex|backlog|revenue|guidance|contract prices?|supply|alternative)\b|采购|订单|交期|资本开支|合同价|供应|供需|替代/iu;
@@ -55,6 +56,9 @@ const segmentChange = /\b(?:revenue|sales|orders?|backlog)\b|营收|營收|收�
 const changeComparison = /\b(?:year over year|year-on-year|quarter over quarter|grew|fell|declined|increased|decreased)\b|同比|环比|年增|年减/iu;
 const issuerReport = /\b(?:quarterly results|financial results|earnings report|reported results)\b|财报|財報|业绩报告/iu;
 const completeServer = /\b(?:servers?|compute systems?)\b|服务器整机|服务器系统/iu;
+const serverType = /^(?:(?:new|enterprise|ai|rackmount|complete|compute|fault-tolerant)\s+)*servers?(?: (?:systems?|platforms?))?$|^(?:ai\s*)?服务器(?:整机|系统|平台)?$|^整机服务器$/iu;
+const componentType = /\b(?:chips?|processors?|controllers?|accelerators?|adapters?|storage enclosures?|ssd bays?|software|services?)\b|芯片|处理器|控制器|加速卡|存储机箱|软件|服务(?!器)/iu;
+const ratedTransceiver = /\b\d+(?:\.\d+)?\s*[gt](?:bps)?\s+(?:optical\s+)?transceivers?\b/iu;
 const physicalServerDesign = /\b(?:enterprise servers?|rackmount servers?|air-cooled enterprise (?:system|platform)|fault-tolerant systems?[^.]{0,100}powered by|server chassis)\b|服务器整机|整机服务器/iu;
 const designValidation = /\b(?:validated|qualified) (?:[\w-]+ ){0,8}(?:design|architecture)\b|(?:设计|架构)(?:已|通过)验证|经验证的[^，。]{0,20}(?:设计|架构)/iu;
 const facility = /\b(?:data[ -]?centers?|colocation)\b|数据中心|智算中心|机房[托託]管/iu;
@@ -72,6 +76,7 @@ const mandatory = /\b(?:requir(?:e|es|ed|ing)|must|mandatory|obligat(?:e|es|ed|i
 const bareCondition = /^(?:must|required|requirement|mandatory|obligation|要求|必须|必須|强制|強制)$/iu;
 const officialEvidenceKinds = ['filing','filing_ir','official_disclosure'];
 const internalOrOptional = /\b(?:not required|no longer requires?|optional|voluntary|may require|could require|considering requiring)\b|无需|無需|不再要求|自愿|自願|可选|可選|考虑要求|可能要求/iu;
+const negotiating = /\b(?:still (?:in|under) negotiation|under negotiation|being negotiated|draft (?:rule|proposal))\b|(?:仍在|尚在|正在|仍处于)(?:谈判|磋商)|征求意见稿/iu;
 const customerStage = text => futureMilestone.test(text) || /\b(?:will require|will be required|will need to|must [^.!?]{0,100}(?:starting|from)\b)\b|(?:将|將|拟|擬)(?:要求|强制|強制)/iu.test(text) ? 'planned'
   : /\b(?:now requires?|now required|now mandatory|already in effect|has been implemented|is in effect|currently requires?)\b|现须|現須|现已生效|現已生效|已实施|已實施|已开始执行/iu.test(text) ? 'in_use'
   : /\b(?:announc\w+|introduc\w+|new (?:rule|policy|requirement|condition))\b|宣布|公布|发布|發布|新增|新规|新規/iu.test(text) ? 'announced' : 'unknown';
@@ -114,6 +119,57 @@ function locateEvidence(packet,fact) {
 
 const primaryObjectTerms = value => businessLanguage(value)
   .split(/\b(?:for|designed for|compatible with|connects? to|works? with|integrates? (?:with|into)|used (?:in|with)|serves?)\b|适用(?:于)?|用于|面向|接入|服务于|兼容|配套/u,1)[0];
+const splitObjectTerms = object => object.split(/\s+(?:and|&)\s+|、|以及|和/u).map(part=>part.trim()).filter(Boolean);
+const coversObject = (quote,object,parts) => includes(quote,object) || (parts.length>1
+  && evidenceSentences(businessLanguage(quote)).some(sentence=>parts.every(part=>includes(sentence,part))));
+
+function matchEvidencedObject(fact, declaredType, parts, citations, profile) {
+  const object = primaryObjectTerms(fact.object);
+  const shared = parts.length>1 ? citations.filter(c=>coversObject(c.quote,fact.object,parts)) : [];
+  const terms = shared.length ? parts : [object];
+  const matches = terms.map(term=>{
+    const type = terms.length===1 ? primaryObjectTerms(declaredType) : '';
+    const products = matchProducts([term,type].join(' '),profile,['datacom','automotive']);
+    if (!componentType.test(term) && !componentType.test(type) && citations.some(c=>{
+      if (!includes(c.quote,term)) return false;
+      const sentence = businessLanguage(citationSentence(c));
+      const afterName = entityText(sentence).split(entityText(term)).slice(1);
+      const namedServer = afterName.some(part=>/^[\s,:，：-]*(?:(?:ai|enterprise|rackmount)\s+)?(?:servers?\b|服务器)(?!\s*(?:chips?|processors?|modules?|components?|cooling|芯片|处理器|模块|配件|散热))/iu.test(part));
+      return (serverType.test(businessLanguage(fact.object_type)) && namedServer)
+        || (completeServer.test(term+' '+type) && physicalServerDesign.test(businessLanguage(c.context)));
+    })) {
+      const server = activeProducts(profile).find(p=>p.productId==='server_complete_assembly');
+      if (server) return {object:term,products:[server]};
+    }
+    if (ratedTransceiver.test(term) && citations.some(c=>includes(c.quote,term)
+      && (/\boptical\b/iu.test(c.quote) || /\b(?:hyperscalers?|data[ -]?centers?)\b/iu.test(c.quote)
+        && /\blaser diodes?\b/iu.test(c.quote)))) {
+      return {object:term,products:matchProducts('optical transceiver',profile,['datacom'])};
+    }
+    return {object:term,products};
+  });
+  return {matches,shared};
+}
+
+function procurementItems(matches, citations) {
+  return matches.map(({object,products})=>{
+    const amounts = citations.flatMap(c=>{
+      const sentences=evidenceSentences(c.context);
+      const anchor=sentences.indexOf(citationSentence(c));
+      const clauses=sentences.slice(anchor,anchor+2).filter((sentence,index)=>
+        (!index || /^(?:(?:the|this) (?:unnamed |existing )?(?:customer|buyer|agreement)|该(?:客户|买方|协议)|此协议)/iu.test(sentence))
+        && /\b(?:minimum purchases?|purchase commitments?|committed to (?:buy|purchase))\b|承诺采购|最低采购/iu.test(sentence));
+      return clauses.flatMap(sentence=>sentence
+        .split(/\s+and\s+(?=(?:about|approximately|at least|more than|over|up to)\b|(?:US)?\$\d)|[；;]|[，,](?=\s*(?:约|约合|至少|超过|超過|\$))/iu)
+        .filter(clause=>includes(clause,object) && matches.filter(item=>includes(clause,item.object)).length===1)
+        .flatMap(clause=>{
+          const values=evidenceQuantities(clause).filter(amount=>['usd','yuan','krw'].includes(amount.unit));
+          return values.length===1 ? [{...values[0],paragraph_id:c.paragraph_id,quote:clause.trim(),sentence}] : [];
+        }));
+    });
+    return {object,businessIds:products.map(p=>p.productId),amounts:[...new Map(amounts.map(a=>[JSON.stringify(a),a])).values()]};
+  });
+}
 
 function validateFact(packet,hash,fact,tier,article,profile) {
   const reject = reason => ({state:'needs_evidence',reason});
@@ -123,6 +179,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const located = locateEvidence(packet,fact);
   const market = fact.kind==='market_shift';
   const compliance = fact.kind==='customer_compliance';
+  const parts = fact.kind==='procurement' ? splitObjectTerms(primaryObjectTerms(fact.object)) : [];
+  const provesObject = quote => coversObject(quote,fact.object,parts);
   const describedChange = businessLanguage(fact.change);
   if (signedLease.test(describedChange) && capacityPlan.test(describedChange)) return reject('mixed_milestones');
   // Strong, object-bound facts can carry an action even when the model marks the sentence as status.
@@ -170,8 +228,9 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     if (market) return ['action','value'].includes(c.role) && marketDirection.test(text)
       && (observations.test(text) || includes(c.quote,fact.object));
     if (compliance) return c.role==='action' && mandatory.test(text) && !internalOrOptional.test(citationSentence(c))
+      && !negotiating.test(businessLanguage(citationSentence(c)))
       && includes(citationSentence(c),fact.object);
-    return c.role==='action' && (includes(c.quote,fact.subject) || includes(c.quote,fact.object)
+    return c.role==='action' && (includes(c.quote,fact.subject) || provesObject(c.quote)
       || (/\d/u.test(c.quote) && citationSentence(c)!==c.quote.trim()) || (/\d/u.test(c.quote) && /\bwe\b/iu.test(c.quote)))
       && (concrete.test(text) || cooperation.test(text) || signed.test(text)
         || (fact.kind==='product_change' && productMilestone.test(text) && includes(c.quote,fact.object)));
@@ -189,19 +248,19 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const actionContext = actions.map(citationSentence).join(' ');
   const inAction = value => includes(actionContext,value);
   const linked = c=>actions.some(action=>referencesAction(action,c)
-    || (inAction(fact.object) && includes(c.quote,fact.object)));
+    || (provesObject(actionContext) && provesObject(c.quote)));
   const attribution = issuerAttribution(packet,article,fact.subject);
   const subject = located.find(c=>c.role==='subject' && includes(c.quote,fact.subject)
     && (c===sourceFiling && segment || actions.some(action=>referencesAction(action,c) || signedAttribution(action,c))));
   if (!inAction(fact.subject) && !subject && !attribution) return reject('missing_subject_evidence');
 
   const explicitObjects = located.filter(c=>['object','action','value'].includes(c.role) && linked(c)
-    && (includes(c.quote,fact.object) || includes(c.quote,fact.object_type)));
+    && (provesObject(c.quote) || includes(c.quote,fact.object_type)));
   const bridges = packet.paragraphs.flatMap(p=>{
     const reference = {role:'object',paragraph_id:p.paragraph_id,quote:p.text,context:p.text};
     return !actions.some(c=>c.paragraph_id===p.paragraph_id) && linked(reference) ? [reference] : [];
   });
-  if (!inAction(fact.object) && !explicitObjects.some(c=>includes(c.quote,fact.object))) return reject('missing_object_evidence');
+  if (!provesObject(actionContext) && !explicitObjects.some(c=>provesObject(c.quote))) return reject('missing_object_evidence');
 
   // Only a named product, its type in an apposition, or a clearly linked continuation supplies a business ID.
   const named = entityText(fact.object);
@@ -214,20 +273,17 @@ function validateFact(packet,hash,fact,tier,article,profile) {
         && !/\b(?:for|on|in|used|with|connects?|feeds?|requires?)\b|用于|搭载|应用于|接入/u.test(part.slice(0,boundary));
     });
   })) ? fact.object_type : '';
-  const directMatches = matchProducts([primaryObjectTerms(fact.object),primaryObjectTerms(declaredType)].join(' '),profile,['datacom','automotive']);
+  const objectEvidence=matchEvidencedObject(fact,declaredType,parts,explicitObjects,profile);
+  const directMatches=[...new Map(objectEvidence.matches.flatMap(item=>item.products).map(p=>[p.productId,p])).values()];
   const collaborationScope = /(?:合作|协议).{0,16}(?:聚焦|共同开发|联合开发|旨在|围绕)|^(?:the|this) (?:partnership|collaboration|agreement).{0,55}(?:to develop|focus(?:es|ed)? on|will develop)/iu;
   const collaborationEvidence = fact.kind==='collaboration' ? bridges.filter(c=>collaborationScope.test(businessLanguage(c.quote))
     && actions.some(action=>referencesAction(action,c))) : [];
   const linkedMatches = collaborationEvidence.flatMap(c=>matchProducts(primaryObjectTerms(c.quote.split(/[.!?。！？]/u)[0]),profile,['datacom','automotive'])
     .filter(p=>p.productId===fact.business_id));
   const products = (directMatches.length?directMatches:linkedMatches).filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
-    && packet.products.some(option=>option.id===p.productId));
-  const builtServer = fact.kind==='product_change' && completeServer.test(businessLanguage(fact.object+' '+fact.object_type))
-    && explicitObjects.some(c=>includes(c.quote,fact.object)
-      && physicalServerDesign.test(businessLanguage(c.context))
-      && !/\b(?:chips?|processors?|controllers?|storage enclosure|ssd bays?)\b|芯片|处理器|控制器|存储机箱/iu.test(fact.object));
-  const resolvedServer=builtServer && activeProducts(profile).find(p=>p.productId==='server_complete_assembly' && p.relationshipLevel==='direct');
-  const product = products.find(p=>p.productId===fact.business_id) || resolvedServer || (products.length===1 ? products[0] : null);
+    && (p.productId==='server_complete_assembly' || packet.products.some(option=>option.id===p.productId)));
+  const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0]
+    : fact.kind==='procurement' && objectEvidence.shared.length ? products.find(p=>p.relationshipLevel==='direct') : null);
   const reportedIndustry = attribution && ['market_shift','operating_change'].includes(fact.kind)
     && application.test(businessLanguage(fact.object)) && actions.find(c=>application.test(businessLanguage(c.quote)) && /\d/u.test(c.quote)
       && /\b(?:revenue|orders?|backlog|guidance|capex)\b/iu.test(c.quote));
@@ -273,14 +329,28 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     return ['unknown','not_applicable'].includes(stage) && explicitForecast.test(text) ? 'planned' : stage;
   };
   const mainStages = actions.map(c=>phaseFor(compliance?citationSentence(c):c.quote));
+  const committedOrder = kind==='procurement' && actions.some(c=>evidenceSentences(c.quote).some(sentence=>{
+    const text=businessLanguage(sentence);
+    const commitment=text.search(signed);
+    return provesObject(sentence)
+      && !unconfirmedMilestone.test(text)
+      && (orderCommitment.test(text) || commitment>=0 && !/\b(?:will|may|could|plans? to|expects? to)\s*$/iu.test(text.slice(0,commitment)));
+  }));
   // Stage evidence stays on its cited sentence and cannot inherit an adjacent product's milestone.
   const statusPhases = c=>[phaseFor(c.quote)];
   const statusStages = status.flatMap(statusPhases)
     .filter(stage=>compliance || stage!=='announced' || availability.test(status.map(c=>c.quote).join(' ')) || mainStages.includes('announced'));
-  const phase = readyDesign ? 'validated' : lease ? 'contracted' : facilityBuild ? 'construction_started'
+  const phase = readyDesign ? 'validated' : lease || committedOrder ? 'contracted' : facilityBuild ? 'construction_started'
     : stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
       : mainStages.find(stage=>stageMap[stage]) || 'unknown';
   const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
+  if (product?.productId==='server_complete_assembly' || objectEvidence.shared.length) {
+    if (kind==='procurement' && !committedOrder) return {...reject('procurement_not_supported'),verified};
+    if (kind==='adoption_or_delivery' && ![...actions,...status].some(c=>evidenceSentences(c.quote).some(sentence=>
+      provesObject(sentence) && ['shipped','in_use','in_production'].includes(phaseFor(sentence)) && phaseFor(sentence)===phase))) {
+      return {...reject('delivery_stage_unverified'),verified};
+    }
+  }
   const indirectAction=lease || facilityBuild || segment;
   if (market || compliance || indirectAction) tier='observation';
   if (compliance && (phase==='unknown' || (!product && !downstream))) {
@@ -310,17 +380,23 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const scope = indirectAction ? {...indirectAction,role:'downstream'} : downstream;
   const domains = product ? [product.domain] : /automotive|vehicles?|汽车|车载/iu.test(scope.quote) ? ['automotive'] : ['datacom'];
   const stage = stageMap[phase] || 'not_applicable';
+  const items=committedOrder && objectEvidence.shared.length ? procurementItems(objectEvidence.matches.map(item=>({...item,
+    products:item.products.filter(p=>products.includes(p))})),objectEvidence.shared) : [];
+  const productValues=new Map(items.flatMap(item=>item.amounts.map(amount=>[amount.sentence,
+    {quote:amount.sentence,paragraph_id:amount.paragraph_id,role:'value'}])));
   const event = {eventType:typeMap[kind],actor:fact.subject,object:fact.object,stage,
-    evidence:actions.map(c=>c.quote).join(' '),domains,id:'full-text'};
-  const key = [fact.subject,fact.object,kind,phase,date].map(normalizeText).join('|');
-  const used = [...core,...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),...(scope?[scope]:[])].map(({context,...citation})=>citation);
+    evidence:[...new Set([...actions.map(c=>c.quote),...productValues.keys()])].join(' '),domains,id:'full-text'};
+  const keyObject = items.length ? items.map(item=>normalizeText(item.object)).sort().join(' + ') : normalizeText(fact.object);
+  const key = [fact.subject,keyObject,kind,phase,date].map(normalizeText).join('|');
+  const used = [...core,...productValues.values(),...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),...(scope?[scope]:[])].map(({context,...citation})=>citation);
   const proof = {version:FULL_REVIEW_VERSION,tier,bodyHash:hash,businessId:product?.productId || '',
     evidenceSource:packet.evidenceSource,citations:used,change:event.evidence,key,date,phase,kind};
+  if (items.length) proof.procurementItems=items.map(item=>({...item,amounts:item.amounts.map(({sentence,...amount})=>amount)}));
   return {state:'eligible',event,proof,verified};
 }
 
 export const canSupplement = reason => ['mixed_milestones','missing_action_evidence','missing_subject_evidence','missing_object_evidence',
-  'missing_market_conclusion_evidence','missing_market_time_scope','unverified_fact_quantity',
+  'missing_market_conclusion_evidence','missing_market_time_scope','unverified_fact_quantity','delivery_stage_unverified',
   'customer_scope_unverified','customer_condition_stage_unverified','customer_condition_obligation_unverified','customer_condition_business_impact_unverified',
   'object_business_unmapped','observation_conditions_not_met'].includes(reason);
 
@@ -350,6 +426,7 @@ export function approveArticle(article, decision, now) {
   const safeText = value => normalize(value).replace(/</gu,'＜').replace(/>/gu,'＞');
   const evidence = proof.citations.map(citation=>citation.quote);
   const needsSummary = !article.summary || placeholder.test(article.summary)
+    || (proof.kind==='procurement' && !/[.!?。！？]$/u.test(article.summary.trim()))
     || normalizeText(article.summary)===normalizeText(article.title)
     || [article.summary,article.summaryZh,article.summaryEn].some(summary=>summary && !supportsQuantities(summary,evidence));
   const checked = needsSummary ? safeText(event.evidence) : article.summary;
