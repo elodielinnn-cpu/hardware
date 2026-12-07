@@ -74,6 +74,46 @@ const proposedLease=colocation.replace('已簽約承租','計劃簽約承租');
 assert.notEqual(validateFullDecision(a,makeFullPacket(a,[proposedLease],profile,new Set(['specialist'])),
   changeLease({change:'計劃簽約承租 2,500 kW 機房託管容量',citations:[citation('action',proposedLease)]}),profile).state,'eligible');
 assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','announced')]}),profile).reason,'missing_action_evidence');
+const systemLaunch='Northline announced a new enterprise server. Northline Atlas Server introduces a removable compute tray and a new airflow path.';
+const [systemAction,systemObject]=systemLaunch.split(/(?<=\.) /);
+const systemFact={subject:'Northline',object:'Northline Atlas Server',object_type:'enterprise server',
+  change:'Introduced a new enterprise server.',citations:[citation('action',systemAction),citation('object',systemObject)]};
+const systemDecision=validateFullDecision(a,makeFullPacket(a,[systemLaunch],profile,new Set(['specialist'])),
+  outputFor(systemLaunch,systemFact),profile);
+assert.equal(systemDecision.proof?.businessId,'server_complete_assembly');
+assert.equal(systemDecision.proof?.phase,'announced');
+const platformPlan='Orchid announced plans to develop the Orchid R12 Server. The planned system combines sockets and storage in an air-cooled enterprise platform.';
+assert.equal(validateFullDecision(a,makeFullPacket(a,[platformPlan],profile,new Set(['specialist'])),outputFor(platformPlan,{
+  subject:'Orchid',object:'Orchid R12 Server',object_type:'server platform',status:'planned',
+  change:'Announced plans to develop the Orchid R12 Server.'
+}),profile).proof?.phase,'planned');
+const chip='Northline announced the Atlas processor for enterprise servers with a new core design.';
+assert.notEqual(validateFullDecision(a,makeFullPacket(a,[chip],profile,new Set(['specialist'])),outputFor(chip,{
+  subject:'Northline',object:'Atlas processor',object_type:'enterprise server'
+}),profile).state,'eligible');
+
+const facilityStart='Cedar broke ground on its Pacific One data center, a 12 MW facility designed for direct-to-chip cooling.';
+const facilityFact={subject:'Cedar',object:'Pacific One',object_type:'data center facility',kind:'capacity_change',
+  recommendation:'focus',status:'in_use',change:facilityStart};
+assert.deepEqual(Object.fromEntries(Object.entries(validateFullDecision(a,
+  makeFullPacket(a,[facilityStart],profile,new Set(['specialist'])),outputFor(facilityStart,facilityFact),profile).proof)
+  .filter(([k])=>['tier','phase','businessId'].includes(k))),{tier:'observation',phase:'construction_started',businessId:''});
+for (const weaker of [facilityStart.replace('broke ground','plans to break ground'),facilityStart.replace('designed for direct-to-chip cooling','beside a highway')]) {
+  assert.notEqual(validateFullDecision(a,makeFullPacket(a,[weaker],profile,new Set(['specialist'])),
+    outputFor(weaker,{...facilityFact,change:weaker}),profile).state,'eligible');
+}
+
+const earningsIntro='Ridge Automotive published its quarterly results for Q3 2026.';
+const automotiveSegment='Ridge Automotive reported that automotive connector revenue increased 18% year over year in Q3 2026.';
+const sectorFact={subject:'Ridge Automotive',object:'automotive connector',object_type:'automotive connector',
+  kind:'operating_change',recommendation:'observation',change:'Automotive connector revenue increased 18% year over year.'};
+const evaluateFinancial=(signal,intro=earningsIntro)=>validateFullDecision(a,
+  makeFullPacket(a,[intro,signal],profile,new Set(['specialist'])),
+  outputFor(signal,{...sectorFact,citations:[citation('subject',intro),citation('action',signal,'p2')]}),profile);
+assert.equal(evaluateFinancial(automotiveSegment).proof?.tier,'observation');
+assert.notEqual(evaluateFinancial(automotiveSegment.replace('Ridge Automotive','Other Corp')).state,'eligible');
+assert.notEqual(evaluateFinancial(automotiveSegment.replace('automotive connector','total')).state,'eligible');
+assert.notEqual(evaluateFinancial('Ridge Automotive featured its automotive connector in a marketing brochure.').state,'eligible');
 assert.equal(validateFullDecision(a, makeFullPacket(a,[planned],profile,new Set()), outputFor(planned,{kind:'capacity_change'}), profile).event.stage, 'planned');
 const opinion = {...a,sourceUrl:'https://example.com/opinions/connections'};
 assert.equal(validateFullDecision(opinion, makeFullPacket(opinion,[guidance],profile,new Set()), outputFor(guidance,{subject:'The author',object:'coolant distribution units',kind:'engineering_result'}), profile).reason, 'technical_reference_without_new_milestone');

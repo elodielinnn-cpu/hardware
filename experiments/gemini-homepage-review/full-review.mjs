@@ -5,7 +5,7 @@ import { hideDuplicateHomepageEvents } from '../news-filter-v3/news-filter-v3.mj
 import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
 import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
 import { citationSentence, entityText, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
-import { supportsQuantities } from './quantities.mjs';
+import { evidenceQuantities, supportsQuantities } from './quantities.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 export const FULL_REVIEW_VERSION = 'full-article-review-v4';
@@ -30,7 +30,7 @@ const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('
 const normalize = value => String(value || '').normalize('NFKC').replace(/\s+/gu,' ').trim();
 const includes = hasEntity;
 const stageMap = {announced:'published',shipped:'initial_use',in_use:'initial_use',
-  in_production:'initial_use',validated:'validation',planned:'planned',contracted:'published'};
+  in_production:'initial_use',validated:'validation',planned:'planned',contracted:'published',construction_started:'published'};
 const typeMap = {product_change:'product',engineering_result:'technology',adoption_or_delivery:'order',
   capacity_change:'investment',procurement:'order',collaboration:'partnership',operating_change:'operations',market_shift:'operations',
   policy_or_supply_risk:'risk',customer_compliance:'risk'};
@@ -47,12 +47,22 @@ const completedProof = /\b(?:completed (?:a |the )?proof of concept|passed (?:th
 const capacity = /\b(?:capacity|production lines?|factory|manufacturing plant|output|production)\b|产能|产量|产线|工厂|扩产|量产|投产/iu;
 const cooperation = /\b(?:collaborat\w+|partner\w*|jointly develop|co-develop)\b|合作|共同开发|联合开发/iu;
 const availability = /\b(?:available (?:now|today)|now (?:available|orderable)|orderable today)\b|现已上市|现已可订购|已可购买/iu;
+const productMilestone = /\b(?:announc\w+|introduc\w+|launch\w+|unveil\w+|generally available|available for order)\b|发布|推出|宣布|可订购/iu;
+const productDevelopmentPlan = /\b(?:plans? to|planned to|will) (?:develop|design|build)\b|计划(?:开发|设计|研制)|拟(?:开发|研发)/iu;
+const groundbreaking = /\b(?:bro(?:ke|ken) ground|groundbreaking|began construction|started construction)\b|已开工|正式开工|动工|動工/iu;
+const coolingDesign = /\b(?:liquid[- ]cool(?:ed|ing)|direct[- ]to[- ]chip cooling)\b|液冷|冷板/iu;
+const segmentChange = /\b(?:revenue|sales|orders?|backlog)\b|营收|營收|收入|订单|銷售额/iu;
+const changeComparison = /\b(?:year over year|year-on-year|quarter over quarter|grew|fell|declined|increased|decreased)\b|同比|环比|年增|年减/iu;
+const issuerReport = /\b(?:quarterly results|financial results|earnings report|reported results)\b|财报|財報|业绩报告/iu;
+const completeServer = /\b(?:servers?|compute systems?)\b|服务器整机|服务器系统/iu;
+const physicalServerDesign = /\b(?:enterprise servers?|rackmount servers?|air-cooled enterprise (?:system|platform)|fault-tolerant systems?[^.]{0,100}powered by|server chassis)\b|服务器整机|整机服务器/iu;
 const designValidation = /\b(?:validated|qualified) (?:[\w-]+ ){0,8}(?:design|architecture)\b|(?:设计|架构)(?:已|通过)验证|经验证的[^，。]{0,20}(?:设计|架构)/iu;
 const facility = /\b(?:data[ -]?centers?|colocation)\b|数据中心|智算中心|机房[托託]管/iu;
 const signedLease = /\b(?:signed (?:a |the )?(?:[\w-]+ ){0,4}lease|contracted to lease)\b|(?:已)?[签簽](?:约|約|订)(?:[^，。；;]{0,12})?(?:承租|租赁|租賃)/iu;
 const capacityPlan = /\b(?:plans? to|planned to|will) (?:build|add|expand|develop)\b|[规規]划建[设設置]|计划(?:建设|新增|扩建)|拟建/iu;
 const unconfirmedMilestone = /\b(?:not yet|has not|have not|not signed|not available|unavailable|will sign|plans? to sign|expects? to sign|may sign)\b|尚未|并未|未曾|未[签簽]|暂不可|(?:计划|拟|将)[^，。；]{0,8}[签簽]/iu;
 const milestoneTail = (text,marker) => text.slice(text.search(marker)).split(/[，；;。]|,(?!\d)/u,1)[0];
+const hasPowerCapacity = text => evidenceQuantities(text).some(q=>q.unit==='w' && q.amount>0);
 const application = /\b(?:data[ -]?centers?|AI[ -](?:optimized[ -])?servers?|server racks?|hyperscalers?|cloud (?:service providers?|customers?)|optical modules?|automotive|vehicles?|telecom|network switches?)\b|数据中心|服务器|机柜|车载|汽车|光模块|光通信|通信网络|云厂商/iu;
 const concrete = /\b(?:doubled?|increased?|reduced?|revised?|reported|book(?:ed|ing)|backlog|revenue|guidance|launched|introduced|announced|expanded|manufactur|production|capacity|order|ship|deplo|test|validat|design|constraint|shortage|cost|price)\w*\b|翻倍|扩产|投产|工厂|产线|产能|订单|交付|出货|部署|验证|实测|发布|推出|宣布|设计|供应|成本|价格/iu;
 const rumor = /\b(?:unconfirmed|rumou?red|anonymous sources?)\b|传闻|未经证实|匿名消息/iu;
@@ -128,12 +138,34 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     const text=businessLanguage(c.quote);
     return c.role==='action' && includes(c.quote,fact.subject) && includes(c.quote,fact.object)
       && facility.test(text) && signedLease.test(text) && !unconfirmedMilestone.test(text) && !explicitForecast.test(text)
-      && /\d[\d,.]*\s*(?:kW|MW)\b/iu.test(milestoneTail(text,signedLease));
+      && hasPowerCapacity(milestoneTail(text,signedLease));
   });
+  const facilityBuild = fact.kind==='capacity_change' && located.find(c=>{
+    const text=businessLanguage(c.quote);
+    return c.role==='action' && includes(c.quote,fact.object) && (facility.test(text) || /\b(?:facility|colocation campus)\b/iu.test(text)) && groundbreaking.test(text)
+      && coolingDesign.test(text) && hasPowerCapacity(text)
+      && !unconfirmedMilestone.test(text) && !explicitForecast.test(text);
+  });
+  const sourceFiling = fact.kind==='operating_change' && located.find(c=>c.role==='subject'
+    && includes(c.quote,fact.subject) && issuerReport.test(businessLanguage(c.context)));
+  const segment = (sourceFiling || officialEvidenceKinds.includes(packet.evidenceSource.kind)) && fact.kind==='operating_change'
+    && located.find(c=>{
+      const text=businessLanguage(c.quote);
+      return ['action','value'].includes(c.role) && includes(c.quote,fact.object) && application.test(text)
+        && segmentChange.test(text) && changeComparison.test(text) && /\d/u.test(text)
+        && (officialEvidenceKinds.includes(packet.evidenceSource.kind) || includes(c.context,fact.subject))
+        && (marketTime.test(text) || marketTime.test(businessLanguage(sourceFiling?.context)));
+    });
   if (compliance && !(article.sourceCategory==='official' && packet.evidenceSource.kind!=='alternate'
     || officialEvidenceKinds.includes(packet.evidenceSource.kind))) return reject('customer_condition_official_evidence_missing');
   if (compliance && !customerScope.test(fact.object)) return reject('customer_scope_unverified');
-  const actions = readyDesign || lease ? [{...(readyDesign || lease),role:'action'}] : located.filter(c=>{
+  const productAction = fact.kind==='product_change' && productMilestone.test(describedChange) && located.find(c=>{
+    const text=businessLanguage(c.quote);
+    return ['subject','object','status'].includes(c.role) && includes(c.quote,fact.object) && includes(c.quote,fact.subject)
+      && productMilestone.test(text) && !unconfirmedMilestone.test(text);
+  });
+  const typedAction=readyDesign || lease || facilityBuild || segment;
+  const actions = typedAction ? [{...typedAction,role:'action'}] : located.filter(c=>{
     const text = businessLanguage(c.quote);
     if (market) return ['action','value'].includes(c.role) && marketDirection.test(text)
       && (observations.test(text) || includes(c.quote,fact.object));
@@ -141,8 +173,11 @@ function validateFact(packet,hash,fact,tier,article,profile) {
       && includes(citationSentence(c),fact.object);
     return c.role==='action' && (includes(c.quote,fact.subject) || includes(c.quote,fact.object)
       || (/\d/u.test(c.quote) && citationSentence(c)!==c.quote.trim()) || (/\d/u.test(c.quote) && /\bwe\b/iu.test(c.quote)))
-      && (concrete.test(text) || cooperation.test(text) || signed.test(text));
+      && (concrete.test(text) || cooperation.test(text) || signed.test(text)
+        || (fact.kind==='product_change' && productMilestone.test(text) && includes(c.quote,fact.object)));
   });
+  if (productAction && (!actions.length || actions.some(c=>c.paragraph_id===productAction.paragraph_id
+    && !includes(c.quote,fact.object)))) actions.push({...productAction,role:'action'});
   const actionText = businessLanguage(actions.map(c=>c.quote).join(' '));
   if (!actions.length) return reject(market?'missing_market_conclusion_evidence':'missing_action_evidence');
   if (compliance && (bareCondition.test(fact.change.trim()) || [fact.subject,fact.object].some(value=>entityText(value)===entityText(fact.change))
@@ -157,7 +192,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     || (inAction(fact.object) && includes(c.quote,fact.object)));
   const attribution = issuerAttribution(packet,article,fact.subject);
   const subject = located.find(c=>c.role==='subject' && includes(c.quote,fact.subject)
-    && actions.some(action=>referencesAction(action,c) || signedAttribution(action,c)));
+    && (c===sourceFiling && segment || actions.some(action=>referencesAction(action,c) || signedAttribution(action,c))));
   if (!inAction(fact.subject) && !subject && !attribution) return reject('missing_subject_evidence');
 
   const explicitObjects = located.filter(c=>['object','action','value'].includes(c.role) && linked(c)
@@ -187,7 +222,12 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     .filter(p=>p.productId===fact.business_id));
   const products = (directMatches.length?directMatches:linkedMatches).filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
     && packet.products.some(option=>option.id===p.productId));
-  const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0] : null);
+  const builtServer = fact.kind==='product_change' && completeServer.test(businessLanguage(fact.object+' '+fact.object_type))
+    && explicitObjects.some(c=>includes(c.quote,fact.object)
+      && physicalServerDesign.test(businessLanguage(c.context))
+      && !/\b(?:chips?|processors?|controllers?|storage enclosure|ssd bays?)\b|芯片|处理器|控制器|存储机箱/iu.test(fact.object));
+  const resolvedServer=builtServer && activeProducts(profile).find(p=>p.productId==='server_complete_assembly' && p.relationshipLevel==='direct');
+  const product = products.find(p=>p.productId===fact.business_id) || resolvedServer || (products.length===1 ? products[0] : null);
   const reportedIndustry = attribution && ['market_shift','operating_change'].includes(fact.kind)
     && application.test(businessLanguage(fact.object)) && actions.find(c=>application.test(businessLanguage(c.quote)) && /\d/u.test(c.quote)
       && /\b(?:revenue|orders?|backlog|guidance|capex)\b/iu.test(c.quote));
@@ -201,7 +241,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   if (subject) core.push(subject);
   else if (attribution && !inAction(fact.subject)) core.push({role:'subject',paragraph_id:attribution.paragraph_id,quote:attribution.text});
   let kind = readyDesign ? 'engineering_result' : fact.kind;
-  if (kind==='capacity_change' && !capacity.test(actionText)) {
+  if (kind==='capacity_change' && !facilityBuild && !capacity.test(actionText)) {
     if (!capacityPlan.test(actionText) || !facility.test(actionText)) {
       if (!signed.test(actionText)) return reject('capacity_change_not_supported');
       kind='procurement';
@@ -220,6 +260,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const phaseFor = (source) => {
     const text = businessLanguage(source);
     if (compliance) return customerStage(text);
+    if (kind==='product_change' && productDevelopmentPlan.test(text)) return 'planned';
     if (kind==='capacity_change' && capacityPlan.test(text)) return 'planned';
     if (futureMilestone.test(text) || (market && explicitForecast.test(text))) return 'planned';
     if (kind==='engineering_result' && completedProof.test(text)) return 'validated';
@@ -227,6 +268,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     const stage = factStage({type:kind,quote:text});
     if (signed.test(text) && !['planned','shipped','in_use','in_production'].includes(stage)) return 'contracted';
     if (availability.test(text) && ['unknown','announced'].includes(stage)) return 'announced';
+    if (kind==='product_change' && stage==='unknown' && productMilestone.test(text)) return 'announced';
     if (kind==='collaboration' && cooperation.test(text) && /宣布|公布|\b(?:announced|entered into)\b/iu.test(text)) return 'announced';
     return ['unknown','not_applicable'].includes(stage) && explicitForecast.test(text) ? 'planned' : stage;
   };
@@ -235,12 +277,12 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const statusPhases = c=>[phaseFor(c.quote)];
   const statusStages = status.flatMap(statusPhases)
     .filter(stage=>compliance || stage!=='announced' || availability.test(status.map(c=>c.quote).join(' ')) || mainStages.includes('announced'));
-  const phase = readyDesign ? 'validated' : lease ? 'contracted'
+  const phase = readyDesign ? 'validated' : lease ? 'contracted' : facilityBuild ? 'construction_started'
     : stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
       : mainStages.find(stage=>stageMap[stage]) || 'unknown';
   const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
-  const leaseScope=lease && {...lease,role:'downstream'};
-  if (market || compliance || lease) tier='observation';
+  const indirectAction=lease || facilityBuild || segment;
+  if (market || compliance || indirectAction) tier='observation';
   if (compliance && (phase==='unknown' || (!product && !downstream))) {
     return {...reject(phase==='unknown'?'customer_condition_stage_unverified':'customer_condition_business_impact_unverified'),verified};
   }
@@ -258,14 +300,14 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     if (kind==='engineering_result' && phase!=='validated' && !comparison.test(actionText)) {
       return {...reject('engineering_change_unverified'),verified};
     }
-  } else if (!compliance && !lease && ((!product && !downstream) || !['market_shift','operating_change','policy_or_supply_risk','engineering_result','procurement'].includes(kind)
+  } else if (!compliance && !indirectAction && ((!product && !downstream) || !['market_shift','operating_change','policy_or_supply_risk','engineering_result','procurement'].includes(kind)
     || (!market && !observations.test(actionText)) || (kind==='engineering_result' && phase!=='validated'))) {
     return {...reject('observation_conditions_not_met'),verified};
   }
 
   const date = /^\d{4}-\d{2}-\d{2}$/u.test(fact.event_date)
     && [...actions,...status].some(c=>c.quote.includes(fact.event_date)) ? fact.event_date : '';
-  const scope = leaseScope || downstream;
+  const scope = indirectAction ? {...indirectAction,role:'downstream'} : downstream;
   const domains = product ? [product.domain] : /automotive|vehicles?|汽车|车载/iu.test(scope.quote) ? ['automotive'] : ['datacom'];
   const stage = stageMap[phase] || 'not_applicable';
   const event = {eventType:typeMap[kind],actor:fact.subject,object:fact.object,stage,
@@ -347,7 +389,7 @@ export function compareNewAdmission(candidate, existing, queue) {
   const disclosure = canonicalUrl(current?.evidenceSource?.originalDisclosureUrl);
   const resourceUrls = [candidate.sourceUrl,current?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
   const origins = new Set();
-  const milestones = new Set(['contracted','validated','shipped','in_use','in_production']);
+  const milestones = new Set(['contracted','validated','shipped','in_use','in_production','construction_started']);
   const comparable = [];
   for (const old of existing) {
     const prior = old.homepageQualityReview;
