@@ -85,6 +85,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+          NEWS_EVIDENCE_SEARCH_LIMIT: ${{ vars.NEWS_EVIDENCE_SEARCH_LIMIT || '0' }}
+          NEWS_EVIDENCE_SEARCH_HOSTS: ${{ vars.NEWS_EVIDENCE_SEARCH_HOSTS }}
           NEWS_GROQ_FAILOVER: ${{ vars.NEWS_GROQ_FAILOVER || 'false' }}
           NEWS_BATCH_REVIEW: "false"
           NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}

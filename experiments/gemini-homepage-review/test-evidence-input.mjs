@@ -51,3 +51,79 @@ assert.equal(matchingFilingRelease(index,indexMeta,available),earnings);
 assert.equal(matchingFilingRelease(index,{...indexMeta,items:'5.02'},available),null);
 assert.equal(matchingFilingRelease({...index,companies:['Other']},indexMeta,available),null);
 console.log('Public evidence input, filing attachment, retry and alternate matching tests passed.');
+
+const { evidenceEvent, locateEventEvidence, sameEventAlternative, createEvidenceSearch } = await import('./event-evidence.mjs');
+const { runFullReview } = await import('./full-run.mjs');
+const { loadBusinessProfile } = await import('../news-filter-v3/business-profile.mjs');
+const profile=await loadBusinessProfile(new URL('../../config/luxshare-business-profile.json',import.meta.url));
+const discovered={id:'blocked-server',sourceId:'news',sourceUrl:'https://news.example/block',
+  publishedAt:'2026-11-30',title:'Acme signs a $1.5 billion agreement for the "Orion" AI server',companies:['Acme'],
+  summary:'Acme disclosed a $1.5 billion supply agreement.',originalLanguage:'en'};
+const factText='Acme signed a $1.5 billion supply agreement for the Orion AI server, including rack installation and data center assembly.';
+const wrongNumber=factText.replace('$1.5 billion','$1.8 billion');
+const wrongMilestone=factText.replace('signed','plans to sign');
+const wrongActor=factText.replace('Acme','Northstar');
+const wrongObject=factText.replace('Orion','Nova');
+const event=evidenceEvent(discovered,'',profile);
+assert.equal(event.stage,'contracted');
+assert.match(event.query,/Acme.*Orion.*1\.5 billion/u);
+for (const body of [wrongNumber,wrongMilestone,wrongActor,wrongObject,wrongObject+' '+wrongNumber]) {
+  assert.equal(locateEventEvidence(event,[body],profile),null);
+}
+assert.equal(evidenceEvent({...discovered,title:'Sponsored: '+discovered.title},'',profile),null);
+const publicUrl='https://wire.example/release/orion';
+const companyRelease={sourceId:'wire',sourceCategory:'official',publishedAt:'2026-11-30',sourceUrl:publicUrl,
+  title:'Orion manufacturing and contract details',bodyEvidence:['Definitions and background.',factText]};
+assert.equal(sameEventAlternative(discovered,event,[{...companyRelease,publishedAt:'2026-10-25'},companyRelease],profile)?.match.sourceParagraph,2);
+
+const calls=[];
+const wrongUrl='https://wire.example/release/other';
+const search=createEvidenceSearch({apiKey:'fixture-token',limit:3,allowedHosts:['wire.example'],fetchImpl:async (target,options)=>{
+  calls.push({target,headers:options.headers});
+  if (target.startsWith('https://api.search.brave.com/')) {
+    return Response.json({web:{results:[
+      {url:'https://unknown.example/wrong',description:factText},
+      {url:wrongUrl,description:factText},
+      {url:publicUrl,description:'This description is unrelated and must be ignored'}
+    ]}});
+  }
+  const paragraph=target===publicUrl?factText:wrongNumber;
+  return new Response('<meta property="article:published_time" content="2026-11-30T14:00:00Z"><article><p>'+paragraph+
+    '</p><p>The company separately describes its facilities, manufacturing background and implementation, including what teams do before each production cycle and how serial products are typically assembled.</p></article>',
+    {headers:{'content-type':'text/html'}});
+}});
+assert.equal(await createEvidenceSearch({apiKey:'fixture-token',limit:0,allowedHosts:[]}),null);
+const first=await search(discovered,event,profile);
+assert.equal(first.state,'matched');
+assert.equal(first.other.sourceUrl,publicUrl);
+assert.equal(first.checked,2);
+assert.equal(first.match.sentence,factText);
+assert.equal((await search(discovered,event,profile)).match.sentence,factText);
+assert.equal(calls.length,3);
+assert.equal(calls[0].headers['X-Subscription-Token'],'fixture-token');
+assert.ok(calls.slice(1).every(call=>!call.headers['X-Subscription-Token']));
+assert.ok(!calls.some(call=>call.target.includes('unknown.example')));
+
+const input={fresh:[discovered],previous:[],store:{fullIntake:{}},queue:{items:[]},bodies:{[discovered.id]:{reason:'request_failed'}},
+  alternatives:[companyRelease],profile,relatedSources:new Set(['news']),now,allowSupplements:false,
+  searchEvidence:async()=>assert.fail('An already collected release should avoid public search'),
+  request:async packet=>{
+    assert.deepEqual(packet.paragraphs,[{paragraph_id:'p1',text:factText}]);
+    return {finishReason:'STOP',modelOutput:{recommendation:'focus',facts:[{
+      subject:'Acme',object:'Orion',object_type:'AI server',change:'Signed a $1.5 billion supply agreement.',
+      kind:'procurement',status:'contracted',business_id:'',event_date:'',
+      citations:[{paragraph_id:'p1',role:'action',quote:factText}]
+    }]}};
+  }};
+const reviewed=await runFullReview(input);
+assert.equal(reviewed.summary.approved,1,JSON.stringify([reviewed.diagnostics,reviewed.evidenceRecoveries,reviewed.results]));
+assert.deepEqual(reviewed.evidenceRecoveries.map(row=>[row.result,row.method,row.discoveredUrl,row.alternateUrl,row.sourceParagraph,row.paragraphId]),
+  [['matched','collected',discovered.sourceUrl,publicUrl,2,'p1']]);
+const pinned=structuredClone(reviewed.articles[0]);
+const reprint={...discovered,id:'another-print',sourceUrl:'https://news.example/reprint'};
+const repeated=await runFullReview({...input,previous:reviewed.articles,fresh:[reprint],store:reviewed.store,
+  bodies:{[reprint.id]:{reason:'request_failed'}}});
+assert.equal(repeated.summary.approved,0);
+assert.equal(repeated.sourceStats.news.duplicateHistorical,1);
+assert.deepEqual(repeated.articles.find(article=>article.id===pinned.id),pinned);
+console.log('Same-event evidence, bounded search, and historical retention checks passed.');

@@ -5013,8 +5013,8 @@ async function main() {
     ]));
     const alternatives = observedArticles.filter(article=>article.evidenceAvailability==="full_text"
       && (article.sourceCategory==="official" || relatedSources.includes(article.sourceId) || chineseTrialSources.has(article.sourceId))
-      && !isConsumerStory(article)).map(({title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,_reviewOriginalUrls})=>({
-        title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,originalDisclosureUrl:_reviewOriginalUrls
+      && !isConsumerStory(article)).map(({title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,_reviewOriginalUrls,companies})=>({
+        title,publishedAt,sourceId,sourceUrl,bodyEvidence,sourceCategory,companies,originalDisclosureUrl:_reviewOriginalUrls
       }));
     await fs.writeFile(process.env.NEWS_FULL_REVIEW_BODIES,JSON.stringify({
       generatedAt:collectionLastUpdatedAt, relatedSources, articles:reviewBodies, alternatives,

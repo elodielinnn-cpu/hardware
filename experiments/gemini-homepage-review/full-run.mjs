@@ -2,6 +2,7 @@ import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
 import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, canSupplement, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
 import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure } from './evidence-input.mjs';
+import { evidenceEvent, locateEventEvidence, restrictEventEvidence, sameEventAlternative } from './event-evidence.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 const pending = new Set(['pending','needs_evidence','retry','budget']);
@@ -9,7 +10,7 @@ const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
+  searchEvidence, request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -73,6 +74,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   }
   const aliases = new Map();
   for (const article of alternatives) addAlternative(aliases,article);
+  const evidenceSearchHistory=new Map(Object.entries(store?.evidenceSearchHistory || {}).filter(([,entry])=>
+    Date.parse(entry.attemptedAt)>now.getTime()-3*86400000));
+  const evidenceRecoveries=[];
   let filingRequests=0;
   const sourceStats = {};
   const providedEvidence = new Set();
@@ -166,12 +170,32 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if (!body.length && ['request_failed','extraction_failed','evidence_insufficient'].includes(reason)) {
       const alternate = matchingAlternative({...article,originalDisclosureUrl:original},aliases);
-      if (alternate) {
+      const event=['request_failed','extraction_failed'].includes(reason) && article.sourceId!=='sec_edgar'
+        ? evidenceEvent(article,supplied.summary || cached?._reviewSourceSummary || q?.summary,profile) : null;
+      if (alternate && !event) {
         body = alternate.bodyEvidence;
         input = {kind:'alternate',url:alternate.sourceUrl,sourceId:alternate.sourceId,
           ...(alternate.originalDisclosureUrl?{originalDisclosureUrl:alternate.originalDisclosureUrl}:{})};
         usedFallback = true;
-      } else if (reason==='request_failed' && !(nextAttemptAt>now.toISOString())) {
+      } else if (event) {
+        const exact=alternate && locateEventEvidence(event,alternate.bodyEvidence,profile);
+        const local=exact ? {other:alternate,match:exact} : sameEventAlternative(article,event,alternatives,profile);
+        const remembered=evidenceSearchHistory.get(event.key);
+        const found=local || remembered || (searchEvidence && await searchEvidence(article,event,profile));
+        if (!local && !remembered && found?.attempted) {
+          evidenceSearchHistory.set(event.key,{...found,attemptedAt:now.toISOString()});
+        }
+        if (found?.other && found.match) {
+          ({body,input}=restrictEventEvidence(article,event,found.other,found.match,local?'collected':'search'));
+          usedFallback=true;
+        }
+        evidenceRecoveries.push({candidateId:id,sourceId:article.sourceId,discoveredUrl:article.sourceUrl,
+          trigger:reason,eventKey:event.key,result:input.eventEvidence?'matched':found?.state || 'not_found_in_collection',
+          method:input.eventEvidence?.method,alternateUrl:input.eventEvidence && input.url,
+          sourceParagraph:input.eventEvidence?.sourceParagraph,paragraphId:input.eventEvidence?.paragraphId,
+          linkAttempts:local || remembered ? 0 : found?.checked || 0,httpStatus:found?.httpStatus});
+      }
+      if (!body.length && reason==='request_failed' && !(nextAttemptAt>now.toISOString())) {
         const denied = /^(?:401|403)\b/u.test(q?.lastError || '');
         nextAttemptAt = new Date(now.getTime()+(denied?24:6)*3600000).toISOString();
       }
@@ -340,8 +364,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     .map(r=>[r.candidateId,r])).values()] : results;
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
   return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake,
+      evidenceSearchHistory:Object.fromEntries(evidenceSearchHistory),
       firstDiscovery:Object.fromEntries([...firstDiscovery].filter(([,entry])=>Date.parse(entry.lastSeenAt)>=now.getTime()-60*86400000))},
-    selected,results:finalResults,diagnostics,sourceStats,relay:relayReport,
+    selected,results:finalResults,diagnostics,sourceStats,evidenceRecoveries,relay:relayReport,
     summary:{selected:selected.filter(x=>x.attemptKind==='initial').length,completed:finalResults.filter(x=>x.status==='completed').length,
       failed:finalResults.filter(x=>x.status==='failed').length,supplements,deferred:diagnostics.filter(x=>x.state==='budget').length,
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,

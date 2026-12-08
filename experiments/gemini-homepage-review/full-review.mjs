@@ -37,7 +37,7 @@ const typeMap = {product_change:'product',engineering_result:'technology',adopti
   policy_or_supply_risk:'risk',customer_compliance:'risk'};
 const explicitForecast = /\b(?:forecasts?|predict(?:s|ed)|project(?:s|ed)|expects?|may|could)\b|预测|预计|预期|可能/iu;
 const comparison = /\b(?:measur\w+|benchmark\w*|compared|versus|reduced?|increased?|demonstrated|achieved|outperformed)\b|实测|对比|相比|实证|降低|提升|达到/iu;
-const signed = /\b(?:signed|secured|awarded)\b[^.!?]{0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|签(?:下|署|订)[^；。]{0,20}(?:供货|采购|供应)(?:协议|合同|长约)|获得订单|正式定点|中标/iu;
+const signed = /\b(?:signed|secured|awarded)\b(?:[^.!?]|\.(?=\d)){0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|签(?:下|署|订)[^；。]{0,20}(?:供货|采购|供应)(?:协议|合同|长约)|获得订单|正式定点|中标/iu;
 const orderCommitment = /\b(?:secured|received|booked|landed|won|accumulated)\b[^.!?]{0,105}\b(?:customer )?orders?\b|(?:已|累计)(?:总计)?(?:获得|获取|拿到|斩获|累[积積]|累计)[^。！？；;]{0,40}订单/iu;
 const impact = /\b(?:requires?|changes?|replaces?|reduces?|raises?|constrains?|improves?|increases?|drives?)\b|要求|改用|改变|替代|降低|推高|提升|影响/iu;
 const opinion = /\/opinions?\/|\/industry-views\//iu;
@@ -536,6 +536,11 @@ export function compareNewAdmission(candidate, existing, queue) {
     const prior = old.homepageQualityReview;
     const previous = old.unifiedTagging?.mainEvent;
     const priorResources = [old.sourceUrl,prior?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
+    const sameRescuedEvent=current?.evidenceSource?.eventEvidence?.key;
+    if (sameRescuedEvent && sameRescuedEvent===prior?.evidenceSource?.eventEvidence?.key
+      && Math.abs(Date.parse(candidate.publishedAt)-Date.parse(old.publishedAt))<=3*86400000) {
+      return {state:'duplicate',duplicateOf:old.sourceUrl};
+    }
     if (priorResources.some(url=>resourceUrls.includes(url))) return {state:'duplicate',duplicateOf:old.sourceUrl};
     if (current?.key && current.key===prior?.key) return {state:'duplicate',duplicateOf:old.sourceUrl};
     if (sameObject(previous) && milestones.has(current?.phase) && milestones.has(prior?.phase)

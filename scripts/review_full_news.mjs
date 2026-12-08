@@ -5,12 +5,14 @@ import { createReviewRelay, reviewProviders } from '../experiments/gemini-homepa
 import { openReviewQuota, reviewTimeBudget } from '../experiments/gemini-homepage-review/daily-quota.mjs';
 import { FULL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
 import { fetchFilingEvidence } from '../experiments/gemini-homepage-review/evidence-input.mjs';
+import { createEvidenceSearch } from '../experiments/gemini-homepage-review/event-evidence.mjs';
 import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mjs';
 
 const read = f=>fs.readFile(f,'utf8');
 const readJson = f=>read(f).then(JSON.parse);
 const outputDir = process.env.GEMINI_REVIEW_OUTPUT_DIR || 'outputs/gemini-homepage-review';
 const storePath = process.env.GEMINI_REVIEW_STORE_PATH || path.join(outputDir,'latest.json');
+const funnelPath = process.env.NEWS_FUNNEL_OUTPUT_PATH || 'outputs/news-source-funnel/latest.json';
 const [previousPath,bodyPath] = process.argv.slice(2);
 if (!previousPath || !bodyPath) throw new Error('Expected previous published snapshot and collected body bundle');
 function snapshot(source) {
@@ -21,19 +23,27 @@ function snapshot(source) {
   }
   return {metadata,articles};
 }
-const [fresh,previous,bodies,queue,store,profile,providers,prompt] = await Promise.all([
+const [fresh,previous,bodies,queue,store,profile,providers,prompt,funnel] = await Promise.all([
   read('real-data.js').then(snapshot),read(previousPath).then(snapshot),readJson(bodyPath),
   readJson(process.env.NEWS_V3_QUEUE_PATH || 'outputs/news-filter-v3/deferred-queue.json'),readJson(storePath),
   loadBusinessProfile(new URL('../config/luxshare-business-profile.json',import.meta.url)),
   readJson(new URL('../experiments/cloud-homepage-review-ab/providers.json',import.meta.url)),
-  read(new URL('../experiments/gemini-homepage-review/compact-review-prompt.txt',import.meta.url))
+  read(new URL('../experiments/gemini-homepage-review/compact-review-prompt.txt',import.meta.url)),readJson(funnelPath)
 ]);
 if (previous.metadata.homepageReviewMode!=='required' || bodies.generatedAt!==fresh.metadata.generatedAt
   || !Array.isArray(queue.items)) throw new Error('Review inputs do not match the collection run');
 
 const now = new Date();
+const allowedHosts = [...new Set([
+  ...funnel.sourceMetrics.flatMap(m=>m.feedUrls || []),
+  'https://www.businesswire.com','https://www.prnewswire.com','https://www.globenewswire.com'
+].flatMap(value=>{ try { return [new URL(value).hostname]; } catch { return []; } }).concat(
+  (process.env.NEWS_EVIDENCE_SEARCH_HOSTS || '').split(',').map(value=>value.trim()).filter(value=>/^[a-z0-9.-]+\.[a-z]{2,}$/iu.test(value))
+))];
+const searchEvidence=createEvidenceSearch({apiKey:process.env.BRAVE_SEARCH_API_KEY,
+  limit:Number(process.env.NEWS_EVIDENCE_SEARCH_LIMIT || 0),allowedHosts});
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
-  bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,
+  bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,searchEvidence,
   relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
     batching:process.env.NEWS_BATCH_REVIEW==='true',knownBusinessIds:profile.productsById,
     timeBudgetMs:reviewTimeBudget(process.env),
@@ -41,8 +51,6 @@ const outcome = await runFullReview({fresh:fresh.articles,previous:previous.arti
 });
 await fs.mkdir(outputDir,{recursive:true});
 const save = (file,value)=>fs.writeFile(file,JSON.stringify(value,null,2)+'\n');
-const funnelPath = process.env.NEWS_FUNNEL_OUTPUT_PATH || 'outputs/news-source-funnel/latest.json';
-const funnel = await readJson(funnelPath);
 const sourceReview = Object.fromEntries(funnel.sourceMetrics.map(m=>[m.sourceId,{
   discovered:m.rawParsed ?? 0,fullBody:0,sufficientSummary:0,sent:0,newApproved:0,
   firstDiscovered:0,newWithEvidence:0,newSent:0,newAdmitted:0,newHistoricalDuplicates:0,firstDiscoveredApproved:0,
@@ -66,7 +74,7 @@ const checkpointOnly = !outcome.summary.completed && (outcome.summary.deferred |
 const report = {version:FULL_REVIEW_VERSION,reviewProtocol:'compact-sentence-relay-v1',
   manifestStatus:checkpointOnly?'checkpoint':'ready',sourceGeneration:fresh.metadata,
   reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,providers:outcome.relay,results:outcome.results,
-  decisions:outcome.diagnostics,sourceReview,sourceReviewNotes};
+  decisions:outcome.diagnostics,evidenceRecoveries:outcome.evidenceRecoveries,sourceReview,sourceReviewNotes};
 await save(path.join(outputDir,'candidates.json'),{sourceGeneration:fresh.metadata,selected:outcome.selected});
 await save(path.join(outputDir,'run-result.json'),report);
 await save(storePath,outcome.store);
