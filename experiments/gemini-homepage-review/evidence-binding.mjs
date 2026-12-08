@@ -10,7 +10,9 @@ export const hasEntity = (text,value) => {
 };
 
 const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});
-const maskAbbreviations = text=>text.replace(/\b(?:co|inc|corp|ltd|plc|mr|mrs|ms|dr)\.(?=\s)/giu,value=>value.slice(0,-1)+'·');
+const maskAbbreviations = text=>text
+  .replace(/\b(?:co|inc|corp|ltd|plc|mr|mrs|ms|dr)\.(?=\s)/giu,value=>value.slice(0,-1)+'·')
+  .replace(/\b(?:N\.V\.|S\.A\.|U\.S\.)(?=\s)/gu,value=>value.replaceAll('.','·'));
 export function evidenceSentences(text) {
   return [...segmenter.segment(maskAbbreviations(text))]
     .map(part=>text.slice(part.index,part.index+part.segment.length).trim()).filter(Boolean);

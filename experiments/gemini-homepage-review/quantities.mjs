@@ -1,9 +1,9 @@
 const scales = {万:1e4,億:1e8,亿:1e8,thousand:1e3,million:1e6,billion:1e9,trillion:1e12};
-const pattern = /(?<qualifier>超过|超過|不超过|不超過|不低于|不低於|至少|至多|逾|超|约|約|近|at least\s+|at most\s+|more than\s+|over\s+|up to\s+|about\s+|approximately\s+)?\s*(?<prefix>US\$|\$|¥|CNY\s*|USD\s*|人民币\s*|人民幣\s*)?\s*(?<number>\d(?:[\d,]*\d)?(?:\.\d+)?|(?<implicit>[一二三四五六七八九十])?(?=[万亿億](?:元|美元|人民币|人民幣|韩元|韓元)))\s*(?<scale>[万亿億]|thousand\b|million\b|billion\b|trillion\b)?\s*(?<unit>个百分点|個百分點|percentage points?\b|percent\b|%|美元|人民币|人民幣|元|韩元|韓元|dollars?\b|yuan\b|CNY\b|USD\b|KRW\b|[kmg]?w\b|千瓦|兆瓦|吉瓦|瓦特?|months?\b|个月|個月|units?\b|台|套|片|件)?/giu;
+const pattern = /(?<qualifier>超过|超過|不超过|不超過|不低于|不低於|至少|至多|最高|保底|最低|逾|超|约|約|近|at least\s+|at most\s+|minimum (?:guarantee|commitment) of\s+|more than\s+|over\s+|up to\s+|about\s+|approximately\s+)?\s*(?<prefix>US\$|\$|¥|CNY\s*|USD\s*|人民币\s*|人民幣\s*)?\s*(?<number>\d(?:[\d,]*\d)?(?:\.\d+)?|(?<implicit>[一二三四五六七八九十])?(?=[万亿億](?:元|美元|人民币|人民幣|韩元|韓元)))\s*(?<scale>[万亿億]|thousand\b|million\b|billion\b|trillion\b)?\s*(?<unit>个百分点|個百分點|percentage points?\b|percent\b|%|美元|人民币|人民幣|元|韩元|韓元|(?:u\.?s\.?\s+)?dollars?\b|yuan\b|CNY\b|USD\b|KRW\b|[kmg]?w\b|千瓦|兆瓦|吉瓦|瓦特?|months?\b|个月|個月|units?\b|台|套|片|件)?/giu;
 const qualifiers = {
   超过:'gt',超過:'gt',逾:'gt',超:'gt','more than':'gt',over:'gt',
-  不超过:'le',不超過:'le',至多:'le','at most':'le','up to':'le',
-  不低于:'ge',不低於:'ge',至少:'ge','at least':'ge',
+  不超过:'le',不超過:'le',至多:'le',最高:'le','at most':'le','up to':'le',
+  不低于:'ge',不低於:'ge',至少:'ge',保底:'ge',最低:'ge','at least':'ge','minimum guarantee of':'ge','minimum commitment of':'ge',
   约:'approx',約:'approx',近:'approx',about:'approx',approximately:'approx'
 };
 const units = {
@@ -21,7 +21,7 @@ export function evidenceQuantities(text) {
     if (!g.prefix && !g.unit && !g.scale) return [];
     const implicit = g.implicit ? '一二三四五六七八九十'.indexOf(g.implicit)+1 : 1;
     const number = g.number && !g.implicit ? Number(g.number.replaceAll(',','')) : implicit;
-    const rawUnit = (g.unit || g.prefix || '').trim().toLowerCase();
+    const rawUnit = (g.unit || g.prefix || '').trim().toLowerCase().replace(/^u\.?s\.?\s+dollars?$/u,'usd');
     const power = powerUnits[rawUnit];
     const amount = Number((number*(scales[g.scale?.toLowerCase()] || 1)*(power || 1)).toPrecision(14));
     const unit = (power?'w':units[rawUnit]) || rawUnit || 'scaled_count';
@@ -30,7 +30,9 @@ export function evidenceQuantities(text) {
   });
 }
 
-export function supportsQuantities(claim,evidence) {
+export const isCurrency = quantity => ['usd','yuan','krw'].includes(quantity.unit);
+
+export function supportsQuantities(claim,evidence,select = ()=>true) {
   const amounts = evidence.flatMap(evidenceQuantities);
-  return evidenceQuantities(claim).every(a=>amounts.some(b=>a.amount===b.amount && a.unit===b.unit && a.qualifier===b.qualifier));
+  return evidenceQuantities(claim).filter(select).every(a=>amounts.some(b=>a.amount===b.amount && a.unit===b.unit && a.qualifier===b.qualifier));
 }

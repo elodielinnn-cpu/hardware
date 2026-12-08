@@ -170,6 +170,50 @@ assert.ok(!supportsQuantities('2.5 billion yuan', ['2.5亿元']));
 assert.ok(!supportsQuantities('100 million yuan', ['超亿元']));
 assert.ok(!supportsQuantities('20%', ['约20%']));
 assert.ok(!supportsQuantities('20 months', ['20%']));
+assert.ok(supportsQuantities('2.2 billion US dollars',['22 亿美元']));
+assert.ok(supportsQuantities('a minimum guarantee of 2.2 billion U.S. dollars',['保底22亿美元']));
+assert.ok(supportsQuantities('up to 2.2 billion US dollars',['最高22亿美元']));
+assert.ok(!supportsQuantities('about 2.2 billion US dollars',['保底22亿美元']));
+assert.ok(!supportsQuantities('at least 2.2 billion US dollars',['最高22亿美元']));
+assert.ok(!supportsQuantities('2.2 billion US dollars',['22亿元人民币']));
+
+const danubeDeal='丹河签下四年长期供货协议，合计保底22亿美元订单，供应800G光模块与激光二极管；客户远期需求预计超过100亿美元。';
+const danubeFact={subject:'丹河',object:'800G光模块与激光二极管',kind:'procurement',object_type:'',business_id:'',
+  change:'Signed a supply agreement with a minimum guarantee of 2.2 billion US dollars.',status:'contracted'};
+assert.equal(evaluate(a,danubeDeal,danubeFact).proof?.phase,'contracted');
+assert.equal(evaluate(a,danubeDeal,{...danubeFact,change:'An agreement worth more than 10 billion US dollars.'}).reason,'unverified_fact_quantity');
+assert.equal(evaluate(a,danubeDeal,{...danubeFact,change:'800G光模块订单保底22亿美元。'}).reason,'unverified_fact_quantity');
+assert.equal(evaluate(a,agreement+' '+splitAmounts,{...bundledOrder,change:'about $700 million in 800G transceivers.'},agreement).reason,'unverified_fact_quantity');
+assert.equal(evaluate(a,agreement+' '+splitAmounts,{...bundledOrder,change:'about $1.5 billion in 800G transceivers.'},agreement).state,'eligible');
+
+const companyDisclosure={...a,sourceCategory:'official'};
+const signedPurchase='Ridge Automotive N.V. has entered into an agreement to acquire North Cable.';
+const purchaseClosing='The completion of the transaction remains subject to customary closing conditions.';
+const purchaseImpact='The acquisition expands design and validation of automotive wire harnesses for electric vehicles.';
+const acquisition={kind:'operating_change',recommendation:'focus',subject:'Ridge Automotive',object:'North Cable',object_type:'',
+  change:'Signed an agreement to acquire North Cable.',status:'in_use',business_id:'',
+  citations:[citation('action',signedPurchase),citation('status',purchaseClosing,'p2'),citation('downstream',purchaseImpact,'p3')]};
+const acquisitionDecision=validateFullDecision(companyDisclosure,makeFullPacket(companyDisclosure,[signedPurchase,purchaseClosing,purchaseImpact],profile,new Set(['specialist'])),
+  outputFor(signedPurchase,acquisition),profile);
+assert.equal(acquisitionDecision.proof?.tier,'observation');
+assert.equal(acquisitionDecision.proof?.phase,'contracted');
+assert.ok(acquisitionDecision.event.evidence.includes(purchaseClosing));
+assert.equal(evaluate(companyDisclosure,signedPurchase,{...acquisition,citations:[citation('action',signedPurchase)]}).reason,'operating_change_business_impact_unverified');
+const proposed='Ridge Automotive plans to enter into an agreement to acquire North Cable.';
+assert.notEqual(evaluate(companyDisclosure,proposed,{...acquisition,citations:[citation('action',proposed)]}).state,'eligible');
+const nonBindingDeal='Ridge Automotive signed a non-binding agreement to acquire North Cable and expand development of automotive wire harnesses for electric vehicles.';
+assert.notEqual(evaluate(companyDisclosure,nonBindingDeal,{...acquisition,citations:[citation('action',nonBindingDeal)]}).state,'eligible');
+
+const actualPivot='Ridge Automotive reassigned the Nova engineering team to expand automotive wire harness validation for electric vehicles.';
+const pivot={...acquisition,object:'Nova',change:'Reassigned the Nova engineering team.',status:'shipped',citations:[citation('action',actualPivot)]};
+assert.equal(evaluate(companyDisclosure,actualPivot,pivot).proof?.phase,'resources_reallocated');
+assert.equal(evaluate(companyDisclosure,actualPivot,{...pivot,change:'Discontinued Nova.'}).reason,'operating_change_overstated');
+for (const intention of [
+  'Ridge Automotive plans to shift the Nova engineering team to expand automotive wire harness validation for electric vehicles.',
+  'Ridge Automotive announced a renewed focus on Nova and its electric vehicle strategy.'
+]) {
+  assert.notEqual(evaluate(companyDisclosure,intention,{...pivot,citations:[citation('action',intention)]}).state,'eligible');
+}
 const study = 'Supply Monitor predicts that the server DRAM supply shortfall will reach approximately 20% in 2027.';
 const finding = outputFor(study,{recommendation:'focus',subject:'Supply Monitor',object:'server DRAM',object_type:'memory',
   kind:'market_shift',business_id:'dram_memory',citations:[citation('value',study)]});
