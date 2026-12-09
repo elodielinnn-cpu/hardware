@@ -1,0 +1,242 @@
+{
+  "runId": 48068456466,
+  "baselineCommit": "1bedb54",
+  "method": "取证与正式送审文本组装离线回放。替代来源池使用该 ZIP 中 289 条带正文的队列快照。ZIP 未保存全量临时采集池。另注入上一轮保存、已核验的 Koç 官方公告作为正例。未查询搜索接口或调用模型。",
+  "DCD": {
+    "attemptsReturning403InOriginalRun": 16,
+    "legacyCachedMatches": 0,
+    "sameEventCachedMatches": 0,
+    "skippedByEventSignature": 15,
+    "positiveControlsReadyForReview": 1,
+    "actualModelSubmissionsInReplay": 0,
+    "items": [
+      {
+        "title": "An introduction to 800VDC in the data center",
+        "url": "https://www.datacenterdynamics.com/en/analysis/800vdc-power-data-center/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Building the intelligent data center",
+        "url": "https://www.datacenterdynamics.com/en/whitepapers/building-the-intelligent-data-center/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Solidigm cancels planned $45bn memory chip fab in Marcy, New York",
+        "url": "https://www.datacenterdynamics.com/en/news/solidigm-cancels-planned-45bn-memory-chip-fab-in-marcy-new-york/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "NTT Data turns to debt and equity markets to fund data center projects",
+        "url": "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Total data center integrity in the AI era",
+        "url": "https://www.datacenterdynamics.com/en/opinions/total-data-center-integrity-in-the-ai-era/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Anthropic is recruiting data center community engagement managers across Australia, Canada, and the US",
+        "url": "https://www.datacenterdynamics.com/en/news/anthropic-is-recruiting-data-center-community-engagement-managers-across-australia-canada-and-the-us/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Koç to acquire majority stake in data center cooling company Güntner",
+        "url": "https://www.datacenterdynamics.com/en/news/ko%C3%A7-to-acquire-majority-stake-in-data-center-cooling-company-g%C3%BCntner/",
+        "original403": true,
+        "event": {
+          "actor": "Koç",
+          "object": "Güntner",
+          "stage": "pending_acquisition"
+        },
+        "control": "https://www.koc.com.tr/media-center/latest-news/2026/agreement-to-acquire-a-majority-stake-in-guntner-group",
+        "proof": {
+          "alternateUrl": "https://www.koc.com.tr/media-center/latest-news/2026/agreement-to-acquire-a-majority-stake-in-guntner-group",
+          "sourceParagraph": 3,
+          "context": {
+            "sourceParagraph": 4,
+            "paragraphId": "p2"
+          },
+          "stage": "contracted",
+          "packet": [
+            "p1",
+            "p2"
+          ]
+        },
+        "cacheStatus": "eligible_no_match",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": true
+      },
+      {
+        "title": "Nebius adds ex-Vantage duo to data center leadership team",
+        "url": "https://www.datacenterdynamics.com/en/news/nebius-adds-ex-vantage-duo-to-data-center-leadership-team/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Sponsored: Steam power reliably supports data center power needs",
+        "url": "https://www.datacenterdynamics.com/en/opinions/steam-power-reliably-supports-data-center-power-needs/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Verizon snaps up Fidium for $6.5bn in fiber push, also secures $1.5bn deal to buy Array's C-Band spectrum",
+        "url": "https://www.datacenterdynamics.com/en/news/verizon-snaps-up-fidium-for-65bn-in-fiber-push-also-secures-15bn-deal-to-buy-arrays-c-band-spectrum/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Core AI Holdings forms JV with Radiant Space on plasma powered orbital data centers",
+        "url": "https://www.datacenterdynamics.com/en/news/core-ai-holdings-forms-jv-with-radiant-space-on-plasma-powered-orbital-data-centers/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Oxbridge Re targets 30MW of US data center power capacity in 2027",
+        "url": "https://www.datacenterdynamics.com/en/news/oxbridge-re-targets-30mw-of-us-data-center-power-capacity-in-2027/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Norwegian state administrator voids planning permit for GreenScale's €2.4bn Tonstad data center",
+        "url": "https://www.datacenterdynamics.com/en/news/norwegian-state-administrator-voids-environmental-permit-for-greenscales-24bn-tonstad-data-center/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "Verizon pairs with Boldyn to bolster New York's 5G subway coverage",
+        "url": "https://www.datacenterdynamics.com/en/news/verizon-pairs-with-boldyn-to-bolster-new-yorks-5g-subway-coverage/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "CloudPe launches cloud region in Noida, India",
+        "url": "https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      },
+      {
+        "title": "US bars RETN from transit, peering, and data center interconnections",
+        "url": "https://www.datacenterdynamics.com/en/news/us-bars-retn-from-transit-peering-and-data-center-interconnections/",
+        "original403": true,
+        "event": null,
+        "control": null,
+        "cacheStatus": "no_supported_event_signature",
+        "baselineMatched": false,
+        "readyWithAddedPositiveControl": false
+      }
+    ]
+  },
+  "36kr": {
+    "originalBodyRequests": 24,
+    "originalBodyRequestFailures": 0,
+    "originalExtractionInsufficient": 24,
+    "includedInDcdReplay": false
+  },
+  "admissionFixtures": [
+    {
+      "candidateId": "v3_ab9b435d2df67fb7e6c5",
+      "name": "ST 与 PICadvanced 签约收购",
+      "inputHashVerified": true,
+      "baseline": "operating_change_business_impact_unverified",
+      "impactInSubmittedText": "p2",
+      "originalModelCitationParagraphs": [
+        "p1"
+      ],
+      "manualAddingCitationUnderBaseline": "operating_change_business_impact_unverified",
+      "revisedDecisionWithOriginalResponse": "eligible",
+      "proof": {
+        "action": "p1",
+        "impact": "p2",
+        "phase": "contracted"
+      },
+      "nextGate": "observation_limit"
+    },
+    {
+      "candidateId": "v3_6be05b2cee552b406cde",
+      "name": "杰普特战略合作协议",
+      "inputHashVerified": true,
+      "baseline": "missing_object_evidence",
+      "action": "p1 sentence 1",
+      "productAndForecast": "p1 sentence 2",
+      "revisedDecisionWithOriginalResponse": "eligible",
+      "phase": "contracted",
+      "forecast": {
+        "amount": 500000000,
+        "currency": "USD",
+        "year": 2027
+      },
+      "negativeControl": "forecast_amount_overstated",
+      "nextGate": "observation_limit"
+    }
+  ],
+  "publicationReplay": {
+    "previousCards": 17,
+    "observationSlotsAlreadyOccupied": 3,
+    "automaticallyEligibleWithSavedResponses": 2,
+    "newPublishableAfterDedupAndObservationLimit": 0,
+    "changedHistoricalCards": 0
+  }
+}

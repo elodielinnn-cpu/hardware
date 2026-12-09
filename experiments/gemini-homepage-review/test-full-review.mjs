@@ -198,11 +198,38 @@ const acquisitionDecision=validateFullDecision(companyDisclosure,makeFullPacket(
 assert.equal(acquisitionDecision.proof?.tier,'observation');
 assert.equal(acquisitionDecision.proof?.phase,'contracted');
 assert.ok(acquisitionDecision.event.evidence.includes(purchaseClosing));
+const localImpact='Ridge Automotive said the acquisition improves wire harness design.';
+const quotedAgreement='岚河科技（Ridge）宣布已签署协议收购 North Cable。该交易尚待交割。';
+const sourceAttribution='Ridge表示，此次收购扩展了电动汽车线束设计和验证能力。';
+const mediaAcquisition={...acquisition,subject:'岚河科技',change:'已签署协议收购 North Cable。',citations:[citation('action',quotedAgreement.split('。')[0]+'。')]};
+const assessAcquisition=paragraphs=>validateFullDecision(a,makeFullPacket(a,paragraphs,profile,new Set(['specialist'])),
+  outputFor(quotedAgreement,mediaAcquisition),profile);
+assert.equal(assessAcquisition([quotedAgreement,sourceAttribution]).proof?.citations.find(c=>c.role==='downstream')?.paragraph_id,'p2');
+assert.notEqual(assessAcquisition([quotedAgreement,sourceAttribution.replace('Ridge','Other')]).state,'eligible');
+assert.notEqual(assessAcquisition([quotedAgreement,localImpact,sourceAttribution]).state,'eligible');
 assert.equal(evaluate(companyDisclosure,signedPurchase,{...acquisition,citations:[citation('action',signedPurchase)]}).reason,'operating_change_business_impact_unverified');
 const proposed='Ridge Automotive plans to enter into an agreement to acquire North Cable.';
 assert.notEqual(evaluate(companyDisclosure,proposed,{...acquisition,citations:[citation('action',proposed)]}).state,'eligible');
 const nonBindingDeal='Ridge Automotive signed a non-binding agreement to acquire North Cable and expand development of automotive wire harnesses for electric vehicles.';
 assert.notEqual(evaluate(companyDisclosure,nonBindingDeal,{...acquisition,citations:[citation('action',nonBindingDeal)]}).state,'eligible');
+
+const frameworkAction='远岭与北美数据通信客户签订《战略合作协议》。';
+const productForecast='协议约定，2027年度客户预计采购高速连接器相关产品，需求预测金额为5亿美元。';
+const demandFact={subject:'远岭',object:'高速连接器相关产品',object_type:'高速连接器',kind:'procurement',status:'contracted',business_id:'',
+  change:'已签协议，2027年度预计需求金额5亿美元。',citations:[citation('action',frameworkAction),citation('object',productForecast)]};
+const demandPacket=makeFullPacket(a,[frameworkAction+productForecast],profile,new Set(['specialist']));
+const confirmedDemand=validateFullDecision(a,demandPacket,outputFor(frameworkAction,demandFact),profile);
+assert.equal(confirmedDemand.proof?.tier,'observation');
+assert.equal(confirmedDemand.proof?.phase,'contracted');
+assert.equal(confirmedDemand.proof?.demandForecast.amounts[0].amount,500000000);
+assert.equal(validateFullDecision(a,demandPacket,outputFor(frameworkAction,{...demandFact,
+  change:'签下5亿美元订单，预计明年开始交付。'}),profile).reason,'forecast_amount_overstated');
+const secondAgreement=makeFullPacket(a,[frameworkAction+'另一家公司另行签署新的协议。'+productForecast],profile,new Set(['specialist']));
+assert.equal(validateFullDecision(a,secondAgreement,outputFor(frameworkAction,demandFact),profile).reason,'missing_object_evidence');
+const vagueEstimate='协议约定，2027年度客户预计采购高速连接器相关产品，具体规模未披露。';
+const vaguePacket=makeFullPacket(a,[frameworkAction+vagueEstimate],profile,new Set(['specialist']));
+assert.notEqual(validateFullDecision(a,vaguePacket,outputFor(frameworkAction,{...demandFact,change:'预计客户采购。',
+  citations:[citation('action',frameworkAction),citation('object',vagueEstimate)]}),profile).state,'eligible');
 
 const actualPivot='Ridge Automotive reassigned the Nova engineering team to expand automotive wire harness validation for electric vehicles.';
 const pivot={...acquisition,object:'Nova',change:'Reassigned the Nova engineering team.',status:'shipped',citations:[citation('action',actualPivot)]};

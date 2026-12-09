@@ -4,7 +4,7 @@ import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 import { hideDuplicateHomepageEvents } from '../news-filter-v3/news-filter-v3.mjs';
 import { hideDuplicateHomepageBodies } from '../news-filter-v3/body-dedupe.mjs';
 import { factStage, isSponsored } from '../news-event-shadow/compact-facts.mjs';
-import { citationSentence, entityText, evidenceSentences, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
+import { citationSentence, entityText, evidenceSentences, followingSentences, hasEntity, issuerAttribution, referencesAction, signedAttribution } from './evidence-binding.mjs';
 import { evidenceQuantities, isCurrency, supportsQuantities } from './quantities.mjs';
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
@@ -38,6 +38,8 @@ const typeMap = {product_change:'product',engineering_result:'technology',adopti
 const explicitForecast = /\b(?:forecasts?|predict(?:s|ed)|project(?:s|ed)|expects?|may|could)\b|预测|预计|预期|可能/iu;
 const comparison = /\b(?:measur\w+|benchmark\w*|compared|versus|reduced?|increased?|demonstrated|achieved|outperformed)\b|实测|对比|相比|实证|降低|提升|达到/iu;
 const signed = /\b(?:signed|secured|awarded)\b(?:[^.!?]|\.(?=\d)){0,95}\b(?:contracts?|orders?|agreements?)\b|签署采购|签订合同|签(?:下|署|订)[^；。]{0,20}(?:供货|采购|供应)(?:协议|合同|长约)|获得订单|正式定点|中标/iu;
+const signedFramework = /\b(?:signed|entered into)\b[^.!?]{0,60}\b(?:strategic cooperation|framework) agreement\b|签(?:署|订|下)[^。；]{0,18}(?:战略合作|框架)协议/iu;
+const demandScope = /\b(?:data communications?|datacom|optical interconnects?)\b|数据通信|光连接|光互连/iu;
 const orderCommitment = /\b(?:secured|received|booked|landed|won|accumulated)\b[^.!?]{0,105}\b(?:customer )?orders?\b|(?:已|累计)(?:总计)?(?:获得|获取|拿到|斩获|累[积積]|累计)[^。！？；;]{0,40}订单/iu;
 const impact = /\b(?:requires?|changes?|replaces?|reduces?|raises?|constrains?|improves?|increases?|drives?)\b|要求|改用|改变|替代|降低|推高|提升|影响/iu;
 const opinion = /\/opinions?\/|\/industry-views\//iu;
@@ -198,10 +200,11 @@ function operationalEvidence(packet, article, fact, located, profile) {
         || (acquisition && (nonBinding.test(text) || (!official && !/\b(?:announced|disclosed)\b|宣布|公告/iu.test(text))))) continue;
       if (reallocation && !acquisition && !official && !attributed.length) continue;
       const action={...citation,quote};
-      const scope=[action,...located.filter(c=>c.role==='downstream' || attributed.includes(c))].find(c=>{
+      const nearby=acquisition ? followingSentences(action,packet.paragraphs).filter(c=>referencesAction(action,c)) : [];
+      const scope=[action,...located.filter(c=>c.role==='downstream' || attributed.includes(c)),...nearby].find(c=>{
         const text=businessLanguage(c.quote);
         const sameChange=c===action || (acquisition
-          ? includes(c.quote,fact.object) && scopeAction.test(text)
+          ? referencesAction(action,c) || includes(c.quote,fact.object) && scopeAction.test(text)
             || official && /^(?:the|this) acquisition\b|^(?:本次|此次|该项)收购/iu.test(text)
               && Number(c.paragraph_id.slice(1))-Number(action.paragraph_id.slice(1))<=2
               && Number(c.paragraph_id.slice(1))>Number(action.paragraph_id.slice(1))
@@ -353,7 +356,19 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     }
   }
   if (kind==='collaboration' && !cooperation.test(actionText)) return reject('collaboration_not_supported');
-  if (kind==='procurement' && !lease && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
+  const framework = kind==='procurement' && actions.find(c=>signedFramework.test(businessLanguage(c.quote))
+    && includes(c.quote,fact.subject) && !pendingChange.test(businessLanguage(c.quote).slice(0,businessLanguage(c.quote).search(signedFramework))));
+  const forecastSource = framework && explicitObjects.find(c=>referencesAction(framework,c) && provesObject(c.quote)
+    && explicitForecast.test(businessLanguage(c.quote)) && observations.test(businessLanguage(c.quote))
+    && marketTime.test(businessLanguage(c.quote))
+    && evidenceQuantities(c.quote).some(q=>isCurrency(q) || ['unit','set','piece','item'].includes(q.unit))
+    && [framework.quote,c.quote].some(quote=>application.test(businessLanguage(quote)) || demandScope.test(businessLanguage(quote))));
+  if (kind==='procurement' && !lease && !forecastSource && !signed.test(actionText) && !observations.test(actionText)) return reject('procurement_not_supported');
+  const monetaryClaims=forecastSource ? describedChange.split(/[。；;]|[,，](?!\d)/u)
+    .filter(clause=>evidenceQuantities(clause).some(isCurrency)) : [];
+  if (monetaryClaims.some(clause=>!explicitForecast.test(clause) || !supportsQuantities(clause,[forecastSource.quote],isCurrency))) {
+    return reject('forecast_amount_overstated');
+  }
   if (operational && !operational.scope) return reject('operating_change_business_impact_unverified');
   if (operational?.phase==='resources_reallocated' && /\b(?:discontinued|abandoned|terminated|shut down)\b|终止|放弃|取消/iu.test(describedChange)
     && !/\b(?:discontinued|abandoned|terminated|shut down)\b|终止|放弃|取消/iu.test(actionText)) return reject('operating_change_overstated');
@@ -404,18 +419,18 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const statusPhases = c=>[phaseFor(c.quote)];
   const statusStages = status.flatMap(statusPhases)
     .filter(stage=>compliance || stage!=='announced' || availability.test(status.map(c=>c.quote).join(' ')) || mainStages.includes('announced'));
-  const phase = readyDesign ? 'validated' : lease || committedOrder ? 'contracted' : facilityBuild ? 'construction_started' : operational ? operational.phase
+  const phase = readyDesign ? 'validated' : lease || committedOrder || forecastSource ? 'contracted' : facilityBuild ? 'construction_started' : operational ? operational.phase
     : stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
       : mainStages.find(stage=>stageMap[stage]) || 'unknown';
   const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
   if (product?.productId==='server_complete_assembly' || objectEvidence.shared.length) {
-    if (kind==='procurement' && !committedOrder) return {...reject('procurement_not_supported'),verified};
+    if (kind==='procurement' && !committedOrder && !forecastSource) return {...reject('procurement_not_supported'),verified};
     if (kind==='adoption_or_delivery' && ![...actions,...status].some(c=>evidenceSentences(c.quote).some(sentence=>
       provesObject(sentence) && ['shipped','in_use','in_production'].includes(phaseFor(sentence)) && phaseFor(sentence)===phase))) {
       return {...reject('delivery_stage_unverified'),verified};
     }
   }
-  const indirectAction=lease || facilityBuild || segment || operational?.scope;
+  const indirectAction=lease || facilityBuild || segment || operational?.scope || forecastSource;
   if (market || compliance || indirectAction) tier='observation';
   if (compliance && (phase==='unknown' || (!product && !downstream))) {
     return {...reject(phase==='unknown'?'customer_condition_stage_unverified':'customer_condition_business_impact_unverified'),verified};
@@ -447,7 +462,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const productValues=new Map(items.flatMap(item=>item.amounts.map(amount=>[amount.sentence,
     {quote:amount.sentence,paragraph_id:amount.paragraph_id,role:'value'}])));
   const event = {eventType:typeMap[kind],actor:fact.subject,object:fact.object,stage,
-    evidence:[...new Set([...actions.map(c=>c.quote),...productValues.keys(),...(operational?.closing?[operational.closing.quote]:[])])].join(' '),domains,id:'full-text'};
+    evidence:[...new Set([...actions.map(c=>c.quote),...productValues.keys(),...(operational?.closing?[operational.closing.quote]:[]),
+      ...(forecastSource?[forecastSource.quote]:[])])].join(' '),domains,id:'full-text'};
   const keyObject = items.length ? items.map(item=>normalizeText(item.object)).sort().join(' + ') : normalizeText(fact.object);
   const key = [fact.subject,keyObject,kind,phase,date].map(normalizeText).join('|');
   const used = [...new Set([...core,...productValues.values(),...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),
@@ -455,6 +471,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const proof = {version:FULL_REVIEW_VERSION,tier,bodyHash:hash,businessId:product?.productId || '',
     evidenceSource:packet.evidenceSource,citations:used,change:event.evidence,key,date,phase,kind};
   if (operational) proof.operationalMilestone=operational.phase;
+  if (forecastSource) proof.demandForecast={paragraph_id:forecastSource.paragraph_id,quote:forecastSource.quote,
+    amounts:evidenceQuantities(forecastSource.quote).filter(isCurrency)};
   if (committedOrder && items.length) proof.procurementItems=items.map(item=>({...item,amounts:item.amounts.map(({sentence,...amount})=>amount)}));
   return {state:'eligible',event,proof,verified};
 }
@@ -462,7 +480,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
 export const canSupplement = reason => ['mixed_milestones','missing_action_evidence','missing_subject_evidence','missing_object_evidence',
   'missing_market_conclusion_evidence','missing_market_time_scope','unverified_fact_quantity','delivery_stage_unverified',
   'customer_scope_unverified','customer_condition_stage_unverified','customer_condition_obligation_unverified','customer_condition_business_impact_unverified',
-  'object_business_unmapped','observation_conditions_not_met','operating_change_business_impact_unverified','operating_change_overstated'].includes(reason);
+  'object_business_unmapped','observation_conditions_not_met','operating_change_business_impact_unverified','operating_change_overstated',
+  'forecast_amount_overstated'].includes(reason);
 
 export function validateFullDecision(article,prepared,output,profile) {
   if (!output || !reviewTiers.includes(output.recommendation) || !Array.isArray(output.facts) || output.facts.length>3) {
