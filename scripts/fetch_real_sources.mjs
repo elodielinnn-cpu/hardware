@@ -2788,7 +2788,7 @@ async function createEditorialArticle(sourceConfig, item, { fetchDetail = true, 
     article,
     detailOutcome: detailFetchError
       ? { status: "failed", error: sanitizeDiagnosticError(detailFetchError) }
-      : { status: "completed", detailAttempted }
+      : { status: "completed", detailAttempted, evidenceFailure: bodyEvidence.length ? "" : inputFailure("",detailAttempted) }
   };
 }
 

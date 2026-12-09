@@ -70,6 +70,7 @@ export function recordDeferredOutcomes(queue, outcomes, now = new Date().toISOSt
         completedAt: now,
         lastAttemptAt: now,
         lastError: "",
+        evidenceFailure: outcome.evidenceFailure || "",
         articleSnapshotVersion: outcome.articleSnapshotVersion || (outcome.articleSnapshot ? null : item.articleSnapshotVersion || null),
         articleSnapshot: outcome.articleSnapshot || item.articleSnapshot || null
       });
@@ -81,6 +82,7 @@ export function recordDeferredOutcomes(queue, outcomes, now = new Date().toISOSt
       attempts,
       lastAttemptAt: now,
       status: attempts >= MAX_AUTO_ATTEMPTS ? "manual_review" : "pending",
+      evidenceFailure: "request_failed",
       lastError: String(outcome.error || "detail_fetch_failed").slice(0, 300)
     });
   }

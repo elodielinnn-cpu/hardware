@@ -1,16 +1,18 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
 import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, canSupplement, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
-import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure } from './evidence-input.mjs';
-import { evidenceEvent, locateEventEvidence, restrictEventEvidence, sameEventAlternative } from './event-evidence.mjs';
+import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure, publicSummary as cleanPublicSummary } from './evidence-input.mjs';
+import { evidenceEvent, hasRecoveryScope, locateEventEvidence, restrictEventEvidence, sameEventAlternative } from './event-evidence.mjs';
+import { clean } from '../news-screening/extract.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 const pending = new Set(['pending','needs_evidence','retry','budget']);
 const retryCooling = (entry,now) => entry?.nextAttemptAt>now.toISOString();
 const slug = article => canonicalUrl(article.sourceUrl) || candidateIdentity(article);
+const detailFailure = item => item?.evidenceFailure || (item?.lastError ? 'request_failed' : '');
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  searchEvidence, request, relay, allowSupplements = true, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
+  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -71,6 +73,20 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   const batch = new Map(fresh.map(a=>[candidateIdentity(a),a]));
   for (const [id,state] of ledger) {
     if (pending.has(state.state) && state.article && !batch.has(id)) batch.set(id,state.article);
+  }
+  const intakeUrls = new Set([...batch.values()].map(slug));
+  for (const item of queue.items) {
+    const url = canonicalUrl(item.url);
+    if (!url || !item.title || !item.candidateId || !item.sourceId || !articleInWindow(item,now)
+      || !detailFailure(item) || intakeUrls.has(url) || batch.has(item.candidateId)) continue;
+    intakeUrls.add(url);
+    const originalLanguage=/\p{Script=Han}/u.test(item.title)?'zh':'en';
+    batch.set(item.candidateId,{id:item.id || item.candidateId,title:item.title,sourceId:item.sourceId,
+      sourceUrl:item.url,publishedAt:item.publishedAt,originalLanguage,summary:clean(item.summary),
+      titleZh:originalLanguage==='zh'?item.title:'',titleEn:originalLanguage==='en'?item.title:'',
+      v3Audit:{candidateId:item.candidateId,profileVersion:profile.profile.profileVersion,profileHash:profile.profileHash,
+        evidenceSufficiency:'insufficient',eventStagesDetected:['unknown'],reasonCodes:['deferred_detail_evidence'],
+        articleSubjects:[],relatedLuxshareProducts:[]}});
   }
   const aliases = new Map();
   for (const article of alternatives) addAlternative(aliases,article);
@@ -142,10 +158,12 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
         usedFallback=true;
       }
     }
-    let reason = body.length ? '' : q?.lastError ? 'request_failed' : supplied.reason || (cached?'extraction_failed':'evidence_insufficient');
+    const collectionFailure = detailFailure(q);
+    const publicSummary = supplied.summary || cached?._reviewSourceSummary || cleanPublicSummary(article.title,q?.summary);
+    let reason = body.length ? '' : supplied.reason || collectionFailure || (cached?'extraction_failed':'evidence_insufficient');
     let nextAttemptAt = previousEntry?.nextAttemptAt;
     let httpStatus = previousEntry?.httpStatus;
-    if (!body.length && retryCooling(previousEntry,now)) reason = previousEntry.reason;
+    if (!body.length && !collectionFailure && retryCooling(previousEntry,now)) reason = previousEntry.reason;
     if (!body.length && article.sourceId==='sec_edgar') {
       stats.filingIndexesSeen++;
       reason = 'index_only';
@@ -168,11 +186,20 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
         } else if (reason==='index_only') { stats.filingDeferred++; }
       }
     }
-    if (!body.length && ['request_failed','extraction_failed','evidence_insufficient'].includes(reason)) {
+    let recoveryReason;
+    const recoveryEvent = !body.length && ['request_failed','extraction_failed'].includes(reason) && article.sourceId!=='sec_edgar'
+      ? evidenceEvent(article,publicSummary,profile) : null;
+    const adequateSummary = !collectionFailure || article.sourceId==='sec_edgar' ||
+      Boolean(publicSummary && recoveryEvent && locateEventEvidence(recoveryEvent,[publicSummary],profile));
+    if (!body.length && !adequateSummary && !hasRecoveryScope(article.title,publicSummary,profile)) {
+      update(id,entry,'needs_evidence','evidence_recovery_outside_scope',{evidenceFailure:reason});
+      continue;
+    }
+    if (!body.length && ['request_failed','extraction_failed','evidence_insufficient'].includes(reason)
+      && (!collectionFailure || !adequateSummary)) {
       const alternate = matchingAlternative({...article,originalDisclosureUrl:original},aliases);
-      const event=['request_failed','extraction_failed'].includes(reason) && article.sourceId!=='sec_edgar'
-        ? evidenceEvent(article,supplied.summary || cached?._reviewSourceSummary || q?.summary,profile) : null;
-      if (alternate && !event) {
+      const event=recoveryEvent;
+      if (alternate && !event && (!collectionFailure || original)) {
         body = alternate.bodyEvidence;
         input = {kind:'alternate',url:alternate.sourceUrl,sourceId:alternate.sourceId,
           ...(alternate.originalDisclosureUrl?{originalDisclosureUrl:alternate.originalDisclosureUrl}:{})};
@@ -189,12 +216,14 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
           ({body,input}=restrictEventEvidence(article,event,found.other,found.match,local?'collected':'search'));
           usedFallback=true;
         }
+        recoveryReason = input.eventEvidence ? undefined : found?.state || 'not_found_in_collection';
         evidenceRecoveries.push({candidateId:id,sourceId:article.sourceId,discoveredUrl:article.sourceUrl,
           trigger:reason,eventKey:event.key,result:input.eventEvidence?'matched':found?.state || 'not_found_in_collection',
           method:input.eventEvidence?.method,alternateUrl:input.eventEvidence && input.url,
           sourceParagraph:input.eventEvidence?.sourceParagraph,paragraphId:input.eventEvidence?.paragraphId,
           linkAttempts:local || remembered ? 0 : found?.checked || 0,httpStatus:found?.httpStatus});
       }
+      if (!body.length && !event && collectionFailure) recoveryReason='event_identity_insufficient';
       if (!body.length && reason==='request_failed' && !(nextAttemptAt>now.toISOString())) {
         const denied = /^(?:401|403)\b/u.test(q?.lastError || '');
         nextAttemptAt = new Date(now.getTime()+(denied?24:6)*3600000).toISOString();
@@ -204,15 +233,16 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       nextAttemptAt = new Date(now.getTime()+24*3600000).toISOString();
     }
     if (reason && reason!=='index_only' && ['request_failed','extraction_failed'].includes(reason)) stats[reason]++;
-    if (!body.length && (supplied.summary || cached?._reviewSourceSummary)) {
-      body = [supplied.summary || cached._reviewSourceSummary];
+    if (!body.length && publicSummary) stats.summaryAvailable++;
+    if (!body.length && publicSummary && adequateSummary) {
+      body = [publicSummary];
       input = {kind:'summary',url:article.sourceUrl};
-      stats.summaryAvailable++;
     }
     if (!body.length) {
       if (['evidence_insufficient','index_only'].includes(reason)) stats[reason]++;
       if (isNew) stats.newEvidenceMissing++;
       update(id,entry,'needs_evidence',reason || 'evidence_insufficient',{nextAttemptAt,httpStatus,lastError:q?.lastError,
+        ...(recoveryReason?{evidenceRecoveryReason:recoveryReason}:{}),
         ...(article.sourceId==='sec_edgar' && (supplied.filing || previousEntry?.filing)?{filing:supplied.filing || previousEntry.filing}:{})});
       continue;
     }
@@ -239,6 +269,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   const order = new Map(reviewOrder?.map((id,i)=>[id,i]));
   ready.sort((a,b)=>(order.get(a.id) ?? Infinity)-(order.get(b.id) ?? Infinity)
     || Number(b.isNew)-Number(a.isNew) || a.entry.firstSeen.localeCompare(b.entry.firstSeen) || a.id.localeCompare(b.id));
+  if (prepareOnly) {
+    return {packets:ready.map(({id,prepared})=>({candidateId:id,...prepared})),diagnostics,evidenceRecoveries};
+  }
 
   const results = [];
   const selected = [];
@@ -334,7 +367,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
         counter(c.input.sourceId).providedEventEvidence++;
       }
     }
-    const approved = approveArticle(c.article,decision,now);
+    const publishable = c.input.eventEvidence ? {...c.article,summary:'',summaryZh:'',summaryEn:''} : c.article;
+    const approved = approveArticle(publishable,decision,now);
     if (!approved) { update(c.id,c.entry,'needs_evidence','no_publishable_summary'); continue; }
     const deduped = compareNewAdmission(approved,[...pinned.values()],{items:[...comparisonQueue.values()]});
     if (deduped.state!=='approved') {

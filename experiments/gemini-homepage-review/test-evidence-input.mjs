@@ -126,4 +126,41 @@ const repeated=await runFullReview({...input,previous:reviewed.articles,fresh:[r
 assert.equal(repeated.summary.approved,0);
 assert.equal(repeated.sourceStats.news.duplicateHistorical,1);
 assert.deepEqual(repeated.articles.find(article=>article.id===pinned.id),pinned);
+
+// A body failure that never reached the classified snapshot still enters
+// evidence recovery. An old final decision and URL variants do not re-enter.
+const queueItem={candidateId:discovered.id,title:discovered.title,sourceId:discovered.sourceId,
+  url:discovered.sourceUrl,publishedAt:discovered.publishedAt,summary:'<p>Industry update</p>',
+  status:'manual_review',lastError:'403 Forbidden'};
+const other={...queueItem,candidateId:'other',title:'Local cafe reopens after renovations',url:'https://news.example/cafe'};
+const archived={...queueItem,candidateId:'archived',url:'https://news.example/archive'};
+const queueInput={...input,fresh:[],bodies:{},prepareOnly:true,
+  queue:{items:[queueItem,{...queueItem,candidateId:'tracking',url:queueItem.url+'?utm_source=feed'},other,archived]},
+  store:{fullIntake:{archived:{state:'archive',reason:'model_archive',publishedAt:archived.publishedAt}}},
+  request:async()=>assert.fail('Input-only replay cannot call a model')};
+const recovered=await runFullReview(queueInput);
+assert.deepEqual(recovered.packets.map(x=>x.candidateId),[discovered.id]);
+assert.equal(recovered.packets[0].packet.evidenceSource.url,publicUrl);
+assert.deepEqual(recovered.diagnostics.map(d=>d.reason),['evidence_recovery_outside_scope']);
+const passed = await runFullReview({...queueInput,prepareOnly:false,request:input.request});
+assert.equal(passed.summary.approved,1);
+assert.equal(passed.articles[0].summary,factText);
+assert.equal(passed.articles[0].v3Audit.profileHash,profile.profileHash);
+assert.equal(passed.store.fullIntake.archived.state,'archive');
+const budget=await runFullReview({...queueInput,alternatives:[],searchEvidence:async()=>({state:'budget'})});
+assert.equal(budget.packets.length,0);
+assert.equal(budget.diagnostics.find(d=>d.candidateId===discovered.id).evidenceRecoveryReason,'budget');
+
+const facility={...discovered,title:'Acme opens UAE facility to manufacture Orion busbar systems'};
+const opening='Acme announced the opening of its second manufacturing facility in Dubai, UAE.';
+const link='The new facility in Dubai, UAE, supports regional power distribution manufacturing.';
+const production='Production includes Orion busbar systems.';
+const facilityEvent=evidenceEvent(facility,'',profile);
+assert.equal(facilityEvent.stage,'facility_opened');
+const factoryMatch=locateEventEvidence(facilityEvent,[opening,link,production],profile);
+assert.equal(factoryMatch.linkedEvidence.at(-1).stage,'in_production');
+assert.equal(locateEventEvidence(facilityEvent,[opening,production],profile),null);
+assert.equal(locateEventEvidence(facilityEvent,[opening,link,'Another factory opened in Poland.',production],profile),null);
+assert.equal(locateEventEvidence(facilityEvent,[opening.replace('announced the opening of','plans to open'),link,production],profile),null);
+assert.equal(locateEventEvidence(facilityEvent,[opening,link,'Production will include Orion busbar systems.'],profile),null);
 console.log('Same-event evidence, bounded search, and historical retention checks passed.');

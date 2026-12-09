@@ -10,16 +10,18 @@ const eventTypes = [
   ['cancelled', /\b(?:cancel\w*|scrap\w*|abandons?|dropped)\b|取消|终止|放弃/iu],
   ['shipped', /\b(?:ship(?:s|ped|ments?)|deliver(?:s|ed|ies))\b|出货|交付/iu],
   ['in_production', /\b(?:began production|volume production|starts? production)\b|投产|量产/iu],
+  ['facility_opened', /\b(?:open(?:s|ed|ing)?|inaugurat\w*)\b[^.!?]{0,115}\b(?:manufacturing (?:plant|facility|site)|factory|(?:facility|plant|site) to (?:manufacture|produce))\b/iu],
   ['in_use', /\b(?:deployed|deployment|entered service|commissioned|went live)\b|投运|投入使用|部署/iu],
   ['validated', /\b(?:validat\w+|pilot\w*|tested|demonstrat\w+)\b|测试|验证|试点|试验/iu],
   ['acquisition_closed', /\b(?:completed|closed) (?:the |its )?acquisition\b|已完成收购|完成交易交割/iu],
   ['contracted', /\b(?:order(?:s|ed)?|contract(?:s|ed)?|agreement|signed|acquir\w+)\b|订单|签约|签署|收购|定点/iu],
   ['construction', /\b(?:breaks? ground|broke ground|construction (?:begins?|began)|expands?|expansion)\b|开工|扩建|扩产/iu],
   ['collaboration', /\b(?:partners?|collaborat\w*|co-develop\w*|joint venture)\b|合作|联合开发|合资/iu],
+  ['investment', /\binvest(?:s|ed|ing)?\b|投资/iu],
   ['modernization', /\b(?:upgrad\w+|moderniz\w+)\b|升级|改造/iu],
   ['announced', /\b(?:introduc\w+|launch\w+|unveil\w+|announc\w+)\b|发布|推出|宣布/iu]
 ];
-const prospective = /\b(?:will|plans?|proposed|intends?|expects?|targets?|scheduled)\b|拟|计划|预计|将于|意向/iu;
+const prospective = /\b(?:will|plans?|planned|proposed|intends?|expects?|targets?|scheduled)\b|\bto\s*$|拟|计划|预计|将于|意向/iu;
 const speculative = /\b(?:unconfirmed|rumou?rs?|not yet|has not|may|could|in talks|non[- ]binding)\b|传闻|尚未|未签|磋商|谈判|意向书/iu;
 const nonNews = /\b(?:sponsored|opinion|white ?paper|webinar)\b|宣传稿|广告|白皮书/iu;
 const relevantHardware = /\b(?:servers?|server racks?|(?:data center|liquid) cooling|heat exchang(?:ers?|e)|fiber[- ]optic|optical|interconnect|5g core|power distribution|harness(?:es)?|zonal controllers?)\b|整机服务器|服务器|液冷|高速互连|光模块|配电|汽车线束|域控/iu;
@@ -32,7 +34,7 @@ const numeric = text => evidenceQuantities(text.replace(/(\d)\s*(bn|mn)\b/giu,(_
 const quantityKey = q=>[q.unit,q.amount,q.qualifier].join(':');
 const quoteSearch = text => '"'+text.replace(/["\\]/gu,' ').trim()+'"';
 
-function milestone(text) {
+export function evidenceMilestone(text) {
   const matches=eventTypes.map(([id,pattern])=>[id,text.search(pattern)]).filter(([,index])=>index>=0).sort((a,b)=>a[1]-b[1]);
   const [type,index]=matches.find(([id])=>id==='cancelled') || matches.find(([id])=>id!=='announced') || matches[0] || [];
   if (!type || speculative.test(text)) return '';
@@ -40,6 +42,13 @@ function milestone(text) {
     && !/\b(?:signed|agreed|agreement|contract)\b|签署|签约/iu.test(text);
   if (type!=='cancelled' && prospective.test(text.slice(0,index))) return 'planned:'+type;
   return openAcquisition ? 'pending_acquisition' : type;
+}
+const milestone = evidenceMilestone;
+
+export function hasRecoveryScope(title,summary,profile) {
+  const text=businessLanguage(cleanLead(title)+' '+cleanLead(summary));
+  return !nonNews.test(title) && (relevantHardware.test(text) ||
+    matchProducts(text,profile,['datacom','automotive']).some(product=>product.relationshipLevel!=='unconfirmed'));
 }
 
 function titleEntities(title) {
@@ -50,7 +59,7 @@ function titleEntities(title) {
 export function evidenceEvent(article, summary, profile) {
   const title=cleanLead(article.title), lead=cleanLead(summary);
   const text=businessLanguage(title+' '+lead);
-  if (nonNews.test(title) || !(relevantHardware.test(text) || matchProducts(text,profile,['datacom','automotive']).length)) return null;
+  if (!hasRecoveryScope(title,lead,profile)) return null;
   const first=split(title)[0] || title;
   const entities=titleEntities(first);
   const actors=distinct([...(article.companies || []).filter(name=>hasEntity(text,name)),...entities]);
@@ -69,6 +78,14 @@ export function evidenceEvent(article, summary, profile) {
   const quantityText=numeric(first).length ? first : split(lead)[0] || '';
   const quantities=numeric(quantityText).slice(0,4);
   const product=matchProducts(text,profile,['datacom','automotive']).find(p=>p.relationshipLevel==='direct');
+  const location=stage.endsWith('facility_opened') && entities.slice(1)
+    .find(value=>/^[A-Z]{3,}$/u.test(value) && !hasEntity(actor,value));
+  const namedProduct=location && first.match(/\b(?:to (?:manufacture|produce)) ([A-Z][\w-]{2,})\b/u)?.[1];
+  if (namedProduct && product) {
+    const object=namedProduct;
+    const key=createHash('sha256').update(JSON.stringify([entityText(actor),entityText(object),product.productId,location,stage])).digest('hex');
+    return {actor,object,stage,key,quantities,product,location,query:[actor,location,object].map(quoteSearch).join(' ')};
+  }
   if (!anchors.length && !(quantities.length && product)) return null;
   const object=anchors[0] || product.productName;
   const key=createHash('sha256').update(JSON.stringify([entityText(actor),entityText(object),stage,
@@ -87,12 +104,33 @@ export function locateEventEvidence(event, paragraphs, profile) {
         && /\b(?:signed|entered into|reached|agreed to)\b[^.!?]{0,115}\b(?:agreement|acquire)\b|已签.{0,18}(?:协议|收购)/iu.test(text)
         && !/\b(?:completed|closed) (?:the |its )?acquisition\b|已完成收购/iu.test(text);
       if (!hasEntity(text,event.actor) || (event.stage==='pending_acquisition' ? !verifiesPendingAcquisition : stage!==event.stage)) continue;
+      if (event.location && !hasEntity(text,event.location)) continue;
       const hasObject=hasEntity(text,event.object)
         || (event.object===event.product?.productName && matchProducts(text,profile,['datacom','automotive'])
           .some(product=>product.productId===event.product.productId));
-      if (!hasObject) continue;
       const values=new Set(numeric(sentence).map(quantityKey));
       if (!event.quantities.every(value=>values.has(quantityKey(value)))) continue;
+      if (!hasObject && event.location && stage==='facility_opened') {
+        // An opening and a product can be separated by facility details. Require an
+        // explicit reference back to this facility before an attached production list.
+        const context=[];
+        let linked=false;
+        for (let i=index+1;i<Math.min(index+5,paragraphs.length);i++) {
+          const piece=paragraphs[i];
+          if (/\b(?:another|different|existing|previous|planned) (?:manufacturing )?(?:site|facility|factory)\b/iu.test(piece)) break;
+          const facilityLink=/\b(?:the|this) (?:new )?(?:(?:mega|manufacturing)[ -])?(?:facility|factory|plant|site)\b/iu.test(piece);
+          const productLine=split(piece).find(value=>/^production includes\b/iu.test(value) && hasEntity(value,event.object)
+            && matchProducts(businessLanguage(value),profile,['datacom','automotive']).some(p=>p.productId===event.product.productId));
+          if (productLine && linked) {
+            return {sourceParagraph:index+1,sentence:sentence.trim(),stage,
+              linkedEvidence:[...context,{sourceParagraph:i+1,sentence:productLine.trim(),stage:'in_production'}]};
+          }
+          if (!facilityLink) break;
+          linked ||= hasEntity(piece,event.location) || /\b(?:new|inaugurated)\b/iu.test(piece);
+          context.push({sourceParagraph:i+1,sentence:piece.trim()});
+        }
+      }
+      if (!hasObject) continue;
       const next=paragraphs[index+1] && split(paragraphs[index+1])[0];
       const continuation=next && relevantHardware.test(businessLanguage(next))
         && ((hasEntity(next,event.actor) && hasEntity(next,event.object))
@@ -118,13 +156,16 @@ export function sameEventAlternative(article,event,alternatives,profile) {
 }
 
 export function restrictEventEvidence(article,event,other,match,method) {
-  return {body:[match.sentence,...(match.context?[match.context.sentence]:[])],input:{
+  const references=match.linkedEvidence || (match.context?[match.context]:[]);
+  return {body:[match.sentence,...references.map(ref=>ref.sentence)],input:{
     kind:other.sourceCategory==='official'?'official_disclosure':'alternate',url:other.sourceUrl,sourceId:other.sourceId,
     ...(other.originalDisclosureUrl || other.sourceCategory==='official'
       ? {originalDisclosureUrl:other.originalDisclosureUrl || other.sourceUrl} : {}),
     eventEvidence:{method,key:event.key,discoveredUrl:article.sourceUrl,sourceParagraph:match.sourceParagraph,
       paragraphId:'p1',actor:event.actor,object:event.object,stage:match.stage,quantities:event.quantities,
-      ...(match.context?{context:{sourceParagraph:match.context.sourceParagraph,paragraphId:'p2'}}:{})}
+      ...(match.context?{context:{sourceParagraph:match.context.sourceParagraph,paragraphId:'p2'}}:{}),
+      ...(match.linkedEvidence?{linkedEvidence:references.map(({sourceParagraph,stage},i)=>
+        ({sourceParagraph,paragraphId:'p'+(i+2),...(stage?{stage}:{})}))}:{})}
   }};
 }
 
