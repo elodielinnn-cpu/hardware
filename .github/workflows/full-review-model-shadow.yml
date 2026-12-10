@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       test_mode:
-        description: Compare 1 vs 2 articles, preview the sample, run relay, or compare providers
+        description: Compare batching, run relay, compare providers, or replay a historical batch
         type: choice
         default: batch_compare
         options:
@@ -12,6 +12,7 @@ on:
           - prepare_batch
           - relay
           - compare
+          - historical_replay
       comparison_provider:
         description: Same model for both modes in batch_compare
         type: choice
@@ -97,6 +98,7 @@ jobs:
           TEST_MODE: ${{ inputs.test_mode }}
           NEWS_SHADOW_EXCLUDE_RUN: ${{ inputs.exclude_shadow_run }}
           NEWS_SHADOW_BATCH_PROVIDER: ${{ inputs.comparison_provider }}
+          NEWS_GROQ_FAILOVER: ${{ vars.NEWS_GROQ_FAILOVER || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NEWS_REVIEW_MINUTES: ${{ vars.NEWS_REVIEW_MINUTES }}
@@ -111,6 +113,10 @@ jobs:
           GROQ_FREE_TPM: ${{ vars.GROQ_FREE_TPM }}
         run: |
           set -euo pipefail
+          if [[ "$TEST_MODE" == historical_replay ]]; then
+            node scripts/replay_historical_news_review.mjs shadow-input shadow-output
+            exit
+          fi
           if [[ -n "$MANUAL_REFERENCE" ]]; then
             printf '%s\n' "$MANUAL_REFERENCE" > "$RUNNER_TEMP/shadow-reference.json"
             node scripts/compare_full_review_models.mjs shadow-input shadow-output "$TEST_MODE" "$RUNNER_TEMP/shadow-reference.json"
