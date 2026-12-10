@@ -189,7 +189,7 @@ function operationalEvidence(packet, article, fact, located, profile) {
     || (article.sourceCategory==='official' && packet.evidenceSource.kind!=='alternate');
   const attributed=located.filter(c=>c.role==='subject' && includes(c.quote,fact.subject)
     && (issuerReport.test(businessLanguage(c.quote)) || /\bearnings call\b|业绩会/u.test(businessLanguage(c.quote))));
-  for (const citation of located.filter(c=>c.role==='action')) {
+  for (const citation of located) {
     for (const quote of evidenceSentences(citation.quote)) {
       const text=businessLanguage(quote);
       if (!includes(quote,fact.subject) || !includes(quote,fact.object) || rumor.test(quote)) continue;
@@ -222,12 +222,11 @@ function operationalEvidence(packet, article, fact, located, profile) {
   return null;
 }
 
-function validateFact(packet,hash,fact,tier,article,profile) {
+function validateFact(packet,hash,fact,tier,article,profile,located) {
   const reject = reason => ({state:'needs_evidence',reason});
   if (!fact || !factKinds.includes(fact.kind) || !Array.isArray(fact.citations)
     || strings.some(k=>typeof fact[k]!=='string' || fact[k].length>520)) return reject('invalid_fact');
   if (!fact.subject.trim() || !fact.object.trim() || !fact.change.trim()) return reject('missing_fact_fields');
-  const located = locateEvidence(packet,fact);
   const market = fact.kind==='market_shift';
   const compliance = fact.kind==='customer_compliance';
   const parts = fact.kind==='procurement' ? splitObjectTerms(primaryObjectTerms(fact.object)) : [];
@@ -245,13 +244,13 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   });
   const lease = fact.kind==='procurement' && located.find(c=>{
     const text=businessLanguage(c.quote);
-    return c.role==='action' && includes(c.quote,fact.subject) && includes(c.quote,fact.object)
+    return includes(c.quote,fact.subject) && includes(c.quote,fact.object)
       && facility.test(text) && signedLease.test(text) && !unconfirmedMilestone.test(text) && !explicitForecast.test(text)
       && hasPowerCapacity(milestoneTail(text,signedLease));
   });
   const facilityBuild = fact.kind==='capacity_change' && located.find(c=>{
     const text=businessLanguage(c.quote);
-    return c.role==='action' && includes(c.quote,fact.object) && (facility.test(text) || /\b(?:facility|colocation campus)\b/iu.test(text)) && groundbreaking.test(text)
+    return includes(c.quote,fact.object) && (facility.test(text) || /\b(?:facility|colocation campus)\b/iu.test(text)) && groundbreaking.test(text)
       && coolingDesign.test(text) && hasPowerCapacity(text)
       && !unconfirmedMilestone.test(text) && !explicitForecast.test(text);
   });
@@ -268,11 +267,6 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   if (compliance && !(article.sourceCategory==='official' && packet.evidenceSource.kind!=='alternate'
     || officialEvidenceKinds.includes(packet.evidenceSource.kind))) return reject('customer_condition_official_evidence_missing');
   if (compliance && !customerScope.test(fact.object)) return reject('customer_scope_unverified');
-  const productAction = fact.kind==='product_change' && productMilestone.test(describedChange) && located.find(c=>{
-    const text=businessLanguage(c.quote);
-    return ['subject','object','status'].includes(c.role) && includes(c.quote,fact.object) && includes(c.quote,fact.subject)
-      && productMilestone.test(text) && !unconfirmedMilestone.test(text);
-  });
   const operational=operationalEvidence(packet,article,fact,located,profile);
   const typedAction=readyDesign || lease || facilityBuild || segment || operational?.action;
   const actions = typedAction ? [{...typedAction,role:'action'}] : located.filter(c=>{
@@ -287,8 +281,27 @@ function validateFact(packet,hash,fact,tier,article,profile) {
       && (concrete.test(text) || cooperation.test(text) || signed.test(text)
         || (fact.kind==='product_change' && productMilestone.test(text) && includes(c.quote,fact.object)));
   });
-  if (productAction && (!actions.length || actions.some(c=>c.paragraph_id===productAction.paragraph_id
-    && !includes(c.quote,fact.object)))) actions.push({...productAction,role:'action'});
+  if (!actions.some(c=>provesObject(c.quote))) {
+    const recovered=located.flatMap(c=>evidenceSentences(c.quote).map(quote=>({...c,quote}))).find(c=>{
+      const text=businessLanguage(c.quote);
+      if (!provesObject(c.quote) || rumor.test(text) || unconfirmedMilestone.test(text)) return false;
+      const actor=includes(c.quote,fact.subject);
+      if (market) return marketDirection.test(text) && marketTime.test(text) && observations.test(text)
+        && (actor || issuerAttribution(packet,article,fact.subject));
+      if (!actor) return false;
+      if (compliance) return mandatory.test(text) && !internalOrOptional.test(text) && !negotiating.test(text);
+      if (fact.kind==='product_change') return (productMilestone.test(describedChange) || productDevelopmentPlan.test(describedChange))
+        && (productMilestone.test(text) || productDevelopmentPlan.test(text));
+      if (fact.kind==='procurement') return (signed.test(describedChange) || orderCommitment.test(describedChange))
+        && (signed.test(text) || orderCommitment.test(text));
+      if (fact.kind==='collaboration') return cooperation.test(describedChange) && signedFramework.test(text) && cooperation.test(text);
+      if (fact.kind==='engineering_result') return (comparison.test(describedChange) || completedProof.test(describedChange) || designValidation.test(describedChange))
+        && (comparison.test(text) || completedProof.test(text) || designValidation.test(text));
+      if (fact.kind==='adoption_or_delivery') return ['shipped','in_use','in_production'].includes(factStage({type:fact.kind,quote:text}));
+      return false;
+    });
+    if (recovered) actions.push({...recovered,role:'action'});
+  }
   const actionText = businessLanguage(actions.map(c=>c.quote).join(' '));
   if (!actions.length) return reject(market?'missing_market_conclusion_evidence':'missing_action_evidence');
   if (compliance && (bareCondition.test(fact.change.trim()) || [fact.subject,fact.object].some(value=>entityText(value)===entityText(fact.change))
@@ -302,11 +315,11 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const linked = c=>actions.some(action=>referencesAction(action,c)
     || (provesObject(actionContext) && provesObject(c.quote)));
   const attribution = issuerAttribution(packet,article,fact.subject);
-  const subject = located.find(c=>c.role==='subject' && includes(c.quote,fact.subject)
+  const subject = located.find(c=>includes(c.quote,fact.subject)
     && (c===sourceFiling && segment || actions.some(action=>referencesAction(action,c) || signedAttribution(action,c))));
   if (!inAction(fact.subject) && !subject && !attribution) return reject('missing_subject_evidence');
 
-  const explicitObjects = located.filter(c=>['object','action','value'].includes(c.role) && linked(c)
+  const explicitObjects = [...actions,...located].filter(c=>linked(c)
     && (provesObject(c.quote) || includes(c.quote,fact.object_type)));
   const bridges = packet.paragraphs.flatMap(p=>{
     const reference = {role:'object',paragraph_id:p.paragraph_id,quote:p.text,context:p.text};
@@ -332,8 +345,12 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     && actions.some(action=>referencesAction(action,c))) : [];
   const linkedMatches = collaborationEvidence.flatMap(c=>matchProducts(primaryObjectTerms(c.quote.split(/[.!?。！？]/u)[0]),profile,['datacom','automotive'])
     .filter(p=>p.productId===fact.business_id));
+  // Earlier title/body matches narrow the model prompt. A product named in a
+  // verified action can supply its own mapping even when absent from that list.
+  const objectNamedInAction = actions.some(c=>includes(c.quote,fact.subject) && includes(c.quote,primaryObjectTerms(fact.object)));
   const products = (directMatches.length?directMatches:linkedMatches).filter(p=>['direct','upstream','adjacent'].includes(p.relationshipLevel)
-    && (p.productId==='server_complete_assembly' || packet.products.some(option=>option.id===p.productId)));
+    && (p.productId==='server_complete_assembly' || packet.products.some(option=>option.id===p.productId)
+      || (objectNamedInAction && directMatches.includes(p))));
   const product = products.find(p=>p.productId===fact.business_id) || (products.length===1 ? products[0]
     : fact.kind==='procurement' && objectEvidence.shared.length ? products.find(p=>p.relationshipLevel==='direct') : null);
   const reportedIndustry = attribution && ['market_shift','operating_change'].includes(fact.kind)
@@ -423,6 +440,8 @@ function validateFact(packet,hash,fact,tier,article,profile) {
     : stageMap[fact.status] && [...mainStages,...statusStages].includes(fact.status) ? fact.status
       : mainStages.find(stage=>stageMap[stage]) || 'unknown';
   const verified = {subject:fact.subject,object:fact.object,kind,phase,businessId:product?.productId || ''};
+  if (kind==='adoption_or_delivery' && ['shipped','in_use','in_production'].includes(fact.status)
+    && phase!==fact.status) return {...reject('delivery_stage_unverified'),verified};
   if (product?.productId==='server_complete_assembly' || objectEvidence.shared.length) {
     if (kind==='procurement' && !committedOrder && !forecastSource) return {...reject('procurement_not_supported'),verified};
     if (kind==='adoption_or_delivery' && ![...actions,...status].some(c=>evidenceSentences(c.quote).some(sentence=>
@@ -469,6 +488,7 @@ function validateFact(packet,hash,fact,tier,article,profile) {
   const used = [...new Set([...core,...productValues.values(),...status.filter(c=>phase!=='unknown' && statusPhases(c).includes(phase)),
     ...(scope?[scope]:[]),...(operational?.closing?[operational.closing]:[])])].map(({context,...citation})=>citation);
   const proof = {version:FULL_REVIEW_VERSION,tier,bodyHash:hash,businessId:product?.productId || '',
+    relationship:product?.relationshipLevel || (scope?'documented_indirect':'unmatched'),
     evidenceSource:packet.evidenceSource,citations:used,change:event.evidence,key,date,phase,kind};
   if (operational) proof.operationalMilestone=operational.phase;
   if (forecastSource) proof.demandForecast={paragraph_id:forecastSource.paragraph_id,quote:forecastSource.quote,
@@ -483,6 +503,23 @@ export const canSupplement = reason => ['mixed_milestones','missing_action_evide
   'object_business_unmapped','observation_conditions_not_met','operating_change_business_impact_unverified','operating_change_overstated',
   'forecast_amount_overstated'].includes(reason);
 
+function factRecord(packet,hash,proposal,located,result) {
+  const citations = result.proof?.citations || located.map(({context,...citation})=>citation);
+  const missingAction = ['missing_action_evidence','missing_market_conclusion_evidence'].includes(result.reason);
+  const evidenceIssue = !proposal?.citations?.length ? 'no_citations'
+    : !located.length ? 'citations_unlocatable'
+      : missingAction ? 'located_citations_do_not_support_fact'
+        : result.state==='eligible' ? null : result.reason;
+  return {inputHash:hash,source:packet.evidenceSource,subject:proposal?.subject,object:proposal?.object,
+    proposedKind:proposal?.kind,proposedPhase:proposal?.status,proposedChange:proposal?.change,
+    verified:result.verified,citations,evidenceIssue,admission:result.state,reason:result.reason,tier:result.proof?.tier,
+    inputCitationCount:proposal?.citations?.length ?? 0,locatedCitationCount:located.length,
+    locatedActionCount:located.filter(c=>c.role==='action').length,
+    nextStep:result.state==='eligible'?'display_checks':canSupplement(result.reason)?'targeted_extraction':'retain_decision',
+    ...(result.proof?{eventKey:result.proof.key,relationship:result.proof.relationship,change:result.proof.change,
+      downstream:result.proof.citations.filter(c=>c.role==='downstream')}: {})};
+}
+
 export function validateFullDecision(article,prepared,output,profile) {
   if (!output || !reviewTiers.includes(output.recommendation) || !Array.isArray(output.facts) || output.facts.length>3) {
     return {state:'invalid_response',reason:'invalid_fields'};
@@ -491,10 +528,14 @@ export function validateFullDecision(article,prepared,output,profile) {
   if (hardExcluded(article)) return {state:'archive',reason:'excluded_content'};
   if (output.recommendation==='archive') return {state:'archive',reason:'model_archive'};
   const {packet,hash} = prepared;
-  const decisions = output.facts.map(fact=>validateFact(packet,hash,fact,output.recommendation,article,profile));
+  const decisions = output.facts.map(fact=>{
+    const located=Array.isArray(fact?.citations) ? locateEvidence(packet,fact) : [];
+    const result=validateFact(packet,hash,fact,output.recommendation,article,profile,located);
+    return {...result,record:factRecord(packet,hash,fact,located,result)};
+  });
   const selected = decisions.find(result=>result.proof?.tier==='focus') || decisions.find(result=>result.state==='eligible')
     || decisions.find(result=>canSupplement(result.reason)) || decisions[0];
-  return selected ? {...selected,factChecks:decisions.map(({state,reason,verified,proof})=>({state,reason,verified,tier:proof?.tier}))}
+  return selected ? {...selected,factChecks:decisions.map(({state,reason,verified,proof,record})=>({state,reason,verified,tier:proof?.tier,record}))}
     : {state:'needs_evidence',reason:'no_supported_fact'};
 }
 

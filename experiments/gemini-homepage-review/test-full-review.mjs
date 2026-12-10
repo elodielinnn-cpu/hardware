@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { loadBusinessProfile } from '../news-filter-v3/business-profile.mjs';
 import { approveArticle, compareNewAdmission, makeFullPacket, validateFullDecision, validFullApproval } from './full-review.mjs';
-import { runFullReview } from './full-run.mjs';
+import { observationDisplayLimit, runFullReview } from './full-run.mjs';
 import { supportsQuantities } from './quantities.mjs';
 
 const profile = await loadBusinessProfile(new URL('../../config/luxshare-business-profile.json', import.meta.url));
@@ -42,6 +42,28 @@ const review = (extra = {}) => ({
 const prepared = makeFullPacket(a, [launch], profile, new Set());
 assert.equal(validateFullDecision(a, prepared, outputFor(launch), profile).state, 'eligible');
 assert.equal(validateFullDecision(a, prepared, outputFor(launch, {citations:[citation('action','A fabricated quote about shipping')]}), profile).reason, 'missing_action_evidence');
+assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[]}),profile).record.evidenceIssue,'no_citations');
+assert.equal(validateFullDecision(a,prepared,outputFor(launch,{citations:[citation('action','fabricated')]}),profile).record.evidenceIssue,'citations_unlocatable');
+const cable = 'Acme announced its Nova active electrical cable (AEC) product line for high-density copper interconnects.';
+const cablePacket = makeFullPacket(a,[cable],profile,new Set());
+// The model options can miss a verified object. The action's concrete object
+// can be matched against the knowledge base independently of those options.
+cablePacket.packet.products = [];
+const cableFact = outputFor(cable,{object:'Nova active electrical cable product line',object_type:'active electrical cable',
+  status:'announced',citations:[citation('subject',cable)]});
+const cableDecision = validateFullDecision(a,cablePacket,cableFact,profile);
+assert.equal(cableDecision.record.verified.businessId,'active_electrical_cable');
+assert.equal(cableDecision.record.citations[0].role,'action');
+assert.equal(cableDecision.record.relationship,'direct');
+const badStage = validateFullDecision(a,cablePacket,{...cableFact,facts:[
+  {...cableFact.facts[0],kind:'adoption_or_delivery',status:'shipped',citations:[citation('action',cable)]},
+  cableFact.facts[0]
+]},profile);
+assert.equal(badStage.factChecks[0].reason,'delivery_stage_unverified');
+assert.equal(badStage.record.verified.phase,'announced');
+assert.deepEqual(observationDisplayLimit('observation',Array.from({length:3},()=>({homepageQualityReview:{tier:'observation'}}))),
+  {tier:'observation',limit:3,occupied:3});
+assert.equal(observationDisplayLimit('focus',[]),null);
 assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).proof.businessId, 'coolant_distribution_unit');
 const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'shipped',
   citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);

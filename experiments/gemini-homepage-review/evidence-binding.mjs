@@ -1,12 +1,18 @@
 import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 
 export const entityText = value => normalizeText(String(value || '').replace(/[™®℠]/gu,''));
+function withoutExpandedAcronyms(text) {
+  return String(text || '').replace(/([\p{L}\d -]+)\s*\(([A-Z]{2,8})\)/gu,(match,phrase,abbr)=>{
+    const words=phrase.trim().split(/[ -]+/u).slice(-abbr.length);
+    return words.map(word=>word[0]).join('').toUpperCase()===abbr ? phrase.trimEnd() : match;
+  });
+}
 export const hasEntity = (text,value) => {
   const key = entityText(value);
   if (!key) return false;
   const haystack = entityText(text);
   if (/^[a-z\d]+$/u.test(key)) return haystack.split(/[^a-z\d]+/u).includes(key);
-  return haystack.includes(key);
+  return haystack.includes(key) || entityText(withoutExpandedAcronyms(text)).includes(key);
 };
 
 const segmenter = new Intl.Segmenter('en',{granularity:'sentence'});

@@ -55,7 +55,7 @@ const sourceReview = Object.fromEntries(funnel.sourceMetrics.map(m=>[m.sourceId,
   discovered:m.rawParsed ?? 0,fullBody:0,sufficientSummary:0,sent:0,newApproved:0,
   firstDiscovered:0,newWithEvidence:0,newSent:0,newAdmitted:0,newHistoricalDuplicates:0,firstDiscoveredApproved:0,
   filingDeferred:0,reviewDeferred:0,supplementRequests:0,newInWindow:0,newEvidenceMissing:0,newReviewDeferred:0,
-  providedEventEvidence:0,admitted:0,duplicateHistorical:0,duplicateSameRun:0,duplicatePending:0,
+  providedEventEvidence:0,admitted:0,duplicateHistorical:0,duplicateSameRun:0,duplicatePending:0,qualifiedNotShown:0,
   index_only:0,request_failed:0,extraction_failed:0,evidence_insufficient:0,...outcome.sourceStats[m.sourceId]
 }]));
 const sourceReviewNotes = {
@@ -67,6 +67,7 @@ const sourceReviewNotes = {
   newAdmitted:'First-discovered candidates that passed evidence and admission rules, before publication deduplication.',
   newHistoricalDuplicates:'First-discovered candidates matched to cards already published before this run.',
   firstDiscoveredApproved:'First-discovered candidates added to the homepage after deduplication.',
+  qualifiedNotShown:'Evidence and deduplication passed; the display tier was full.',
   providedEventEvidence:'Events admitted using evidence from this source in place of a different, unavailable source; counted before deduplication.',
   newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
 };
