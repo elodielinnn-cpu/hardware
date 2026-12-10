@@ -1,4 +1,5 @@
 import { articleInWindow, compareNewAdmission } from '../gemini-homepage-review/full-review.mjs';
+import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 
 const stages = new Map(Object.entries({announced:'published',planned:'planned',validated:'validation',contracted:'published',
   construction_started:'published',in_progress:'published',shipped:'initial_use',in_use:'initial_use',
@@ -8,7 +9,6 @@ const types = {product_change:'product',engineering_result:'technology',adoption
   procurement:'order',capacity_change:'investment',collaboration:'partnership',operating_change:'operations',
   market_shift:'operations',policy_or_supply_risk:'risk',customer_compliance:'risk'};
 const clean = value=>String(value ?? '').normalize('NFKC').replace(/\s+/gu,' ').trim();
-const key = value=>clean(value).toLowerCase();
 const present = value=>typeof value==='string' && Boolean(value.trim());
 const asDate = value=>{
   if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
@@ -16,8 +16,7 @@ const asDate = value=>{
   return Number.isFinite(t) && new Date(t).toISOString().slice(0,10)===value;
 };
 
-// The final-tier decision and its meaning are supplied by the reviewer. This
-// shadow only checks the input, schema and publication mechanics.
+// The reviewer supplies the editorial judgment. This checks mechanics.
 export function checkJudgment({article,prepared,judgment,now}) {
   const {tier, event} = judgment || {};
   if (!['focus','observation','archive','needs_evidence'].includes(tier)) return {state:'invalid_judgment'};
@@ -26,7 +25,8 @@ export function checkJudgment({article,prepared,judgment,now}) {
   if (!article || !asDate(article.publishedAt) || !articleInWindow(article,now)) {
     return {state:'needs_evidence',reason:'publication_date_outside_window'};
   }
-  if (!event || !Object.hasOwn(types,event.kind) || !stages.has(event.status)
+  const phase=event?.status || 'unknown';
+  if (!event || !Object.hasOwn(types,event.kind) || !stages.has(phase)
     || ![event.subject,event.object,event.change].every(present) || !Array.isArray(event.citations)) {
     return {state:'invalid_judgment',reason:'invalid_event_fields'};
   }
@@ -38,10 +38,10 @@ export function checkJudgment({article,prepared,judgment,now}) {
     return {state:'needs_evidence',reason:'citation_unlocatable'};
   }
   const citations=[...new Set(event.citations.map(c=>c.quote))].join(' ');
-  const mainEvent={actor:event.subject,object:event.object,eventType:types[event.kind],stage:stages.get(event.status),evidence:citations,
+  const mainEvent={actor:event.subject,object:event.object,eventType:types[event.kind],stage:stages.get(phase),evidence:citations,
     domains:judgment.domains || [],id:'model-final-shadow'};
-  const proof={tier,phase:event.status,kind:event.kind,evidenceSource:prepared.packet.evidenceSource,
-    key:[event.subject,event.object,event.kind,event.status,date].map(key).join('|'),date,bodyHash:prepared.hash};
+  const proof={tier,phase,kind:event.kind,evidenceSource:prepared.packet.evidenceSource,
+    key:[event.subject,event.object,event.kind,phase,date].map(normalizeText).join('|'),date,bodyHash:prepared.hash};
   return {state:'ready_for_dedupe',candidate:{...article,showByDefault:true,summary:event.change,
     unifiedTagging:{...article.unifiedTagging,mainEvent,homepageEvent:mainEvent},homepageQualityReview:proof}};
 }

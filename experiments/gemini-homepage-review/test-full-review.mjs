@@ -64,6 +64,31 @@ assert.equal(badStage.record.verified.phase,'announced');
 assert.deepEqual(observationDisplayLimit('observation',Array.from({length:3},()=>({homepageQualityReview:{tier:'observation'}}))),
   {tier:'observation',limit:3,occupied:3});
 assert.equal(observationDisplayLimit('focus',[]),null);
+
+// Production has one editorial judgment. A practical engineering result may
+// lack a commercial phase or a business ID and is still mechanically valid.
+const engineering='Acme measured that the revised cold plate kept inlet pressure below the existing limit across three server layouts.';
+const modeled=outputFor(engineering,{object:'revised cold plate',object_type:'cold plate',kind:'engineering_result',
+  business_id:'',status:'',citations:[citation('object',engineering)]});
+const modelFinalOptions=review({fresh:[a],bodies:{a:[engineering]},modelFinal:true,allowSupplements:false,
+  request:async()=>({finishReason:'STOP',modelOutput:modeled})});
+const modelLed=await runFullReview(modelFinalOptions);
+assert.equal(modelLed.summary.approved,1);
+assert.equal(modelLed.articles[0].homepageQualityReview.phase,'unknown');
+assert.equal(modelLed.articles[0].homepageQualityReview.businessId,'');
+assert.equal(modelLed.articles[0].summary,engineering);
+assert.ok(validFullApproval(modelLed.articles[0]));
+const preserved=await runFullReview(review({previous:modelLed.articles,store:modelLed.store,modelFinal:true,
+  request:async()=>assert.fail('An approved historical card must not be submitted again')}));
+assert.deepEqual(preserved.articles,modelLed.articles);
+const brokenCitation=await runFullReview({...modelFinalOptions,
+  request:async()=>({finishReason:'STOP',modelOutput:modeled,compactOutput:{facts:[{citations:[{},{}]}]}})});
+assert.equal(brokenCitation.summary.approved,0);
+assert.equal(brokenCitation.results[0].decision,'citation_unlocatable');
+const confirmedButOutOfScope=await runFullReview({...modelFinalOptions,
+  request:async()=>({finishReason:'STOP',modelOutput:{recommendation:'archive',facts:[{...modeled.facts[0],status:'in_production'}]}})});
+assert.equal(confirmedButOutOfScope.summary.approved,0);
+assert.equal(confirmedButOutOfScope.results[0].disposition.state,'archive');
 assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).proof.businessId, 'coolant_distribution_unit');
 const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'shipped',
   citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);

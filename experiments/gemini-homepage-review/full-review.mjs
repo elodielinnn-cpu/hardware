@@ -9,7 +9,8 @@ import { evidenceQuantities, isCurrency, supportsQuantities } from './quantities
 import { prepareBody, canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 export const FULL_REVIEW_VERSION = 'full-article-review-v4';
-export const isFullApprovalVersion = version => ['full-article-review-v1','full-article-review-v2','full-article-review-v3',FULL_REVIEW_VERSION].includes(version);
+export const MODEL_FINAL_REVIEW_VERSION = 'full-article-review-v5';
+export const isFullApprovalVersion = version => ['full-article-review-v1','full-article-review-v2','full-article-review-v3',FULL_REVIEW_VERSION,MODEL_FINAL_REVIEW_VERSION].includes(version);
 export const reviewTiers = ['focus','observation','archive','needs_evidence'];
 const factKinds = ['product_change','engineering_result','adoption_or_delivery','capacity_change','procurement',
   'collaboration','operating_change','market_shift','policy_or_supply_risk','customer_compliance'];
@@ -549,11 +550,12 @@ export function approveArticle(article, decision, now) {
   // Keep a usable source summary. If absent, use the verified quotation without rendering markup.
   const safeText = value => normalize(value).replace(/</gu,'＜').replace(/>/gu,'＞');
   const evidence = proof.citations.map(citation=>citation.quote);
-  const needsSummary = !article.summary || placeholder.test(article.summary) || proof.operationalMilestone
+  const modelFinal = proof.version===MODEL_FINAL_REVIEW_VERSION;
+  const needsSummary = modelFinal || !article.summary || placeholder.test(article.summary) || proof.operationalMilestone
     || (proof.kind==='procurement' && !/[.!?。！？]$/u.test(article.summary.trim()))
     || normalizeText(article.summary)===normalizeText(article.title)
     || [article.summary,article.summaryZh,article.summaryEn].some(summary=>summary && !supportsQuantities(summary,evidence));
-  const checked = needsSummary ? safeText(event.evidence) : article.summary;
+  const checked = modelFinal ? safeText(proof.change) : needsSummary ? safeText(event.evidence) : article.summary;
   const summary = needsSummary && !/[.!?。！？]$/u.test(checked) ? checked+(article.originalLanguage==='zh'?'。':'.') : checked;
   if (needsSummary && (summary.length < (article.originalLanguage==='zh'?28:60)
     || normalizeText(summary)===normalizeText(article.title))) return null;
@@ -575,8 +577,10 @@ export function approveArticle(article, decision, now) {
 export function validFullApproval(article) {
   const approval = article.homepageQualityReview;
   if (!isFullApprovalVersion(approval?.version) || approval.verdict!=='SHOW'
-    || !['focus','observation'].includes(approval.tier) || (!approval.businessId && (approval.version==='full-article-review-v1' || approval.tier!=='observation'
-      || !approval.citations?.some(c=>c.role==='downstream')))
+    || !['focus','observation'].includes(approval.tier)
+    || (approval.version===MODEL_FINAL_REVIEW_VERSION ? !approval.citations?.length
+      : !approval.businessId && (approval.version==='full-article-review-v1' || approval.tier!=='observation'
+        || !approval.citations?.some(c=>c.role==='downstream')))
     || !approval.articleEvidence || !approval.bodyHash) return false;
   const {publicationHash:expected,...review} = approval;
   return expected===publicationHash(article,review);

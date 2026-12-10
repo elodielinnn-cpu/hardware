@@ -1,9 +1,11 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
-import { FULL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
+import { FULL_REVIEW_VERSION, MODEL_FINAL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
+import { checkJudgment } from '../news-event-shadow/model-final.mjs';
 import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure, publicSummary as cleanPublicSummary } from './evidence-input.mjs';
 import { evidenceEvent, hasRecoveryScope, locateEventEvidence, restrictEventEvidence, sameEventAlternative } from './event-evidence.mjs';
 import { clean } from '../news-screening/extract.mjs';
+import { activeProducts } from '../news-screening/scope.mjs';
 import { canonicalUrl } from '../news-event-shadow/replay.mjs';
 
 const pending = new Set(['pending','needs_evidence','retry','budget']);
@@ -16,8 +18,33 @@ export function observationDisplayLimit(tier,articles) {
   return tier==='observation' && occupied>=limit ? {tier,limit,occupied} : null;
 }
 
+function validateModelFinalDecision(article,prepared,output,compactOutput,profile,now) {
+  if (!Array.isArray(output?.facts)) return {state:'invalid_response',reason:'invalid_fields'};
+  const tier=output.recommendation;
+  const fact=output.facts[0];
+  if (['focus','observation'].includes(tier) && !fact) return {state:'needs_evidence',reason:'no_supported_fact'};
+  const originalCitations=compactOutput?.facts?.[0]?.citations;
+  const event=originalCitations && originalCitations.length!==fact?.citations?.length
+    ? {...fact,citations:[]} : fact;
+  const checked=checkJudgment({article,prepared,judgment:{tier,event,
+    reason:tier==='archive'?'model_archive':'model_requested_evidence'},now});
+  if (checked.state==='invalid_judgment') return {state:'invalid_response',reason:checked.reason || 'invalid_fields'};
+  if (checked.state!=='ready_for_dedupe') return {...checked,
+    ...(checked.reason==='citation_unlocatable'?{record:{evidenceIssue:checked.reason,nextStep:'targeted_extraction'}}:{})};
+  const {homepageQualityReview:mechanics,unifiedTagging}=checked.candidate;
+  const businessId=typeof fact.business_id==='string'?fact.business_id:'';
+  const domain=businessId && activeProducts(profile,['datacom','automotive']).find(p=>p.productId===businessId)?.domain;
+  const mainEvent={...unifiedTagging.mainEvent,id:'full-text',
+    domains:domain?[domain]:article.unifiedTagging?.mainEvent?.domains || []};
+  const proof={...mechanics,version:MODEL_FINAL_REVIEW_VERSION,businessId,change:fact.change,citations:fact.citations};
+  const verified={subject:fact.subject,object:fact.object,kind:fact.kind,phase:proof.phase,businessId};
+  const record={inputHash:prepared.hash,source:proof.evidenceSource,admission:'eligible',nextStep:'display_checks',
+    tier,eventKey:proof.key,change:fact.change,citations:fact.citations,verified};
+  return {state:'eligible',event:mainEvent,proof,verified,record,factChecks:[{state:'eligible',tier,verified,record}]};
+}
+
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
+  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, modelFinal = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -342,7 +369,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       if (!relay && [400,401,403,404,429].includes(response.error?.status)) providerStopped=true;
       continue;
     }
-    const decision = validateFullDecision(c.article,c.prepared,modelOutput,profile);
+    const decision = modelFinal ? validateModelFinalDecision(c.article,c.prepared,modelOutput,response.compactOutput,profile,now)
+      : validateFullDecision(c.article,c.prepared,modelOutput,profile);
     if (decision.state==='invalid_response') {
       if (!c.supplement) update(c.id,c.entry,'retry',decision.reason);
       results.push({candidateId:c.id,status:'failed',reason:decision.reason});
@@ -410,7 +438,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   const finalResults = relay ? [...new Map(results.filter(r=>r.attemptKind!=='supplement' || r.status==='completed')
     .map(r=>[r.candidateId,r])).values()] : results;
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
-  return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),fullReviewVersion:FULL_REVIEW_VERSION,fullIntake,
+  return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),
+      fullReviewVersion:modelFinal?MODEL_FINAL_REVIEW_VERSION:FULL_REVIEW_VERSION,fullIntake,
       evidenceSearchHistory:Object.fromEntries(evidenceSearchHistory),
       firstDiscovery:Object.fromEntries([...firstDiscovery].filter(([,entry])=>Date.parse(entry.lastSeenAt)>=now.getTime()-60*86400000))},
     selected,results:finalResults,diagnostics,sourceStats,evidenceRecoveries,relay:relayReport,

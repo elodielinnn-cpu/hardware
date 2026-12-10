@@ -3,7 +3,7 @@ import path from 'node:path';
 import { loadBusinessProfile } from '../experiments/news-filter-v3/business-profile.mjs';
 import { createReviewRelay, reviewProviders } from '../experiments/gemini-homepage-review/review-relay.mjs';
 import { openReviewQuota, reviewTimeBudget } from '../experiments/gemini-homepage-review/daily-quota.mjs';
-import { FULL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
+import { MODEL_FINAL_REVIEW_VERSION } from '../experiments/gemini-homepage-review/full-review.mjs';
 import { fetchFilingEvidence } from '../experiments/gemini-homepage-review/evidence-input.mjs';
 import { createEvidenceSearch } from '../experiments/gemini-homepage-review/event-evidence.mjs';
 import { runFullReview } from '../experiments/gemini-homepage-review/full-run.mjs';
@@ -42,7 +42,7 @@ const allowedHosts = [...new Set([
 ))];
 const searchEvidence=createEvidenceSearch({apiKey:process.env.BRAVE_SEARCH_API_KEY,
   limit:Number(process.env.NEWS_EVIDENCE_SEARCH_LIMIT || 0),allowedHosts});
-const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,
+const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,modelFinal:true,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,searchEvidence,
   relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
     batching:process.env.NEWS_BATCH_REVIEW==='true',knownBusinessIds:profile.productsById,
@@ -72,7 +72,7 @@ const sourceReviewNotes = {
   newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
 };
 const checkpointOnly = !outcome.summary.completed && (outcome.summary.deferred || outcome.summary.failed);
-const report = {version:FULL_REVIEW_VERSION,reviewProtocol:'compact-sentence-relay-v1',
+const report = {version:MODEL_FINAL_REVIEW_VERSION,reviewProtocol:'compact-sentence-model-final-v1',
   manifestStatus:checkpointOnly?'checkpoint':'ready',sourceGeneration:fresh.metadata,
   reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,providers:outcome.relay,results:outcome.results,
   decisions:outcome.diagnostics,evidenceRecoveries:outcome.evidenceRecoveries,sourceReview,sourceReviewNotes};
