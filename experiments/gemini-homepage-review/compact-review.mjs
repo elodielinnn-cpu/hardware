@@ -1,4 +1,4 @@
-import { fullSchema } from './full-review.mjs';
+import { editorialFields, fullSchema } from './full-review.mjs';
 import { evidenceSentences } from './evidence-binding.mjs';
 import { createHash } from 'node:crypto';
 
@@ -41,6 +41,17 @@ export const batchReviewSchema={type:'object',additionalProperties:false,propert
     required:[...compactReviewSchema.required,'article_id']
   }}
 },required:['results']};
+
+export function reviewResponseSchema(batch,editorial) {
+  const schema=batch?batchReviewSchema:compactReviewSchema;
+  if (!editorial) return schema;
+  const review=batch?schema.properties.results.items:schema;
+  const facts=review.properties.facts;
+  const items={...facts.items,properties:{...facts.items.properties,...editorialFields},
+    required:[...facts.items.required,...Object.keys(editorialFields)]};
+  const updated={...review,properties:{...review.properties,facts:{...facts,items}}};
+  return batch ? {...schema,properties:{results:{...schema.properties.results,items:updated}}} : updated;
+}
 
 export function compactBatch(packets) {
   const products=new Map();
@@ -96,7 +107,8 @@ export function parseBatchReview(raw,input,knownBusinessIds) {
     seen.add(id);
     const output=hydrateReview(row,packet);
     if (!output || !exactKeys(row,batchReviewSchema.properties.results.items.required)
-      || !row.facts.every(f=>exactKeys(f,fact.required) && f.citations.every(c=>exactKeys(c,citation.required)))) {
+      || !row.facts.every(f=>exactKeys(f,[...fact.required,...Object.keys(editorialFields).filter(k=>Object.hasOwn(f,k))])
+        && f.citations.every(c=>exactKeys(c,citation.required)))) {
       invalid.set(id,'invalid_structured_output');
       continue;
     }

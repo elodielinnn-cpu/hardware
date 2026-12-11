@@ -1,6 +1,6 @@
 import { adapters, requestProvider } from '../cloud-homepage-review-ab/providers.mjs';
-import { compactPacket, compactReviewSchema, hydrateReview,
-  compactBatch, batchReviewSchema, parseBatchReview, maxBatchArticles } from './compact-review.mjs';
+import { compactPacket, reviewResponseSchema, hydrateReview,
+  compactBatch, parseBatchReview, maxBatchArticles } from './compact-review.mjs';
 
 const sleep = ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const tokenEstimate = value=>{
@@ -14,7 +14,7 @@ const shortReply = '\nPrevious output was truncated. Return only the single stro
 const repairBatchReply = '\nThe previous reply missed or invalidated some results. Return exactly one result for each article_id in this request and use only the supplied paragraph IDs.';
 const batchInstructions = '\nReview each article independently. Return one result per supplied article_id. Use only that article’s sentences, scoped paragraph_id values, actors, numbers and allowed product_ids. The shared products list defines those IDs. Never borrow claims or evidence from another article.';
 
-export function createReviewRelay({providers,prompt,quota,batching=false,batchSize=maxBatchArticles,batchJsonOnly=false,knownBusinessIds,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
+export function createReviewRelay({providers,prompt,quota,batching=false,batchSize=maxBatchArticles,batchJsonOnly=false,editorial=false,knownBusinessIds,fetchImpl=fetch,sleepImpl=sleep,now=Date.now,
   timeBudgetMs=1800000,rateWaitMs=30000,timeoutMs=45000,invoke=requestProvider}) {
   if (!Number.isInteger(batchSize) || batchSize<1 || batchSize>maxBatchArticles) throw new Error('Invalid review batch size');
   const start = now();
@@ -48,7 +48,7 @@ export function createReviewRelay({providers,prompt,quota,batching=false,batchSi
 
   async function exchange(packets,{supplement,batch=false,repair=false}={}) {
     const packet=packets[0];
-    const schema=batch?batchReviewSchema:compactReviewSchema;
+    const schema=reviewResponseSchema(batch,editorial);
     const basePrompt=prompt+(batch?batchInstructions:'');
     const choices = supplement?.provider ? providers.filter(e=>e.name===supplement.provider) : providers.slice(activeProvider);
     let failure;

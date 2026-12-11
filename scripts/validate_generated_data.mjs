@@ -572,7 +572,8 @@ for (const article of articles) {
   if (article.relevance === "低" && article.importance === "高") {
     throw new Error(`Low-relevance article must not be high priority: ${article.id}`);
   }
-  if (article.showByDefault === true && (article.relevance === "低" || article.importance === "低")) {
+  if (article.showByDefault === true && (article.importance === "低"
+    || (article.relevance === "低" && article.homepageQualityReview?.tier !== "observation"))) {
     throw new Error(`Low-relevance or low-priority article entered default feed: ${article.id}`);
   }
   if (article.v3Audit) {

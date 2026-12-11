@@ -1,5 +1,5 @@
 import { GEMINI_REVIEW_RULE_VERSION } from './cache.mjs';
-import { FULL_REVIEW_VERSION, MODEL_FINAL_REVIEW_VERSION, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
+import { FULL_REVIEW_VERSION, MODEL_FINAL_REVIEW_VERSION, editorialFields, isFullApprovalVersion, candidateIdentity, articleInWindow, hardExcluded, makeFullPacket,
   validateFullDecision, approveArticle, validFullApproval, compareNewAdmission } from './full-review.mjs';
 import { checkJudgment } from '../news-event-shadow/model-final.mjs';
 import { addAlternative, matchingAlternative, matchingFilingRelease, matchingOfficialDisclosure, publicSummary as cleanPublicSummary } from './evidence-input.mjs';
@@ -18,16 +18,25 @@ export function observationDisplayLimit(tier,articles) {
   return tier==='observation' && occupied>=limit ? {tier,limit,occupied} : null;
 }
 
-function validateModelFinalDecision(article,prepared,output,compactOutput,profile,now) {
-  if (!Array.isArray(output?.facts)) return {state:'invalid_response',reason:'invalid_fields'};
-  const tier=output.recommendation;
-  const fact=output.facts[0];
-  if (['focus','observation'].includes(tier) && !fact) return {state:'needs_evidence',reason:'no_supported_fact'};
-  const originalCitations=compactOutput?.facts?.[0]?.citations;
+const reviewGap=reason=>({state:'needs_evidence',reason,record:{evidenceIssue:reason,nextStep:'targeted_extraction'}});
+function validateModelFact(article,prepared,fact,tier,originalCitations,profile,now,editorial) {
+  if (editorial && Object.entries(editorialFields).some(([key,schema])=>typeof fact?.[key]!=='string'
+    || (schema.enum && !schema.enum.includes(fact[key])))) return reviewGap('missing_editorial_fields');
+  if (['unconfirmed','conflicting'].includes(fact?.claim_status)) return reviewGap('claim_requires_verification');
+  if (fact?.claim_status==='attributed_forecast' && fact.amount_kind==='committed_order') return reviewGap('conflicting_amount_status');
+  if (fact?.claim_status==='promotional') return {state:'archive',reason:'model_promotional'};
+  if (fact?.relevance==='unrelated') return {state:'archive',reason:'model_unrelated'};
+  if (fact?.relevance==='low' && tier==='focus') tier='observation';
+  if (['focus','observation'].includes(tier) && editorial && (!fact.relationship.trim() || !fact.affected_business.trim() || !fact.headline.trim())) {
+    return reviewGap('missing_business_relationship');
+  }
   const event=originalCitations && originalCitations.length!==fact?.citations?.length
     ? {...fact,citations:[]} : fact;
-  const checked=checkJudgment({article,prepared,judgment:{tier,event,
-    reason:tier==='archive'?'model_archive':'model_requested_evidence'},now});
+  const judgment={tier,event,reason:tier==='archive'?'model_archive':'model_requested_evidence'};
+  let checked=checkJudgment({article,prepared,judgment,now});
+  if (checked.reason==='invalid_event_date') {
+    checked=checkJudgment({article,prepared,judgment:{...judgment,event:{...event,event_date:''}},now});
+  }
   if (checked.state==='invalid_judgment') return {state:'invalid_response',reason:checked.reason || 'invalid_fields'};
   if (checked.state!=='ready_for_dedupe') return {...checked,
     ...(checked.reason==='citation_unlocatable'?{record:{evidenceIssue:checked.reason,nextStep:'targeted_extraction'}}:{})};
@@ -37,14 +46,29 @@ function validateModelFinalDecision(article,prepared,output,compactOutput,profil
   const mainEvent={...unifiedTagging.mainEvent,id:'full-text',
     domains:domain?[domain]:article.unifiedTagging?.mainEvent?.domains || []};
   const proof={...mechanics,version:MODEL_FINAL_REVIEW_VERSION,businessId,change:fact.change,citations:fact.citations};
+  if (editorial) Object.assign(proof,{relevance:fact.relevance,relationship:fact.relationship,
+    affectedBusiness:fact.affected_business,claimStatus:fact.claim_status,amountKind:fact.amount_kind,
+    headline:fact.headline,sourceTitle:article.title});
   const verified={subject:fact.subject,object:fact.object,kind:fact.kind,phase:proof.phase,businessId};
   const record={inputHash:prepared.hash,source:proof.evidenceSource,admission:'eligible',nextStep:'display_checks',
-    tier,eventKey:proof.key,change:fact.change,citations:fact.citations,verified};
-  return {state:'eligible',event:mainEvent,proof,verified,record,factChecks:[{state:'eligible',tier,verified,record}]};
+    tier,eventKey:proof.key,change:fact.change,citations:fact.citations,verified,relevance:proof.relevance,
+    relationship:proof.relationship,affectedBusiness:proof.affectedBusiness,amountKind:proof.amountKind,claimStatus:proof.claimStatus};
+  return {state:'eligible',event:mainEvent,proof,verified,record};
+}
+
+function validateModelFinalDecision(article,prepared,output,compactOutput,profile,now,editorial) {
+  if (!Array.isArray(output?.facts)) return {state:'invalid_response',reason:'invalid_fields'};
+  const checked=output.facts.map((fact,i)=>validateModelFact(article,prepared,fact,
+    editorial?fact.placement:output.recommendation,compactOutput?.facts?.[i]?.citations,profile,now,editorial));
+  const selected=checked.find(d=>d.proof?.tier==='focus') || checked.find(d=>d.state==='eligible')
+    || checked.find(d=>d.state==='needs_evidence') || checked[0];
+  if (!selected) return ['focus','observation'].includes(output.recommendation)?reviewGap('no_supported_fact')
+    : {state:output.recommendation,reason:output.recommendation==='archive'?'model_archive':'model_requested_evidence'};
+  return {...selected,factChecks:checked.map(({state,reason,verified,record})=>({state,reason,verified,tier:record?.tier,record}))};
 }
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, modelFinal = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
+  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, modelFinal = false, editorial = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
@@ -171,7 +195,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       continue;
     }
     if ((previousEntry && !pending.has(previousEntry.state)) || (!store?.fullIntake && previousFinal.has(id))) continue;
-    if (hardExcluded(article)) { update(id,entry,'archive','excluded_content'); continue; }
+    if (hardExcluded(article,editorial)) { update(id,entry,'archive','excluded_content'); continue; }
     stats.candidates++;
     const snapshot = q?.articleSnapshot;
     const cached = snapshot?.id===article.id && slug(snapshot)===slug(article) ? snapshot : null;
@@ -186,7 +210,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       const official=matchingOfficialDisclosure({...article,originalDisclosureUrl:original},aliases);
       if (official?.bodyEvidence?.length) {
         body=official.bodyEvidence;
-        input={kind:'official_disclosure',url:official.sourceUrl,sourceId:official.sourceId,originalDisclosureUrl:official.sourceUrl};
+        input={kind:'official_disclosure',url:official.sourceUrl,sourceId:official.sourceId,
+          publishedAt:official.publishedAt,originalDisclosureUrl:official.sourceUrl};
         usedFallback=true;
       }
     }
@@ -213,17 +238,21 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
         const official = matchingFilingRelease(article,supplied.filing || previousEntry?.filing,aliases);
         if (official) {
           body = official.bodyEvidence;
-          input = {kind:'filing_ir',url:official.sourceUrl,sourceId:official.sourceId};
+          input = {kind:'filing_ir',url:official.sourceUrl,sourceId:official.sourceId,publishedAt:official.publishedAt};
           usedFallback = true;
         } else if (reason==='index_only') { stats.filingDeferred++; }
       }
     }
     let recoveryReason;
-    const recoveryEvent = !body.length && ['request_failed','extraction_failed'].includes(reason) && article.sourceId!=='sec_edgar'
+    const recoveryEvent = !body.length && (['request_failed','extraction_failed'].includes(reason) || editorial && reason==='evidence_insufficient')
+      && article.sourceId!=='sec_edgar'
       ? evidenceEvent(article,publicSummary,profile) : null;
-    const adequateSummary = !collectionFailure || article.sourceId==='sec_edgar' ||
-      Boolean(publicSummary && recoveryEvent && locateEventEvidence(recoveryEvent,[publicSummary],profile));
-    if (!body.length && !adequateSummary && !hasRecoveryScope(article.title,publicSummary,profile)) {
+    const scoped=hasRecoveryScope(article.title,publicSummary,profile);
+    const summaryAlreadyInsufficient=editorial && previousEntry?.inputKind==='summary' && previousEntry.reason==='model_requested_evidence';
+    if (!body.length && summaryAlreadyInsufficient && !collectionFailure) reason='evidence_insufficient';
+    const adequateSummary = !summaryAlreadyInsufficient && ((!editorial && !collectionFailure) || article.sourceId==='sec_edgar' ||
+      Boolean(publicSummary && recoveryEvent && locateEventEvidence(recoveryEvent,[publicSummary],profile)));
+    if (!body.length && !adequateSummary && !scoped && !(editorial && relatedSources.has(article.sourceId))) {
       update(id,entry,'needs_evidence','evidence_recovery_outside_scope',{evidenceFailure:reason});
       continue;
     }
@@ -233,7 +262,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       const event=recoveryEvent;
       if (alternate && !event && (!collectionFailure || original)) {
         body = alternate.bodyEvidence;
-        input = {kind:'alternate',url:alternate.sourceUrl,sourceId:alternate.sourceId,
+        input = {kind:'alternate',url:alternate.sourceUrl,sourceId:alternate.sourceId,publishedAt:alternate.publishedAt,
           ...(alternate.originalDisclosureUrl?{originalDisclosureUrl:alternate.originalDisclosureUrl}:{})};
         usedFallback = true;
       } else if (event) {
@@ -266,7 +295,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     }
     if (reason && reason!=='index_only' && ['request_failed','extraction_failed'].includes(reason)) stats[reason]++;
     if (!body.length && publicSummary) stats.summaryAvailable++;
-    if (!body.length && publicSummary && adequateSummary) {
+    const reviewableSummary=editorial && !summaryAlreadyInsufficient && publicSummary
+      && publicSummary.length >= (/[\p{Script=Han}]/u.test(publicSummary)?32:75);
+    if (!body.length && publicSummary && (adequateSummary || reviewableSummary)) {
       body = [publicSummary];
       input = {kind:'summary',url:article.sourceUrl};
     }
@@ -283,7 +314,8 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       if (isNew) stats.newWithEvidence++;
       if (usedFallback) stats.alternateSource++;
     }
-    const prepared = makeFullPacket(article,body,profile,relatedSources,input);
+    const inScope=editorial && (scoped || article.sourceCategory==='official' || hasRecoveryScope(article.title,body.join(' '),profile));
+    const prepared = makeFullPacket(article,body,profile,inScope?new Set([article.sourceId]):relatedSources,input);
     if (prepared.reason) {
       if (prepared.reason==='evidence_insufficient') {
         stats.evidence_insufficient++;
@@ -369,7 +401,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       if (!relay && [400,401,403,404,429].includes(response.error?.status)) providerStopped=true;
       continue;
     }
-    const decision = modelFinal ? validateModelFinalDecision(c.article,c.prepared,modelOutput,response.compactOutput,profile,now)
+    const decision = modelFinal ? validateModelFinalDecision(c.article,c.prepared,modelOutput,response.compactOutput,profile,now,editorial)
       : validateFullDecision(c.article,c.prepared,modelOutput,profile);
     if (decision.state==='invalid_response') {
       if (!c.supplement) update(c.id,c.entry,'retry',decision.reason);
@@ -383,10 +415,13 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     };
     if (!relay || !c.supplement || decision.state==='eligible') results.push(result);
     if (decision.state!=='eligible') {
-      if (allowSupplements && !c.supplement && c.isNew && supplements+supplementQueue.length<2
-        && ['focus','observation'].includes(modelOutput.recommendation) && modelOutput.facts?.length
+      if (allowSupplements && !c.supplement && (c.isNew || editorial) && supplements+supplementQueue.length<2
+        && (editorial || ['focus','observation'].includes(modelOutput.recommendation)) && modelOutput.facts?.length
         && decision.record?.nextStep==='targeted_extraction') {
-        supplementQueue.push({...c,supplement:{reason:decision.reason,output:modelOutput,compactOutput:response.compactOutput,provider:response.provider}});
+        const disputed=decision.factChecks?.findIndex(f=>f.reason===decision.reason);
+        const compactOutput=editorial && disputed>=0 && response.compactOutput?.facts?.[disputed]
+          ? {...response.compactOutput,facts:[response.compactOutput.facts[disputed]]} : response.compactOutput;
+        supplementQueue.push({...c,supplement:{reason:decision.reason,output:modelOutput,compactOutput,provider:response.provider}});
       }
       if (c.supplement) continue; // Keep the first verified outcome if a supplement cannot repair it.
       if (decision.state==='needs_evidence') c.stats.evidence_insufficient++;
@@ -420,7 +455,7 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       if (original) output.set(c.id,{...original,v3Audit:{...original.v3Audit,homepageDuplicateOf:deduped.duplicateOf}});
       continue;
     }
-    const displayLimit=observationDisplayLimit(decision.record.tier,[...pinned.values()]);
+    const displayLimit=!editorial && observationDisplayLimit(decision.record.tier,[...pinned.values()]);
     if (displayLimit) {
       c.stats.qualifiedNotShown++;
       recordDisposition('qualified_not_shown','observation_limit',{displayLimit});
@@ -437,6 +472,24 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   }),{requests:0,inputTokens:0,outputTokens:0}) : {requests,inputTokens,outputTokens};
   const finalResults = relay ? [...new Map(results.filter(r=>r.attemptKind!=='supplement' || r.status==='completed')
     .map(r=>[r.candidateId,r])).values()] : results;
+  // The default 30-day homepage and the browser use the same ordering. All
+  // approved observations remain in the snapshot and in the dedupe reference.
+  const rank=label=>({高:3,中:2,低:1}[label] || 0);
+  const observations=[...pinned].filter(([,a])=>a.homepageQualityReview?.tier==='observation')
+    .sort(([,a],[,b])=>rank(b.importance)-rank(a.importance) || b.publishedAt.localeCompare(a.publishedAt)
+      || rank(b.relevance)-rank(a.relevance) || a.id.localeCompare(b.id));
+  const overflow=new Set(editorial?observations.slice(3).map(([id])=>id):[]);
+  const admitted=finalResults.filter(r=>r.decision==='eligible');
+  const accepted=diagnostics.filter(d=>d.state==='approved');
+  const totals=(rows,classify)=>({focus:rows.filter(r=>classify(r).tier==='focus').length,
+    observation:rows.filter(r=>classify(r).tier==='observation').length,
+    lowObservation:rows.filter(r=>classify(r).tier==='observation' && classify(r).relevance==='low').length});
+  const displayed=accepted.filter(d=>!overflow.has(d.candidateId));
+  if (editorial) {
+    for (const row of [...accepted,...finalResults.filter(r=>r.disposition?.state==='approved')]) {
+      if (overflow.has(row.candidateId)) row.displayReason='observation_limit';
+    }
+  }
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
   return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),
       fullReviewVersion:modelFinal?MODEL_FINAL_REVIEW_VERSION:FULL_REVIEW_VERSION,fullIntake,
@@ -448,7 +501,10 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,
       hideRecommendations:results.filter(x=>x.modelOutput?.recommendation==='archive').length,
       providerStopped,approved:diagnostics.filter(x=>x.state==='approved').length,
-      qualifiedNotShown:diagnostics.filter(x=>x.state==='qualified_not_shown').length,
+      qualifiedNotShown:editorial?accepted.length-displayed.length:diagnostics.filter(x=>x.state==='qualified_not_shown').length,
+      ...(editorial?{contentAdmission:totals(admitted,r=>r.factChecks.find(f=>f.state==='eligible' && f.tier===r.disposition?.reason)?.record
+        || r.factChecks.find(f=>f.state==='eligible' && f.tier==='focus')?.record || r.factChecks.find(f=>f.state==='eligible')?.record || {}),
+        newDisplay:totals(displayed,r=>r.eventEvidence || {}),observationOverflow:overflow.size}:{}),
       pinned:pinned.size-diagnostics.filter(x=>x.state==='approved').length},
     usage:actualUsage};
 }

@@ -216,7 +216,8 @@ function getFilteredArticles() {
       (a, b) =>
         getImportanceRank(b.importance) - getImportanceRank(a.importance) ||
         getRelevanceRank(b.relevance) - getRelevanceRank(a.relevance) ||
-        b.publishedAt.localeCompare(a.publishedAt)
+        b.publishedAt.localeCompare(a.publishedAt) ||
+        a.id.localeCompare(b.id)
     );
 }
 
@@ -786,11 +787,13 @@ function renderArticles() {
   const filtered = getFilteredArticles();
   const total = getVisibleRangeArticles().length;
   const hidden = getRangeArticles().filter((article) => article.showByDefault === false).length;
+  const observations = state.relevance === "默认" ? filtered.filter(article => article.homepageQualityReview?.tier === "observation") : [];
+  const visibleCount = filtered.length - Math.max(0, observations.length - 3);
 
   document.getElementById("result-count").textContent =
     state.lang === "zh"
-      ? `${filtered.length} 条信息 · 当前视图共 ${total} 条${state.relevance === "默认" && hidden ? ` · ${t("hiddenLow")} ${hidden} 条` : ""}`
-      : `${filtered.length} ${t("items")} · ${total} ${t("currentView")}${state.relevance === "默认" && hidden ? ` · ${hidden} ${t("hidden")}` : ""}`;
+      ? `${visibleCount} 条信息 · 当前视图共 ${total} 条${state.relevance === "默认" && hidden ? ` · ${t("hiddenLow")} ${hidden} 条` : ""}`
+      : `${visibleCount} ${t("items")} · ${total} ${t("currentView")}${state.relevance === "默认" && hidden ? ` · ${hidden} ${t("hidden")}` : ""}`;
   const articleCard = (article) => {
     const source = getSource(article);
     const relevance = article.relevance || "中";
@@ -825,11 +828,16 @@ function renderArticles() {
       </article>
     `;
   };
-  const observations = state.relevance === "默认" ? filtered.filter(article => article.homepageQualityReview?.tier === "observation") : [];
   const primary = filtered.filter(article => !observations.includes(article));
+  const visibleObservations = observations.sort((a, b) =>
+    getImportanceRank(b.importance) - getImportanceRank(a.importance) ||
+    b.publishedAt.localeCompare(a.publishedAt) ||
+    getRelevanceRank(b.relevance) - getRelevanceRank(a.relevance) ||
+    a.id.localeCompare(b.id)
+  ).slice(0, 3);
   const observationHeading = state.lang === "zh" ? "行业观察" : "Industry Watch";
   document.getElementById("article-list").innerHTML = (primary.map(articleCard).join("")
-    + (observations.length ? `<div class="section-heading"><h2>${observationHeading}</h2></div>${observations.map(articleCard).join("")}` : ""))
+    + (visibleObservations.length ? `<div class="section-heading"><h2>${observationHeading}</h2></div>${visibleObservations.map(articleCard).join("")}` : ""))
     || `<div class="empty">${t("noResults")}</div>`;
 }
 

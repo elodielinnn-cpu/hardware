@@ -16,6 +16,13 @@ const factKinds = ['product_change','engineering_result','adoption_or_delivery',
   'collaboration','operating_change','market_shift','policy_or_supply_risk','customer_compliance'];
 const evidenceRoles = ['action','subject','object','value','status','downstream'];
 const strings = ['subject','object','object_type','change','business_id','status','event_date','kind'];
+export const editorialFields = {
+  relevance:{type:'string',enum:['high','medium','low','unrelated']},
+  relationship:{type:'string'},affected_business:{type:'string'},headline:{type:'string'},
+  placement:{type:'string',enum:reviewTiers},
+  claim_status:{type:'string',enum:['confirmed','attributed_forecast','unconfirmed','conflicting','promotional']},
+  amount_kind:{type:'string',enum:['none','forecast','committed_order','transaction','other']}
+};
 const citationSchema = {type:'object',properties:{
   paragraph_id:{type:'string'},quote:{type:'string'},role:{type:'string',enum:evidenceRoles}
 },required:['paragraph_id','quote','role']};
@@ -101,9 +108,9 @@ export const articleInWindow = (article, now) => {
   return Number.isInteger(age) && age>=0 && age<30;
 };
 
-export function hardExcluded(article) {
+export function hardExcluded(article,allowRumor=false) {
   return article.v3Audit?.decisionGate==='content_type' || isSponsored(article.title)
-    || isConsumerStory(article) || rumor.test(article.title || '');
+    || isConsumerStory(article) || (!allowRumor && rumor.test(article.title || ''));
 }
 
 export function makeFullPacket(article, body, profile, relatedSources, evidenceSource = {kind:'body',url:article.sourceUrl}) {
@@ -557,12 +564,16 @@ export function approveArticle(article, decision, now) {
     || [article.summary,article.summaryZh,article.summaryEn].some(summary=>summary && !supportsQuantities(summary,evidence));
   const checked = modelFinal ? safeText(proof.change) : needsSummary ? safeText(event.evidence) : article.summary;
   const summary = needsSummary && !/[.!?。！？]$/u.test(checked) ? checked+(article.originalLanguage==='zh'?'。':'.') : checked;
-  if (needsSummary && (summary.length < (article.originalLanguage==='zh'?28:60)
-    || normalizeText(summary)===normalizeText(article.title))) return null;
+  const headline=proof.headline ? safeText(proof.headline) : article.title;
+  const minLength=proof.headline ? (/[\p{Script=Han}]/u.test(summary)?20:50) : article.originalLanguage==='zh'?28:60;
+  if (needsSummary && (summary.length < minLength || normalizeText(summary)===normalizeText(headline))) return null;
   const accepted = {...article,summary,showByDefault:true,
+    ...(proof.headline?{title:headline,titleZh:article.originalLanguage==='zh'?headline:'',
+      titleEn:article.originalLanguage==='zh'?'':headline}:{}),
     ...(needsSummary ? {summaryZh:article.originalLanguage==='zh'?summary:'',
       summaryEn:article.originalLanguage==='zh'?'':summary} : {}),
-    relevance:article.relevance==='高'?'高':'中',importance:article.importance==='高'?'高':'中',
+    relevance:modelFinal && proof.relevance ? {high:'高',medium:'中',low:'低'}[proof.relevance]
+      : article.relevance==='高'?'高':'中',importance:article.importance==='高'?'高':'中',
     defaultFeedAudit:{...article.defaultFeedAudit,defaultHideReason:'',eventType:event.eventType,
       eventEvidenceText:event.evidence,eventStage:event.stage==='planned'?(proof.kind==='market_shift' && explicitForecast.test(event.evidence)?'forecast':'confirmed_future'):
         event.stage==='validation'?'preparation_validation':'occurred',
@@ -594,7 +605,8 @@ export function compareNewAdmission(candidate, existing, queue) {
   const disclosure = canonicalUrl(current?.evidenceSource?.originalDisclosureUrl);
   const resourceUrls = [candidate.sourceUrl,current?.evidenceSource?.url].map(canonicalUrl).filter(Boolean);
   const origins = new Set();
-  const milestones = new Set(['contracted','validated','shipped','in_use','in_production','construction_started','acquisition_closed']);
+  const milestones = new Set(['planned','displayed','announced','contracted','pilot','validated','shipped','in_use','in_production',
+    'construction_started','acquisition_closed']);
   const comparable = [];
   for (const old of existing) {
     const prior = old.homepageQualityReview;

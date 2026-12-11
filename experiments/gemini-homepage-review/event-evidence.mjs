@@ -24,7 +24,7 @@ const eventTypes = [
 const prospective = /\b(?:will|plans?|planned|proposed|intends?|expects?|targets?|scheduled)\b|\bto\s*$|拟|计划|预计|将于|意向/iu;
 const speculative = /\b(?:unconfirmed|rumou?rs?|not yet|has not|may|could|in talks|non[- ]binding)\b|传闻|尚未|未签|磋商|谈判|意向书/iu;
 const nonNews = /\b(?:sponsored|opinion|white ?paper|webinar)\b|宣传稿|广告|白皮书/iu;
-const relevantHardware = /\b(?:servers?|server racks?|(?:data center|liquid) cooling|heat exchang(?:ers?|e)|fiber[- ]optic|optical|interconnect|5g core|power distribution|harness(?:es)?|zonal controllers?)\b|整机服务器|服务器|液冷|高速互连|光模块|配电|汽车线束|域控/iu;
+const relevantHardware = /\b(?:servers?|server racks?|data cent(?:er|re)s?|liquid cooling|heat exchang(?:ers?|e)|fiber[- ]optic|optical|interconnect|5g core|power distribution|harness(?:es)?|zonal controllers?|automotive electronics|rear[- ]door|fan walls?)\b|整机服务器|服务器|数据中心|資料中心|液冷|高速互连|光模块|配电|汽车线束|汽车电子|域控|风墙/iu;
 const generics = new Set(['AI','CPU','GPU','HPC','NAND','DRAM','CPO','CDU','OEM','MW','GW','USD','EUR','US','UK','EU']);
 const cleanLead = value => clean(String(value || '')).replace(/[\u0000-\u001f]/gu,' ').trim();
 const split = text => evidenceSentences(text).flatMap(sentence=>sentence.split(/[;；]/u));
@@ -159,6 +159,7 @@ export function restrictEventEvidence(article,event,other,match,method) {
   const references=match.linkedEvidence || (match.context?[match.context]:[]);
   return {body:[match.sentence,...references.map(ref=>ref.sentence)],input:{
     kind:other.sourceCategory==='official'?'official_disclosure':'alternate',url:other.sourceUrl,sourceId:other.sourceId,
+    publishedAt:other.publishedAt,
     ...(other.originalDisclosureUrl || other.sourceCategory==='official'
       ? {originalDisclosureUrl:other.originalDisclosureUrl || other.sourceUrl} : {}),
     eventEvidence:{method,key:event.key,discoveredUrl:article.sourceUrl,sourceParagraph:match.sourceParagraph,
@@ -249,7 +250,7 @@ export function createEvidenceSearch({apiKey,limit,allowedHosts,fetchImpl=fetch}
           if (!body || !Number.isFinite(Date.parse(body.date))
             || Math.abs(Date.parse(body.date)-Date.parse(article.publishedAt))>3*86400000) continue;
           const match=locateEventEvidence(event,body.paragraphs,profile);
-          if (match) return Object.assign(result,{state:'matched',other:{sourceUrl:url.href},match});
+          if (match) return Object.assign(result,{state:'matched',other:{sourceUrl:url.href,publishedAt:body.date},match});
         } catch { /* A failed public page is simply an unavailable candidate. */ }
       }
       return result;

@@ -89,6 +89,48 @@ const confirmedButOutOfScope=await runFullReview({...modelFinalOptions,
   request:async()=>({finishReason:'STOP',modelOutput:{recommendation:'archive',facts:[{...modeled.facts[0],status:'in_production'}]}})});
 assert.equal(confirmedButOutOfScope.summary.approved,0);
 assert.equal(confirmedButOutOfScope.results[0].disposition.state,'archive');
+
+const observationFacts = ['Orion','Lyra','Hydra','Pegasus'].map(object=>{
+  const change=`Acme forecasts future enterprise storage demand for the ${object} market, with potential implications for server storage design.`;
+  return {subject:'Acme',object,object_type:'enterprise storage',change,business_id:'',kind:'market_shift',status:'planned',
+    event_date:'2027',headline:`${object} enterprise storage demand outlook`,relevance:'low',
+    relationship:'The enterprise storage forecast informs server storage design.',affected_business:'Server storage',
+    placement:'observation',claim_status:'attributed_forecast',amount_kind:'forecast',citations:[citation('value',change)]};
+});
+const observationArticles=observationFacts.map((fact,i)=>fixture('obs-'+i,fact.headline));
+const observationRun=await runFullReview(review({
+  modelFinal:true,editorial:true,fresh:observationArticles,
+  bodies:Object.fromEntries(observationArticles.map((a,i)=>[a.id,[observationFacts[i].change]])),
+  request:async packet=>{
+    const fact=observationFacts[Number(packet.candidateId.at(-1))];
+    return {finishReason:'STOP',modelOutput:{recommendation:'observation',facts:[
+      {...fact,amount_kind:'committed_order'},fact
+    ]}};
+  }
+}));
+assert.equal(observationRun.summary.contentAdmission.lowObservation,4);
+assert.equal(observationRun.summary.newDisplay.lowObservation,3);
+assert.equal(observationRun.summary.qualifiedNotShown,1);
+assert.ok(observationRun.articles.every(a=>validFullApproval(a) && a.relevance==='低'
+  && a.homepageQualityReview.amountKind==='forecast' && a.homepageQualityReview.date===''));
+assert.ok(observationRun.results.every(r=>r.factChecks[0].reason==='conflicting_amount_status'));
+const nextObservationRun=await runFullReview(review({modelFinal:true,editorial:true,
+  previous:observationRun.articles,store:observationRun.store,request:async()=>assert.fail('Historical observations are retained')}));
+assert.deepEqual(nextObservationRun.articles,observationRun.articles);
+const plannedCard=observationRun.articles.find(a=>a.id==='obs-0');
+const followup=fixture('observation-followup','Orion storage market now shows a manufacturing increase');
+const progress='Acme reports the Orion enterprise storage production line has started, after previously publishing a demand forecast.';
+const released=await runFullReview(review({modelFinal:true,editorial:true,fresh:[followup],previous:[plannedCard],
+  bodies:{[followup.id]:[progress]},request:async()=>({finishReason:'STOP',modelOutput:{recommendation:'observation',facts:[
+    {...observationFacts[0],headline:followup.title,status:'in_production',claim_status:'confirmed',amount_kind:'none',
+      change:progress,citations:[citation('status',progress)]}
+  ]}})}));
+assert.equal(released.summary.approved,1);
+assert.deepEqual(released.articles.find(a=>a.id===plannedCard.id),plannedCard);
+const sponsored=fixture('sponsored','Sponsored: New enterprise storage component');
+const promotionalRun=await runFullReview(review({modelFinal:true,editorial:true,fresh:[sponsored],
+  bodies:{sponsored:[progress]},request:async()=>assert.fail('Sponsored articles must not be sent')}));
+assert.equal(promotionalRun.diagnostics[0].reason,'excluded_content');
 assert.equal(validateFullDecision(a, prepared, outputFor(launch, {business_id:'made_up'}), profile).proof.businessId, 'coolant_distribution_unit');
 const independent = validateFullDecision(a,prepared,outputFor(launch,{status:'shipped',
   citations:[citation('action',launch),citation('status','shipping','p2')]}),profile);

@@ -140,6 +140,11 @@ jobs:
           console.log(`- Articles selected / completed / failed / deferred: ${report.summary.selected}/${report.summary.completed}/${report.summary.failed}/${report.summary.deferred}`);
           console.log(`- Model recommendations (focus or observation / archive): ${report.summary.showRecommendations}/${report.summary.hideRecommendations}`);
           console.log(`- New approvals / retained published articles: ${report.summary.approved}/${report.summary.pinned}`);
+          if (report.summary.newDisplay) {
+            const {focus, observation, lowObservation} = report.summary.newDisplay;
+            console.log(`- Newly displayed (focus / observation / low-relevance observation): ${focus}/${observation}/${lowObservation}`);
+            console.log(`- Qualified observations outside the default slots: ${report.summary.observationOverflow}`);
+          }
           for (const [provider, usage] of Object.entries(report.providers?.providers || {})) {
             console.log(`- ${provider} (${usage.modelId}): ${usage.calls} calls, ${usage.inputTokens}/${usage.outputTokens} input/output tokens, ${usage.stopReason || "available"}`);
             if (usage.dailyUsage) console.log(`  - Quota window: ${usage.dailyUsage.calls}/${usage.dailyLimits.calls} requests, ${usage.dailyUsage.inputTokens}/${usage.dailyUsage.outputTokens} input/output tokens`);

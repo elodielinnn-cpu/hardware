@@ -4438,7 +4438,7 @@ async function collectV3EditorialArticles() {
   const pendingReview = process.env.NEWS_FULL_REVIEW_BODIES
     ? JSON.parse(await fs.readFile(process.env.GEMINI_REVIEW_STORE_PATH || "outputs/gemini-homepage-review/latest.json","utf8")).fullIntake || {}
     : {};
-  const bodyPending = new Set(["body_unavailable","body_insufficient","request_failed","extraction_failed","evidence_insufficient"]);
+  const bodyPending = new Set(["body_unavailable","body_insufficient","request_failed","extraction_failed","evidence_insufficient","model_requested_evidence"]);
   const collectionTime = new Date().toISOString();
   const retryCooling = id => pendingReview[id]?.nextAttemptAt > collectionTime;
   const needsReviewBody = id => bodyPending.has(pendingReview[id]?.reason) && !retryCooling(id);

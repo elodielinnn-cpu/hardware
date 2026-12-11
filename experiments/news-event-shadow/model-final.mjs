@@ -4,7 +4,7 @@ import { normalizeText } from '../news-filter-v3/business-profile.mjs';
 const stages = new Map(Object.entries({announced:'published',planned:'planned',validated:'validation',contracted:'published',
   construction_started:'published',in_progress:'published',shipped:'initial_use',in_use:'initial_use',
   in_production:'initial_use',acquisition_closed:'published',resources_reallocated:'published',
-  unknown:'unknown',not_applicable:'not_applicable'}));
+  displayed:'published',pilot:'validation',unknown:'unknown',not_applicable:'not_applicable'}));
 const types = {product_change:'product',engineering_result:'technology',adoption_or_delivery:'order',
   procurement:'order',capacity_change:'investment',collaboration:'partnership',operating_change:'operations',
   market_shift:'operations',policy_or_supply_risk:'risk',customer_compliance:'risk'};

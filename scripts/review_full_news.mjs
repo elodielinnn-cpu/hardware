@@ -42,10 +42,10 @@ const allowedHosts = [...new Set([
 ))];
 const searchEvidence=createEvidenceSearch({apiKey:process.env.BRAVE_SEARCH_API_KEY,
   limit:Number(process.env.NEWS_EVIDENCE_SEARCH_LIMIT || 0),allowedHosts});
-const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,modelFinal:true,
+const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,modelFinal:true,editorial:true,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,searchEvidence,
   relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
-    batching:process.env.NEWS_BATCH_REVIEW==='true',knownBusinessIds:profile.productsById,
+    batching:process.env.NEWS_BATCH_REVIEW==='true',editorial:true,knownBusinessIds:profile.productsById,
     timeBudgetMs:reviewTimeBudget(process.env),
     timeoutMs:Number(process.env.GEMINI_ARTICLE_TIMEOUT_MS || 45000)})
 });
@@ -72,7 +72,7 @@ const sourceReviewNotes = {
   newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
 };
 const checkpointOnly = !outcome.summary.completed && (outcome.summary.deferred || outcome.summary.failed);
-const report = {version:MODEL_FINAL_REVIEW_VERSION,reviewProtocol:'compact-sentence-model-final-v1',
+const report = {version:MODEL_FINAL_REVIEW_VERSION,reviewProtocol:'compact-sentence-model-final-v2',
   manifestStatus:checkpointOnly?'checkpoint':'ready',sourceGeneration:fresh.metadata,
   reviewedAt:now.toISOString(),summary:outcome.summary,usage:outcome.usage,providers:outcome.relay,results:outcome.results,
   decisions:outcome.diagnostics,evidenceRecoveries:outcome.evidenceRecoveries,sourceReview,sourceReviewNotes};
