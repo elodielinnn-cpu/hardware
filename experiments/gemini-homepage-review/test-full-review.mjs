@@ -114,9 +114,63 @@ assert.equal(observationRun.summary.qualifiedNotShown,1);
 assert.ok(observationRun.articles.every(a=>validFullApproval(a) && a.relevance==='低'
   && a.homepageQualityReview.amountKind==='forecast' && a.homepageQualityReview.date===''));
 assert.ok(observationRun.results.every(r=>r.factChecks[0].reason==='conflicting_amount_status'));
+assert.equal(observationRun.articles.filter(a=>a.showByDefault).length,3);
 const nextObservationRun=await runFullReview(review({modelFinal:true,editorial:true,
   previous:observationRun.articles,store:observationRun.store,request:async()=>assert.fail('Historical observations are retained')}));
 assert.deepEqual(nextObservationRun.articles,observationRun.articles);
+
+function roundItems(ids,relevance,publishedAt) {
+  return ids.map(id=>{
+    const article=fixture(id,`${id} supply update`,{publishedAt});
+    const change=`Independent market research estimates an increase in ${id} demand next quarter, with implications for enterprise procurement.`;
+    const fact={...observationFacts[0],object:id,change,headline:`${id} procurement outlook`,relevance,
+      placement:relevance==='low'?'observation':'focus',citations:[citation('value',change)]};
+    return {article,fact};
+  });
+}
+function runRound(roundId,items,before,request) {
+  return runFullReview(review({roundId,modelFinal:true,editorial:true,
+    fresh:items.map(x=>x.article),previous:before?.articles || [],store:before?.store || {},
+    bodies:Object.fromEntries(items.map(x=>[x.article.id,[x.fact.change]])),
+    request:request || (async packet=>({finishReason:'STOP',modelOutput:{
+      recommendation:items.find(x=>x.article.id===packet.candidateId).fact.placement,
+      facts:[items.find(x=>x.article.id===packet.candidateId).fact]
+    }}))}));
+}
+const morning=await runRound('morning',roundItems(['copper','fiber','harness'],'low','2026-11-28'));
+const noon=await runRound('noon',roundItems(['cooling','busbar','relays','backplanes'],'low','2026-11-29'),morning);
+const afternoonItems=roundItems(['servers','networking','chassis','power'],'medium','2026-11-30');
+const afternoon=await runRound('afternoon',afternoonItems,noon);
+const retryAfternoon=await runRound('afternoon',afternoonItems,afternoon,async()=>assert.fail('Retry must use the saved round'));
+const laterRound=await runRound('later',[],retryAfternoon);
+assert.equal(morning.summary.newDisplay.lowObservation,3);
+assert.equal(noon.summary.newDisplay.lowObservation,3);
+assert.equal(noon.summary.observationOverflow,1);
+assert.equal(afternoon.summary.homepageRound.highMedium,4);
+assert.equal(afternoon.summary.newDisplay.focus,4);
+assert.equal(afternoon.summary.newDisplay.lowObservation,0);
+assert.equal(afternoon.articles.filter(a=>a.showByDefault).length,10);
+assert.equal(retryAfternoon.summary.homepageRound.reused,true);
+assert.deepEqual(retryAfternoon.summary.homepageRound.admittedIds,afternoon.summary.homepageRound.admittedIds);
+assert.deepEqual(retryAfternoon.articles.filter(a=>a.showByDefault).sort((a,b)=>a.id.localeCompare(b.id)),
+  afternoon.articles.filter(a=>a.showByDefault).sort((a,b)=>a.id.localeCompare(b.id)));
+assert.equal(laterRound.summary.newDisplay.lowObservation,1);
+assert.equal(laterRound.articles.filter(a=>a.showByDefault).length,11);
+for (const first of morning.articles.filter(a=>a.showByDefault)) {
+  assert.deepEqual(afternoon.articles.find(a=>a.id===first.id),first);
+  assert.equal(afternoon.store.fullIntake[first.id].homepageAdmissionRound,'morning');
+}
+const mixed=await runRound('mixed',[
+  ...roundItems(['switches'],'medium','2026-11-30'),
+  ...roundItems(['controllers','interconnects','coldplates'],'low','2026-11-30')
+],afternoon);
+assert.equal(mixed.summary.homepageRound.highMedium,1);
+assert.equal(mixed.summary.newDisplay.lowObservation,2);
+assert.equal(mixed.articles.filter(a=>a.showByDefault).length,13);
+const expired=await runFullReview(review({modelFinal:true,editorial:true,roundId:'after-window',
+  previous:mixed.articles,store:mixed.store,now:new Date('2026-12-31T03:00:00Z'),
+  request:async()=>assert.fail('Expired cards must not be reviewed')}));
+assert.equal(expired.articles.filter(a=>a.showByDefault).length,0);
 const plannedCard=observationRun.articles.find(a=>a.id==='obs-0');
 const followup=fixture('observation-followup','Orion storage market now shows a manufacturing increase');
 const progress='Acme reports the Orion enterprise storage production line has started, after previously publishing a demand forecast.';

@@ -43,6 +43,7 @@ const allowedHosts = [...new Set([
 const searchEvidence=createEvidenceSearch({apiKey:process.env.BRAVE_SEARCH_API_KEY,
   limit:Number(process.env.NEWS_EVIDENCE_SEARCH_LIMIT || 0),allowedHosts});
 const outcome = await runFullReview({fresh:fresh.articles,previous:previous.articles,store,queue,modelFinal:true,editorial:true,
+  roundId:process.env.GITHUB_RUN_ID,
   bodies:bodies.articles,alternatives:bodies.alternatives,discovery:bodies.discovery,collectionAt:bodies.generatedAt,resolveFiling:article=>fetchFilingEvidence(article,fetch,now),profile, relatedSources:new Set(bodies.relatedSources),now,searchEvidence,
   relay:createReviewRelay({providers:reviewProviders(process.env,providers),prompt,quota:openReviewQuota(),
     batching:process.env.NEWS_BATCH_REVIEW==='true',editorial:true,knownBusinessIds:profile.productsById,
@@ -67,7 +68,7 @@ const sourceReviewNotes = {
   newAdmitted:'First-discovered candidates that passed evidence and admission rules, before publication deduplication.',
   newHistoricalDuplicates:'First-discovered candidates matched to cards already published before this run.',
   firstDiscoveredApproved:'First-discovered candidates added to the homepage after deduplication.',
-  qualifiedNotShown:'Evidence and deduplication passed; the display tier was full.',
+  qualifiedNotShown:'Low-relevance observations eligible for a future homepage round.',
   providedEventEvidence:'Events admitted using evidence from this source in place of a different, unavailable source; counted before deduplication.',
   newReviewDeferred:'First-discovered candidates ready for model review but deferred by execution limits.'
 };

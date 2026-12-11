@@ -44,7 +44,43 @@ jobs:
           # Node 26 bundles the Undici fix for crashes when a peer closes a paused HTTP response.
           node-version: "26.14.0"
 
+      - name: Restore the reviewed result for this run
+        if: github.run_attempt > 1
+        id: restore-round
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/reviewed-news-round
+          key: reviewed-news-round-v1-${{ github.run_id }}
+
+      - name: Select new review or retry
+        id: round
+        env:
+          ROUND_RESTORED: ${{ steps.restore-round.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if node -e 'process.exit(Object.hasOwn(require("./outputs/gemini-homepage-review/latest.json").homepageRounds || {}, process.env.GITHUB_RUN_ID) ? 0 : 1)'; then
+            echo 'state=published' >> "$GITHUB_OUTPUT"
+            echo 'This round has already been published.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$ROUND_RESTORED" == 'true' ]]; then
+            checkpoint="$RUNNER_TEMP/reviewed-news-round"
+            if ! git rev-parse HEAD:real-data.js HEAD:outputs/gemini-homepage-review/latest.json | diff - "$checkpoint/base"; then
+              echo '::error::A later run changed the published snapshot or review ledger. Start a new run to keep the newer data.'
+              exit 1
+            fi
+            cp "$checkpoint/real-data.js" "$checkpoint/taxonomy.js" ./
+            cp "$checkpoint/real-data.js" "$checkpoint/taxonomy.js" site/
+            cp "$checkpoint/latest.json" "$checkpoint/run-result.json" "$checkpoint/candidates.json" "$GEMINI_REVIEW_OUTPUT_DIR/"
+            quota="$GEMINI_REVIEW_OUTPUT_DIR/provider-quota.json"
+            if [[ "$(git hash-object "$quota")" == "$(cat "$checkpoint/quota-base")" ]]; then
+              cp "$checkpoint/provider-quota.json" "$quota"
+            fi
+            echo 'state=restored' >> "$GITHUB_OUTPUT"
+          else
+            echo 'state=collect' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Restore V3 deferred candidate queue
+        if: steps.round.outputs.state == 'collect'
         continue-on-error: true
         uses: actions/cache@v4
         with:
@@ -54,6 +90,7 @@ jobs:
             news-v3-deferred-${{ runner.os }}-
 
       - name: Collect and screen unpublished candidates
+        if: steps.round.outputs.state == 'collect'
         timeout-minutes: 15
         env:
           RECOVERY_COMMIT: ${{ inputs.restore_reviewed_commit }}
@@ -82,6 +119,7 @@ jobs:
 
       - name: Review before publication
         id: review
+        if: steps.round.outputs.state == 'collect'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -102,11 +140,35 @@ jobs:
           GROQ_FREE_TPM: ${{ vars.GROQ_FREE_TPM }}
         run: node scripts/review_full_news.mjs "$RUNNER_TEMP/previous-reviewed-news.js" "$RUNNER_TEMP/full-review-bodies.json"
 
+      - name: Prepare completed round checkpoint
+        id: checkpoint
+        if: steps.review.outcome == 'success'
+        run: |
+          set -euo pipefail
+          if node -e 'process.exit(require("./outputs/gemini-homepage-review/run-result.json").manifestStatus === "ready" ? 0 : 1)'; then
+            checkpoint="$RUNNER_TEMP/reviewed-news-round"
+            mkdir -p "$checkpoint"
+            git rev-parse HEAD:real-data.js HEAD:outputs/gemini-homepage-review/latest.json > "$checkpoint/base"
+            cp real-data.js taxonomy.js "$GEMINI_REVIEW_STORE_PATH" "$GEMINI_RUN_REPORT_PATH" "$GEMINI_REVIEW_CANDIDATES_PATH" "$checkpoint/"
+            quota="$GEMINI_REVIEW_OUTPUT_DIR/provider-quota.json"
+            git rev-parse "HEAD:$quota" > "$checkpoint/quota-base"
+            cp "$quota" "$checkpoint/"
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save selections before publication
+        if: steps.checkpoint.outputs.ready == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/reviewed-news-round
+          key: reviewed-news-round-v1-${{ github.run_id }}
+
       - name: Save model quota usage
-        if: always() && steps.review.outcome != 'skipped'
+        if: always() && (steps.round.outputs.state == 'restored' || (steps.round.outputs.state == 'collect' && steps.review.outcome != 'skipped'))
         run: bash scripts/save_review_quota.sh
 
       - name: Publish only reviewed decisions
+        if: steps.round.outputs.state == 'collect' || steps.round.outputs.state == 'restored'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -143,7 +205,8 @@ jobs:
           if (report.summary.newDisplay) {
             const {focus, observation, lowObservation} = report.summary.newDisplay;
             console.log(`- Newly displayed (focus / observation / low-relevance observation): ${focus}/${observation}/${lowObservation}`);
-            console.log(`- Qualified observations outside the default slots: ${report.summary.observationOverflow}`);
+            console.log(`- Qualified observations awaiting a future round: ${report.summary.observationOverflow}`);
+            if (report.summary.homepageRound) console.log(`- High/medium events counted this round: ${report.summary.homepageRound.highMedium ?? 0}`);
           }
           for (const [provider, usage] of Object.entries(report.providers?.providers || {})) {
             console.log(`- ${provider} (${usage.modelId}): ${usage.calls} calls, ${usage.inputTokens}/${usage.outputTokens} input/output tokens, ${usage.stopReason || "available"}`);

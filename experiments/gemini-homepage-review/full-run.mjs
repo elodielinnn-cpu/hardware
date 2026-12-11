@@ -68,10 +68,14 @@ function validateModelFinalDecision(article,prepared,output,compactOutput,profil
 }
 
 export async function runFullReview({fresh, previous, store, queue, bodies = {}, alternatives = [], discovery = [], collectionAt, resolveFiling, profile, relatedSources,
-  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, modelFinal = false, editorial = false, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
+  searchEvidence, request, relay, allowSupplements = true, prepareOnly = false, modelFinal = false, editorial = false, roundId, now, limit = relay ? Infinity : 12, inputBudget = 50000, outputBudget = 3000, reviewOrder}) {
   const ledger = new Map(Object.entries(store?.fullIntake || {}));
   const byUrl = new Map([...ledger.values()].map(entry=>[entry.url,entry]));
   const capturedAt = new Date(collectionAt || now).toISOString();
+  const roundKey=editorial ? String(roundId || capturedAt) : null;
+  const rounds=new Map(Object.entries(store?.homepageRounds || {}).filter(([,round])=>
+    Date.parse(round.completedAt)>=now.getTime()-30*86400000));
+  const savedRound=rounds.get(roundKey);
   const knownOld = new Set([...previous.map(slug),...byUrl.keys()]);
   const firstDiscovery = new Map(Object.entries(store?.firstDiscovery || {}));
   const discoveryRows = discovery.length ? discovery : fresh.map(a=>({...a,url:a.sourceUrl,candidateId:candidateIdentity(a)}));
@@ -175,9 +179,11 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     if (visible && !pinned.has(id) && state!=='approved') {
       output.set(id,{...visible,defaultFeedAudit:{...visible.defaultFeedAudit,defaultHideReason:reason}});
     }
-    diagnostics.push({candidateId:id,sourceId:article?.sourceId,state,reason,previousProgramGate:article?.v3Audit?.decisionGate,...extra});
+    const {qualifiedCard,...details}=extra;
+    diagnostics.push({candidateId:id,sourceId:article?.sourceId,state,reason,previousProgramGate:article?.v3Audit?.decisionGate,...details});
   };
-  const prioritizedBatch = [...batch].sort(([,a],[,b])=>Number(newlyObserved.has(slug(b)))-Number(newlyObserved.has(slug(a))));
+  const prioritizedBatch = savedRound?[]:[...batch]
+    .sort(([,a],[,b])=>Number(newlyObserved.has(slug(b)))-Number(newlyObserved.has(slug(a))));
   for (const [id,article] of prioritizedBatch) {
     if (!id || !articleInWindow(article,now) || pinned.has(id)) continue;
     const previousEntry = ledger.get(id) || byUrl.get(slug(article));
@@ -338,6 +344,16 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   }
 
   const results = [];
+  const acceptedThisRound=[];
+  function admitCard(card,entry,record,provider,isNew) {
+    const id=candidateIdentity(card);
+    update(id,entry,'approved',record.tier,{eventKey:record.eventKey,provider,eventEvidence:record,
+      ...(roundKey?{homepageAdmissionRound:roundKey}:{})});
+    counter(card.sourceId).newApproved++;
+    if (isNew) counter(card.sourceId).firstDiscoveredApproved++;
+    acceptedThisRound.push(id);
+    pin(card);
+  }
   const selected = [];
   let requests=0,inputTokens=0,outputTokens=0,providerStopped=false;
   const supplementQueue = [];
@@ -443,6 +459,11 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
     const publishable = c.input.eventEvidence ? {...c.article,summary:'',summaryZh:'',summaryEn:''} : c.article;
     const approved = approveArticle(publishable,decision,now);
     if (!approved) { recordDisposition('needs_evidence','no_publishable_summary'); continue; }
+    if (editorial && approved.relevance==='低') {
+      recordDisposition('qualified','awaiting_homepage_slot',{qualifiedCard:approved,provider:response.provider});
+      output.set(c.id,{...approved,showByDefault:false});
+      continue;
+    }
     const deduped = compareNewAdmission(approved,[...pinned.values()],{items:[...comparisonQueue.values()]});
     if (deduped.state!=='approved') {
       const historical = historicalUrls.has(deduped.duplicateOf);
@@ -461,10 +482,9 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       recordDisposition('qualified_not_shown','observation_limit',{displayLimit});
       continue;
     }
-    recordDisposition('approved',decision.record.tier,{eventKey:decision.record.eventKey,provider:response.provider});
-    c.stats.newApproved++;
-    if (c.isNew) c.stats.firstDiscoveredApproved++;
-    pin(approved);
+    result.disposition={state:'approved',reason:decision.record.tier,eventKey:decision.record.eventKey,
+      ...(roundKey?{homepageAdmissionRound:roundKey}:{})};
+    admitCard(approved,c.entry,decision.record,response.provider,c.isNew);
   }
   const relayReport = relay?.snapshot();
   const actualUsage = relayReport ? Object.values(relayReport.providers).reduce((totals,p)=>({
@@ -472,27 +492,51 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
   }),{requests:0,inputTokens:0,outputTokens:0}) : {requests,inputTokens,outputTokens};
   const finalResults = relay ? [...new Map(results.filter(r=>r.attemptKind!=='supplement' || r.status==='completed')
     .map(r=>[r.candidateId,r])).values()] : results;
-  // The default 30-day homepage and the browser use the same ordering. All
-  // approved observations remain in the snapshot and in the dedupe reference.
+  const incompleteRound=!finalResults.some(r=>r.status==='completed')
+    && diagnostics.some(d=>['budget','retry'].includes(d.state));
   const rank=label=>({高:3,中:2,低:1}[label] || 0);
-  const observations=[...pinned].filter(([,a])=>a.homepageQualityReview?.tier==='observation')
-    .sort(([,a],[,b])=>rank(b.importance)-rank(a.importance) || b.publishedAt.localeCompare(a.publishedAt)
-      || rank(b.relevance)-rank(a.relevance) || a.id.localeCompare(b.id));
-  const overflow=new Set(editorial?observations.slice(3).map(([id])=>id):[]);
+  const lowPool=editorial?[...ledger].filter(([,entry])=>entry.state==='qualified' &&
+    validFullApproval(entry.qualifiedCard || {}) && articleInWindow(entry,now))
+    .sort(([,a],[,b])=>rank(b.qualifiedCard.importance)-rank(a.qualifiedCard.importance)
+      || b.publishedAt.localeCompare(a.publishedAt) || a.qualifiedCard.id.localeCompare(b.qualifiedCard.id)):[];
+  const highMedium=acceptedThisRound.length;
+  let remaining=savedRound || incompleteRound?0:Math.max(0,3-highMedium);
+  let overflow=0;
+  const waitingCards=[];
+  for (const [id,entry] of lowPool) {
+    const {qualifiedCard:card,eventEvidence:record,...fields}=entry;
+    const intake={...fields,article:card};
+    const duplicate=compareNewAdmission(card,[...pinned.values(),...waitingCards],{items:[...comparisonQueue.values()]});
+    const result=finalResults.find(row=>row.candidateId===id);
+    if (duplicate.state!=='approved') {
+      if (!savedRound && !incompleteRound) {
+        update(id,intake,duplicate.state,'matched_existing_event',{duplicateOf:duplicate.duplicateOf});
+        if (result) result.disposition={state:duplicate.state,reason:'matched_existing_event',duplicateOf:duplicate.duplicateOf};
+      }
+    } else if (remaining>0) {
+      remaining--;
+      admitCard(card,intake,record,entry.provider,entry.firstDiscoveredAt===capturedAt);
+      if (result) result.disposition={state:'approved',reason:'observation',homepageAdmissionRound:roundKey};
+    } else {
+      overflow++;
+      waitingCards.push(card);
+      counter(card.sourceId).qualifiedNotShown++;
+      output.set(id,{...card,showByDefault:false});
+      if (result) result.displayReason='observation_round_limit';
+    }
+  }
+  if (editorial && !savedRound && !incompleteRound) {
+    rounds.set(roundKey,{completedAt:now.toISOString(),highMedium,admittedIds:acceptedThisRound});
+  }
   const admitted=finalResults.filter(r=>r.decision==='eligible');
   const accepted=diagnostics.filter(d=>d.state==='approved');
   const totals=(rows,classify)=>({focus:rows.filter(r=>classify(r).tier==='focus').length,
     observation:rows.filter(r=>classify(r).tier==='observation').length,
     lowObservation:rows.filter(r=>classify(r).tier==='observation' && classify(r).relevance==='low').length});
-  const displayed=accepted.filter(d=>!overflow.has(d.candidateId));
-  if (editorial) {
-    for (const row of [...accepted,...finalResults.filter(r=>r.disposition?.state==='approved')]) {
-      if (overflow.has(row.candidateId)) row.displayReason='observation_limit';
-    }
-  }
   const fullIntake = Object.fromEntries([...ledger].filter(([,entry])=>articleInWindow(entry,now)));
   return {articles:[...output.values()],store:{...store,updatedAt:now.toISOString(),
       fullReviewVersion:modelFinal?MODEL_FINAL_REVIEW_VERSION:FULL_REVIEW_VERSION,fullIntake,
+      ...(editorial?{homepageRounds:Object.fromEntries(rounds)}:{}),
       evidenceSearchHistory:Object.fromEntries(evidenceSearchHistory),
       firstDiscovery:Object.fromEntries([...firstDiscovery].filter(([,entry])=>Date.parse(entry.lastSeenAt)>=now.getTime()-60*86400000))},
     selected,results:finalResults,diagnostics,sourceStats,evidenceRecoveries,relay:relayReport,
@@ -501,10 +545,11 @@ export async function runFullReview({fresh, previous, store, queue, bodies = {},
       showRecommendations:results.filter(x=>['focus','observation'].includes(x.modelOutput?.recommendation)).length,
       hideRecommendations:results.filter(x=>x.modelOutput?.recommendation==='archive').length,
       providerStopped,approved:diagnostics.filter(x=>x.state==='approved').length,
-      qualifiedNotShown:editorial?accepted.length-displayed.length:diagnostics.filter(x=>x.state==='qualified_not_shown').length,
+      qualifiedNotShown:editorial?overflow:diagnostics.filter(x=>x.state==='qualified_not_shown').length,
       ...(editorial?{contentAdmission:totals(admitted,r=>r.factChecks.find(f=>f.state==='eligible' && f.tier===r.disposition?.reason)?.record
         || r.factChecks.find(f=>f.state==='eligible' && f.tier==='focus')?.record || r.factChecks.find(f=>f.state==='eligible')?.record || {}),
-        newDisplay:totals(displayed,r=>r.eventEvidence || {}),observationOverflow:overflow.size}:{}),
+        newDisplay:totals(accepted,r=>r.eventEvidence || {}),observationOverflow:overflow,
+        homepageRound:{id:roundKey,reused:Boolean(savedRound),...(rounds.get(roundKey) || {})}}:{}),
       pinned:pinned.size-diagnostics.filter(x=>x.state==='approved').length},
     usage:actualUsage};
 }
