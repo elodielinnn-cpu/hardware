@@ -1,7 +1,7 @@
 const radarTaxonomy = {
   asOfDate: "2026-12-27",
-  latestArticleDate: "2026-12-26",
-  lastUpdatedAt: "2026-12-27T05:53:00+08:00",
+  latestArticleDate: "2026-12-27",
+  lastUpdatedAt: "2026-12-27T09:32:00+08:00",
   rangeOptions: [
     { id: "day", label: "当日", days: 1 },
     { id: "week", label: "最近一周", days: 7 },
